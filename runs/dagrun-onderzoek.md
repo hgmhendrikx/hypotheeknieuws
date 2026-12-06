@@ -253,3 +253,5 @@ for w in W:print("WAARSCHUWING:",w)
 print(FL)
 print(f"OK {ed['onderwerp']} | top {len(tp)}, overig {len(rest)} items, marge {kc['marge_bp']} bp, sql {len(P)} tekens")
 ```
+
+AANVULLING KOPPEN (sinds 6-12-2026): voeg aan de tekst van elke onderzoeks-subagent (M1, M2, M3, T en C) deze regel toe: "Geef elk bericht naast zin ook een veld kop: een korte kop van hooguit 8 woorden in eigen woorden, die zegt waar het bericht over gaat. Geen clickbait, geen vraagtekens." Het script neemt de kop over. Ontbreekt een kop bij een bericht, maak hem dan zelf voordat je het script draait.

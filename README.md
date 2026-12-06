@@ -8,8 +8,8 @@ Geplande taken (Claude)  ──schrijven──▶  Supabase (data)  ◀──lez
 
 | Onderdeel | Waar | In deze repo |
 |---|---|---|
-| Website | statische bestanden, leest live uit Supabase na inloggen | `index.html`, `app.js`, `style.css`, `config.js` |
-| Database | Supabase-project `Hypotheeknieuwsdatabase` (`bxxoimlsvkpauatfxuqz`, eu-west-1) | `supabase/schema.sql`, `supabase/functions.sql`, `supabase/ontdubbeling.sql`, `supabase/bronnen_blokkades.sql`, `supabase/feeds.sql`, `supabase/pagina.sql`, `supabase/tarieven.sql`, `supabase/runs.sql`, `supabase/mail.sql`, `supabase/linkedin.sql` |
+| Website | statische bestanden, leest live uit Supabase na inloggen | `index.html`, `app.js`, `style.css`, `config.js`, `vendor/` (supabase-js, zelf gehost), `test/` (visuele test) |
+| Database | Supabase-project `Hypotheeknieuwsdatabase` (`bxxoimlsvkpauatfxuqz`, eu-west-1) | `supabase/schema.sql`, `supabase/functions.sql`, `supabase/ontdubbeling.sql`, `supabase/bronnen_blokkades.sql`, `supabase/feeds.sql`, `supabase/pagina.sql`, `supabase/tarieven.sql`, `supabase/runs.sql`, `supabase/mail.sql`, `supabase/linkedin.sql`, `supabase/vangnet.sql`, `supabase/filter_verdacht.sql`, `supabase/kerncijfers_db.sql`, `supabase/voorkant.sql` |
 | Dagelijkse runs | Geplande taken in Claude | `runs/*.md` (kopie van elke prompt) |
 
 ## Geplande taken
@@ -81,3 +81,21 @@ Volgt openbare LinkedIn-activiteit van de belangrijkste bedrijven (Achmea, Argen
 - **Website**: tab LinkedIn (filters, activiteit per bedrijf, volglijst met signalen), blok "Nieuw op LinkedIn" in de dagweergave (posts die die ochtend zijn gevonden) en "LinkedIn deze week" in de weekweergave.
 - **Weekmail en weekweergave**: blok "LinkedIn deze week" via `linkedin_week(datum)`: posts geplaatst zaterdag t/m vrijdag, plus eerder geplaatste posts die pas na de vorige weekmail zijn gevonden (gemarkeerd "eerder geplaatst, deze week gevonden"). Zo komt elke post precies één keer in een weekmail. Relevantie ≥ 2, maximaal 10. Zonder posts verschijnt het blok niet en is de mail identiek aan voorheen.
 - **Terugkijkperiode**: de run zoekt posts van de afgelopen 14 dagen.
+
+## Voorkant (sinds 6-12-2026)
+
+Vijftien verbeteringen vanuit vijf perspectieven (directeur hypotheekbank, fintech, ontwikkelaar, hoofdredacteur, adviseur). De database-kant staat in `supabase/voorkant.sql`.
+
+- **Namen.** `weergavenaam()` maakt van elke schrijfwijze één naam (Attens Hypotheken → Attens, MUNT → Munt). Triggers op `kerncijfers` en `editions` passen dat bij elke opslag toe; de kleuren komen uit de tabel `eigen_labels` (eigen = groen, volgen = blauw) in plaats van een lijst in `app.js`.
+- **Positie en rentematrix.** View `tarief_dag` (laagste reguliere tarief per aanbieder per dag). `onze_positie(datum)` geeft per eigen en gevolgd label de plek op Moneywise per scenario; `rente_matrix(datum, 'dag'|'week')` geeft per verstrekker de stap in bp. Zonder tarieven (vóór 23-11) toont de site de tekstlijst van de run.
+- **Marge.** Geen vaste norm van 125 bp meer, maar de bandbreedte van de laatste 30 noteringen, plus één duidende regel (swap, rente, marge over een week).
+- **Lezen en delen.** Filter op Hypo, Digi en Board (onthouden per browser; andere berichten klappen in tot één regel). Elk bericht heeft een eigen link (`#dag/2026-12-03/i123`) en een knop Deel die kop, zin, bron en link kopieert.
+- **Koppen en datum.** Elk bericht toont een kop en, waar die afwijkt van de editie, de nieuwsdatum. De runs geven sinds 6-12 elk bericht een kop (AANVULLING KOPPEN onderaan feedrun, dagrun en weekoverzicht); de berichten sinds 23-11 hebben er achteraf een gekregen.
+- **Bezoek.** De site onthoudt per browser de laatst geziene dageditie. Gemiste edities worden gemeld en het blok Eerder (`eerdere_top`) klapt dan open.
+- **Verantwoording.** Eén regel met beoordeelde feedberichten, bronnen en opgenomen berichten (`verantwoording(datum)`). De productienotities van de run (`niet_gevonden`, `basis`) staan ingeklapt onder Bronnen en beperkingen.
+- **Telefoon.** Vaste kopregel met datum en zoekknop, tabs die horizontaal scrollen, kerncijfers als één regel die uitklapt. Het eerste bericht staat op ongeveer 390 px in plaats van 665 px.
+- **Zoeken.** Zoekveld in de kopbalk, overal beschikbaar. `zoek_items(q)` zoekt met de Nederlandse volledige-tekstindex in kop, zin, categorie, waarom en impact, toont elk bericht één keer en de site markeert de treffers.
+- **Binnenkort.** Strook met komende data uit de agenda van de weekedities en de tabel `kalender` (`binnenkort(datum)`).
+- **Grafieken.** Rente, swap, marge en top 5 NHG elk op een eigen as. Dagen met een verouderde bronpagina staan in `kerncijfers.verouderd` en worden overgeslagen (12-11 en 18-11; 23-11 is herrekend uit de tarieven). Nieuw: tarief per aanbieder over tijd, met eigen labels standaard aan.
+- **Beveiliging.** supabase-js staat vast op 2.120.0 in `vendor/` (zie `vendor/README.md`); een Content-Security-Policy in `index.html` staat alleen scripts van de eigen site en verbindingen met het eigen Supabase-project toe. Pas de URL in de CSP aan als `config.js` verandert.
+- **Visuele test.** `python3 test/voorkant.py` draait de echte site tegen een nagebootste Supabase met verzonnen data (`test/data.json`, gemaakt door `test/maak_data.py`), maakt schermafdrukken op desktop en telefoon in `test/uit/` en faalt bij fouten in de console. Gebruik nooit een echte datadump in de repo: de repo is openbaar.

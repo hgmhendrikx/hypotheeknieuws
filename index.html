@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Alleen scripts van deze site; verbindingen alleen naar het eigen Supabase-project. Houd de URL gelijk aan config.js. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://bxxoimlsvkpauatfxuqz.supabase.co wss://bxxoimlsvkpauatfxuqz.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
 <title>Hypotheekmarkt</title>
-<link rel="stylesheet" href="style.css?v=2026-11-12b">
+<link rel="stylesheet" href="style.css?v=2026-12-06">
 </head>
 <body>
 <div id="login" class="login" hidden>
@@ -21,11 +24,16 @@
 
 <div id="app" hidden>
   <header class="top">
-    <div>
+    <div class="brand">
       <div class="kicker" id="kicker">Ochtendoverzicht</div>
-      <h1>Hypotheekmarkt</h1>
+      <h1><a href="#dag">Hypotheekmarkt</a></h1>
     </div>
     <div class="sub" id="sub"></div>
+    <button type="button" id="zoekKnop" class="zknop" aria-label="Zoeken" aria-expanded="false" aria-controls="zoekForm"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button>
+    <form id="zoekForm" class="zoek" role="search">
+      <input type="search" id="zoekQ" list="zoekRecent" placeholder="Zoek in al het nieuws…" aria-label="Zoek in al het nieuws" autocomplete="off">
+      <datalist id="zoekRecent"></datalist>
+    </form>
   </header>
   <nav class="tabs" aria-label="Hoofdmenu">
     <a href="#dag" data-v="dag">Dag</a>
@@ -39,8 +47,9 @@
   <main id="main"></main>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- supabase-js 2.120.0, zelf gehost (geen externe CDN); zie vendor/README.md -->
+<script src="vendor/supabase-2.120.0.js"></script>
 <script src="config.js"></script>
-<script src="app.js?v=2026-11-12b"></script>
+<script src="app.js?v=2026-12-06"></script>
 </body>
 </html>
