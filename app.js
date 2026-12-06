@@ -2,7 +2,11 @@
 const sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY);
 const $ = (s) => document.querySelector(s);
 const DAG = ["maandag","dinsdag","woensdag","donderdag","vrijdag","zaterdag","zondag"];
+const DAGK = ["ma","di","wo","do","vr","za","zo"];
 const MND = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+const PAGS = ["nhg_5", "nhg_10", "nhg_20", "ltv100_10"];
+const PAG = { nhg_5: "NHG 5j", nhg_10: "NHG 10j", nhg_20: "NHG 20j", ltv100_10: "100% 10j" };
+const LABELS = ["Hypo", "Digi", "Board"];
 
 // ---------- helpers
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -14,6 +18,7 @@ const dmy = (s) => (s ? `${+s.slice(8, 10)}/${+s.slice(5, 7)}/${s.slice(0, 4)}` 
 const dObj = (s) => new Date(s + "T12:00:00");
 const iso = (d) => d.toISOString().slice(0, 10);
 const lang = (s) => { const d = dObj(s); return `${DAG[(d.getDay() + 6) % 7]} ${d.getDate()} ${MND[d.getMonth()]} ${d.getFullYear()}`; };
+const kort = (s) => (s ? `${DAGK[(dObj(s).getDay() + 6) % 7]} ${dm(s)}` : "");
 const weekNr = (s) => { const d = dObj(s); const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const n = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - n); return Math.ceil(((t - new Date(Date.UTC(t.getUTCFullYear(), 0, 1))) / 864e5 + 1) / 7); };
 const pills = (ls) => (ls || []).map((l) => `<span class="pill ${esc(l)}">${esc(l)}</span>`).join("");
 const src = (name, url) => { const u = safeUrl(url); return u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(name || "bron")}</a>` : ""; };
@@ -21,17 +26,32 @@ const meta = (...a) => { const x = a.filter(Boolean).join(" · "); return x ? `<
 const ARROW = { down: ["down", "▼"], up: ["up", "▲"], flat: ["flat", "▬"], mix: ["flat", "▼▲"], "?": ["flat", "?"] };
 const ARROW_TXT = { down: "gedaald", up: "gestegen", flat: "gelijk", mix: "wisselend", "?": "onzeker" };
 const arrow = (r, per) => { if (!r || !ARROW[r]) return ""; const [c, s] = ARROW[r]; return ` <span class="${c}"><span aria-hidden="true">${s}</span><span class="sr"> ${ARROW_TXT[r]}</span>${per ? " per " + esc(per) : ""}</span>`; };
-const item = ({ head, lead, text, sub, m }) =>
-  `<div class="item">${head ? `<div class="hd">${head}</div>` : ""}${lead ? `<b>${lead}</b> ` : ""}${esc(text)}${sub ? `<div class="why">${sub}</div>` : ""}${m || ""}</div>`;
-const block = (title, rows, n) => (rows ? `<div class="block"><div class="bh">${title}${n != null ? `<span class="badge">${n}</span>` : ""}</div>${rows}</div>` : "");
+const sg = (n) => (n > 0 ? "+" : n < 0 ? "−" : "±") + Math.abs(n);
+const stapHtml = (n) => (n == null ? "" : n === 0 ? `<span class="flat">0</span>` : `<span class="${n < 0 ? "down" : "up"}">${sg(n)}</span>`);
 const dl = (n) => n == null ? "vorige week n.b." : (n === 0 ? `<span aria-hidden="true">▬</span> gelijk` : `<span aria-hidden="true">${n > 0 ? "▲" : "▼"}</span> ${Math.abs(n)} bp<span class="sr"> ${n > 0 ? "hoger" : "lager"}</span>`) + " t.o.v. vorige week";
-const sg = (n) => (n > 0 ? "+" : n < 0 ? "−" : "±") + Math.abs(n) + " bp";
+const mobiel = () => window.matchMedia("(max-width:760px)").matches;
+// Voorkeuren per browser; kan ontbreken (privémodus), dan zonder geheugen verder
+const pref = {
+  get(k, d) { try { const v = localStorage.getItem("hm." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("hm." + k, JSON.stringify(v)); } catch { /* geen opslag */ } },
+};
+const safe = (p) => Promise.resolve(p).then((r) => (r && r.error ? { data: null, error: r.error } : r)).catch((e) => ({ data: null, error: e }));
+
+// Eén bericht. id maakt een eigen link en een deelknop mogelijk; labels maken filteren mogelijk.
+const SHARE = new Map();
+function item({ head, lead, text, sub, m, id, labels, extra, cls }) {
+  const attrs = (id ? ` id="i${esc(id)}"` : "") + (labels && labels.length ? ` data-l="${esc(labels.join(" "))}"` : "");
+  const share = id ? `<button type="button" class="share" data-id="${esc(id)}" aria-label="Kopieer link en tekst van dit bericht">Deel</button>` : "";
+  return `<div class="item${cls ? " " + cls : ""}"${attrs}>${share}${head ? `<div class="hd">${head}</div>` : ""}${lead ? `<b>${lead}</b> ` : ""}${esc(text)}${sub ? `<div class="why">${sub}</div>` : ""}${m || ""}${extra || ""}</div>`;
+}
+const block = (title, rows, n, cls) => (rows ? `<div class="block${cls ? " " + cls : ""}"><div class="bh">${title}${n != null ? `<span class="badge">${n}</span>` : ""}</div>${rows}</div>` : "");
 
 // ---------- cache (alleen in het geheugen, wordt geleegd bij uitloggen)
 const CACHE_MS = 5 * 60 * 1000;
 const lists = {};
 let catCache = null;
 let liCache = null; // volglijst LinkedIn: { t, accounts }
+let labelCache = null; // eigen labels: Map naam -> 'eigen' | 'volgen'
 function editionList(soort) {
   const c = lists[soort];
   if (c && Date.now() - c.t < CACHE_MS) return c.p;
@@ -43,6 +63,15 @@ function editionList(soort) {
   lists[soort] = { t: Date.now(), p };
   return p;
 }
+async function eigenLabels() {
+  if (labelCache) return labelCache;
+  const { data } = await safe(sb.from("eigen_labels").select("naam,soort,volgorde").order("volgorde"));
+  // Terugval als de tabel niet leesbaar is
+  const rows = data && data.length ? data : [["Centraal Beheer", "eigen"], ["Syntrus", "eigen"], ["Attens", "eigen"], ["Argenta", "volgen"], ["Vista", "volgen"]].map(([naam, soort]) => ({ naam, soort }));
+  labelCache = new Map(rows.map((r) => [r.naam, r.soort]));
+  return labelCache;
+}
+const nameCls = (n) => ({ eigen: "pref", volgen: "hl" }[labelCache && labelCache.get(n)] || "");
 
 // ---------- auth
 let signedIn = null; // null = nog onbekend, true/false = laatst getoonde scherm
@@ -55,7 +84,7 @@ async function boot() {
 function showLogin() {
   signedIn = false;
   rid++;
-  Object.keys(lists).forEach((k) => delete lists[k]); catCache = null; liCache = null;
+  Object.keys(lists).forEach((k) => delete lists[k]); catCache = null; liCache = null; labelCache = null;
   $("#main").innerHTML = ""; $("#sub").innerHTML = ""; $("#password").value = "";
   $("#app").hidden = true; $("#login").hidden = false;
 }
@@ -71,24 +100,68 @@ $("#loginForm").addEventListener("submit", async (e) => {
 });
 $("#logout").addEventListener("click", () => sb.auth.signOut());
 
+// ---------- zoeken (altijd in de kopbalk)
+function recentZoek() { $("#zoekRecent").innerHTML = pref.get("zoek", []).map((q) => `<option value="${esc(q)}">`).join(""); }
+$("#zoekForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = $("#zoekQ").value.trim();
+  if (q.length < 2) return;
+  pref.set("zoek", [q, ...pref.get("zoek", []).filter((x) => x !== q)].slice(0, 8));
+  recentZoek();
+  location.hash = "#zoek/" + encodeURIComponent(q);
+});
+$("#zoekKnop").addEventListener("click", () => {
+  const open = !document.body.classList.contains("zoek-open");
+  document.body.classList.toggle("zoek-open", open);
+  $("#zoekKnop").setAttribute("aria-expanded", open);
+  if (open) $("#zoekQ").focus();
+});
+recentZoek();
+
 // ---------- router
 let rid = 0; // groeit bij elke navigatie; trage antwoorden van een vorige pagina worden genegeerd
 function route() {
   rid++;
-  const [v = "dag", arg] = (location.hash.slice(1) || "dag").split("/");
+  const [v = "dag", arg, arg2] = (location.hash.slice(1) || "dag").split("/");
   document.querySelectorAll(".tabs a").forEach((a) => { const on = a.dataset.v === v; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-  if (v === "dag" || v === "week") return editionView(v, arg);
+  const on = document.querySelector(".tabs a.on");
+  if (on && on.scrollIntoView && mobiel()) on.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (v !== "zoek") { document.body.classList.remove("zoek-open"); }
+  if (v === "dag" || v === "week") return editionView(v, arg, arg2);
   if (v === "linkedin") return linkedinView();
   if (v === "archief") return archiefView();
   if (v === "grafieken") return grafiekenView();
+  if (v === "zoek") return zoekView(decodeURIComponent(arg || ""));
   location.hash = "#dag";
 }
 const main = $("#main");
 const loading = () => (main.innerHTML = `<div class="empty" role="status">Laden…</div>`);
 const fail = (e) => (main.innerHTML = `<div class="empty" role="alert">Er ging iets mis bij het laden: ${esc(e.message || e)}</div>`);
 
+// Deelknop: kop, zin, bron en een link naar precies dit bericht
+main.addEventListener("click", async (e) => {
+  const b = e.target.closest && e.target.closest(".share");
+  if (b) {
+    e.stopPropagation();
+    const it = SHARE.get(b.dataset.id); if (!it) return;
+    const url = `${location.origin}${location.pathname}#${it.soort}/${it.datum}/i${b.dataset.id}`;
+    const txt = [it.kop, it.zin, safeUrl(it.bron_url) ? `Bron: ${it.bron_url}` : "", url].filter(Boolean).join("\n");
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch {
+      const ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch { ok = false; } ta.remove();
+    }
+    b.textContent = ok ? "Gekopieerd ✓" : "Kopiëren lukte niet";
+    if (ok && history.replaceState) history.replaceState(null, "", `#${it.soort}/${it.datum}/i${b.dataset.id}`);
+    setTimeout(() => (b.textContent = "Deel"), 2000);
+    return;
+  }
+  const d = e.target.closest && e.target.closest(".item.dim");
+  if (d && !e.target.closest("a")) d.classList.remove("dim");
+});
+
 // ---------- dag / week
-async function editionView(soort, datum) {
+async function editionView(soort, datum, focus) {
   const my = rid;
   loading();
   $("#kicker").textContent = soort === "week" ? "Weekoverzicht" : "Ochtendoverzicht";
@@ -98,50 +171,106 @@ async function editionView(soort, datum) {
   if (!list.length) { main.innerHTML = `<div class="empty">Nog geen ${soort === "week" ? "weekoverzichten" : "dagoverzichten"} in de database.</div>`; $("#sub").innerHTML = ""; return; }
   const cur = list.find((x) => x.datum === datum) || list[0];
   const idx = list.indexOf(cur);
-  // LinkedIn: dag = wat de run die ochtend vond; week = zelfde selectie als de weekmail (database-functie linkedin_week:
-  // geplaatst za t/m vr, plus eerder geplaatste posts die sinds de vorige weekmail zijn gevonden)
+  const laatste = idx === 0;
+  // Bezoek onthouden (alleen voor de nieuwste dageditie): gemiste edities en nieuwe berichten markeren
+  const gezien = pref.get("gezien", null), bezoek = pref.get("bezoek", null);
+  const gemist = soort === "dag" && laatste && gezien ? list.filter((x) => x.datum > gezien && x.datum < cur.datum).length : 0;
+  // LinkedIn: dag = wat de run die ochtend vond; week = zelfde selectie als de weekmail (database-functie linkedin_week)
   const liQ = soort === "week"
     ? sb.rpc("linkedin_week", { p_datum: cur.datum })
     : sb.from("linkedin_posts").select("*").eq("gevonden_op", cur.datum).order("relevantie", { ascending: false }).order("post_datum", { ascending: false }).limit(12);
-  const [{ data: ed, error: e1 }, { data: items, error: e2 }, { data: k, error: e3 }, { data: prev }, { data: li }] = await Promise.all([
+  const [{ data: ed, error: e1 }, { data: items, error: e2 }, { data: hist, error: e3 }, { data: li }, { data: pos }, { data: mx }, { data: bk }, { data: ver }, { data: eerder }] = await Promise.all([
     sb.from("editions").select("*").eq("id", cur.id).single(),
     sb.from("items").select("*").eq("edition_id", cur.id).order("positie"),
-    sb.from("kerncijfers").select("*").eq("datum", cur.datum).maybeSingle(),
-    sb.from("kerncijfers").select("*").lte("datum", iso(new Date(dObj(cur.datum).getTime() - 7 * 864e5))).order("datum", { ascending: false }).limit(1),
-    liQ, // fout bij LinkedIn mag de editie niet blokkeren
+    sb.from("kerncijfers").select("*").lte("datum", cur.datum).order("datum", { ascending: false }).limit(31),
+    safe(liQ), // fouten in de extra blokken mogen de editie niet blokkeren
+    safe(sb.rpc("onze_positie", { p_datum: cur.datum })),
+    safe(sb.rpc("rente_matrix", { p_datum: cur.datum, p_soort: soort })),
+    safe(sb.rpc("binnenkort", { p_datum: cur.datum })),
+    soort === "dag" ? safe(sb.rpc("verantwoording", { p_datum: cur.datum })) : { data: null },
+    soort === "dag" ? safe(sb.rpc("eerdere_top", { p_datum: cur.datum, p_n: Math.min(Math.max(3, gemist), 5) })) : { data: null },
+    eigenLabels(),
   ]);
   if (my !== rid) return;
   if (e1 || e2 || e3) return fail(e1 || e2 || e3);
-  $("#sub").innerHTML = soort === "week" ? `Week ${weekNr(ed.datum)}<br>${esc(ed.periode || lang(ed.datum))}` : `${esc(lang(ed.datum))}<br>nieuws ${esc(ed.periode || "")}`;
-  const sel = `<div class="bar"><button class="btn ghost" id="nw" ${idx + 1 >= list.length ? "disabled" : ""}>← Eerder</button>
-    <select id="pick" aria-label="Kies uitgave">${list.map((x) => `<option value="${x.datum}" ${x.id === cur.id ? "selected" : ""}>${esc(lang(x.datum))}</option>`).join("")}</select>
-    <button class="btn ghost" id="nx" ${idx === 0 ? "disabled" : ""}>Later →</button></div>`;
-  main.innerHTML = sel + `<div class="layout"><aside class="side" aria-label="Kerncijfers">${sidebar(k, prev && prev[0])}</aside><section class="mainp">${mainPanel(soort, ed, items, li || [])}</section></div>`;
+  const k = hist && hist[0] && hist[0].datum === cur.datum ? hist[0] : null;
+  $("#sub").innerHTML = soort === "week" ? `Week ${weekNr(ed.datum)}<span class="lang"><br>${esc(ed.periode || lang(ed.datum))}</span>` : `<span class="kort">${esc(kort(ed.datum))}</span><span class="lang">${esc(lang(ed.datum))}<br>nieuws ${esc(ed.periode || "")}</span>`;
+  // Nieuw sinds het vorige bezoek: alleen tonen als een deel van de berichten nieuw is
+  let nieuw = new Set();
+  if (soort === "dag" && laatste && bezoek) {
+    const n = items.filter((i) => i.created_at && i.created_at > bezoek);
+    if (n.length && n.length < items.length) nieuw = new Set(n.map((i) => i.id));
+  }
+  const filt = pref.get("labels", []);
+  const sel = `<div class="bar">
+    <button class="btn ghost nav" id="nw" ${idx + 1 >= list.length ? "disabled" : ""} aria-label="Eerdere uitgave"><span aria-hidden="true">←</span><span class="lt"> Eerder</span></button>
+    <select id="pick" aria-label="Kies uitgave">${list.map((x) => `<option value="${x.datum}" ${x.id === cur.id ? "selected" : ""}>${esc(soort === "week" ? `Week ${weekNr(x.datum)} · ${dm(x.datum)}` : lang(x.datum))}</option>`).join("")}</select>
+    <button class="btn ghost nav" id="nx" ${idx === 0 ? "disabled" : ""} aria-label="Latere uitgave"><span class="lt">Later </span><span aria-hidden="true">→</span></button>
+    <span class="grow"></span>
+    <div class="lf" role="group" aria-label="Toon vooral berichten voor"><span class="small">Voor jou:</span>${LABELS.map((l) => `<button type="button" class="pill-btn ${l}" data-l="${l}" aria-pressed="${filt.includes(l)}">${l}</button>`).join("")}</div>
+  </div>`;
+  main.innerHTML = sel + `<div class="layout"><aside class="side" aria-label="Kerncijfers">${sidebar(k, hist || [], pos)}</aside><section class="mainp">${mainPanel(soort, ed, items, li || [], { mx, bk, ver, eerder, gemist, gezien, nieuw })}</section></div>`;
   $("#pick").onchange = (e) => (location.hash = `#${soort}/${e.target.value}`);
   $("#nw").onclick = () => (location.hash = `#${soort}/${list[idx + 1].datum}`);
   $("#nx").onclick = () => (location.hash = `#${soort}/${list[idx - 1].datum}`);
+  main.querySelectorAll(".lf .pill-btn").forEach((b) => (b.onclick = () => {
+    const on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", on);
+    pref.set("labels", [...main.querySelectorAll('.lf .pill-btn[aria-pressed="true"]')].map((x) => x.dataset.l));
+    filterLabels();
+  }));
+  filterLabels();
+  if (focus) {
+    const el = document.getElementById(focus);
+    if (el) { el.classList.remove("dim"); el.classList.add("flash"); el.scrollIntoView({ block: "center" }); }
+  }
+  if (soort === "dag" && laatste) { pref.set("gezien", cur.datum); pref.set("bezoek", new Date().toISOString()); }
 }
 
-function sidebar(k, p) {
+// Berichten zonder een gekozen label klappen in tot één regel (klik om open te klappen)
+function filterLabels() {
+  const f = pref.get("labels", []);
+  main.querySelectorAll(".item[data-l]").forEach((el) => {
+    const ls = el.dataset.l.split(" ");
+    el.classList.toggle("dim", f.length > 0 && !ls.some((l) => f.includes(l)));
+  });
+}
+
+function sidebar(k, hist, pos) {
   if (!k) return `<div class="sh">Rente</div><div class="small">Geen kerncijfers voor deze dag.</div>`;
+  const p = hist.find((r) => r.datum <= iso(new Date(dObj(k.datum).getTime() - 7 * 864e5)));
   const rD = p && p.rente10_ltv100 != null && k.rente10_ltv100 != null ? bp(k.rente10_ltv100 - p.rente10_ltv100) : null;
   const sD = p && p.swap10 != null && k.swap10 != null ? bp(k.swap10 - p.swap10) : null;
   const marge = k.marge_bp;
   const mD = p && p.marge_bp != null && marge != null ? marge - p.marge_bp : null;
-  const kpi = (t, v, d, x) => `<div class="kpi"><div class="t">${t}</div><div class="v">${v}</div><div class="d">${d}</div>${x ? `<div class="x">${x}</div>` : ""}</div>`;
+  // Marge tegen de eigen bandbreedte van de afgelopen 30 noteringen, niet tegen een vaste norm
+  const band = hist.slice(0, 30).map((r) => r.marge_bp).filter((x) => x != null);
+  const bMin = band.length ? Math.min(...band) : null, bMax = band.length ? Math.max(...band) : null;
+  let mX = "", mWarn = false;
+  if (marge != null && band.length >= 5) {
+    const plek = marge <= bMin ? "laagste" : marge >= bMax ? "hoogste" : marge - bMin <= (bMax - bMin) / 4 ? "onderste kwart" : marge - bMin >= (3 * (bMax - bMin)) / 4 ? "bovenste kwart" : "midden";
+    mWarn = plek === "laagste" || plek === "hoogste";
+    mX = `30 noteringen ${bMin}–${bMax} bp · ${plek === "laagste" || plek === "hoogste" ? `<b>${plek} in 30</b>` : plek}`;
+  }
+  const kpi = (t, v, d, x, warn, tip) => `<div class="kpi"${tip ? ` title="${esc(tip)}"` : ""}><div class="t">${t}</div><div class="v">${v}</div><div class="d">${d}</div>${x ? `<div class="x${warn ? " warn-x" : ""}">${x}</div>` : ""}</div>`;
   const t5 = (title, list) => {
     list = (list || []).slice(0, 5);
     const spr = list.length > 1 ? bp(list[list.length - 1][1] - list[0][1]) : 0;
-    const rows = list.map(([n, v], i) => `<tr><td class="n">${i + 1}</td><td class="${["Argenta", "Vista"].includes(n) ? "hl" : ["Centraal Beheer", "CB", "Syntrus", "Syntrus Achmea", "Attens"].includes(n) ? "pref" : ""}">${esc(n)}</td><td class="r">${pc(v)}%</td></tr>`).join("");
+    const rows = list.map(([n, v], i) => `<tr><td class="n">${i + 1}</td><td class="${nameCls(n)}">${esc(n)}</td><td class="r">${pc(v)}%</td></tr>`).join("");
     return `<h4>${title}</h4><table>${rows}<tr class="sp"><td colspan="3">Gemiddelde 1–5: <b>${pc(list.reduce((t, x) => t + +x[1], 0) / (list.length || 1))}%</b> · spreiding <b>${spr} bp</b></td></tr></table>`;
   };
-  // Op mobiel: de drie kerncijfers naast elkaar, de rest inklapbaar onder de samenvatting.
-  const mobiel = window.matchMedia("(max-width:760px)").matches;
-  let h = `<div class="sh">Rente</div><div class="kpis">`
-    + kpi("Hypotheekrente 10j (100% LTV)", pc(k.rente10_ltv100) + "%", dl(rD), "gemiddelde van de top 5 laagste tarieven")
-    + kpi("Swaprente 10j", pc(k.swap10) + "%", dl(sD))
-    + kpi("Rentemarge", marge != null ? marge + " bp" : "n.b.", dl(mD), marge != null ? `norm 125 bp · ${sg(marge - 125)}` : "")
-    + `</div><details class="more"${mobiel ? "" : " open"}><summary>Top 5, rentecurve en toelichting</summary>`
+  // Duiding in één regel: wat swap en rente deden en wat dat voor de marge betekent
+  let duid = "";
+  if (sD != null && rD != null && mD != null) {
+    const oordeel = mD <= -5 ? "marge onder druk" : mD >= 5 ? "marge verruimt" : "marge stabiel";
+    duid = `<div class="duid${mD <= -5 ? " neg" : mD >= 5 ? " pos" : ""}"><b>Week:</b> swap ${sg(sD)}, rente ${sg(rD)} bp → <b>${oordeel}</b> (${sg(mD)} bp)</div>`;
+  }
+  const kline = `Rente ${pc(k.rente10_ltv100)}%${rD ? ` <span class="${rD < 0 ? "down" : "up"}">${rD < 0 ? "▼" : "▲"}${Math.abs(rD)}</span>` : ""} · Swap ${pc(k.swap10)}%${sD ? ` <span class="${sD < 0 ? "down" : "up"}">${sD < 0 ? "▼" : "▲"}${Math.abs(sD)}</span>` : ""} · Marge ${marge ?? "n.b."} bp`;
+  let h = `<div class="sh hide-m">Rente</div>${duid}<details class="more"${mobiel() ? "" : " open"}><summary><span class="kline">${kline}</span><span class="sr"> Toon kerncijfers, positie en top 5</span></summary><div class="kpis">`
+    + kpi("Hypotheekrente 10j (100% LTV)", pc(k.rente10_ltv100) + "%", dl(rD), "gem. 5 laagste tarieven", false, `Gemiddelde van de 5 laagste tarieven 10 jaar vast bij 100% LTV (Moneywise, stand ${dm(k.rente_peil)}).`)
+    + kpi("Swaprente 10j", pc(k.swap10) + "%", dl(sD), "", false, `10-jaars euroswap, slot ${dm(k.swap_slot)} (BlueGamma).`)
+    + kpi("Rentemarge", marge != null ? marge + " bp" : "n.b.", dl(mD), mX, mWarn, "Hypotheekrente min swaprente. De band is het laagste en hoogste niveau van de laatste 30 noteringen.")
+    + `</div>` + positie(pos)
     + `<div class="sh">Top 5 laagste tarieven · 10j</div><div class="t5">${t5("Met NHG", k.top5_nhg)}${t5("100% LTV", k.top5_ltv)}</div>`;
   const c = k.curve;
   if (c && c.nu) {
@@ -149,11 +278,30 @@ function sidebar(k, p) {
     const st = (a) => (a ? bp(a[2] - a[0]) + " bp" : "n.b.");
     h += `<div class="sh">Rentecurve NHG</div><div class="curve"><table><tr><th></th><th>nu</th><th>week</th><th>maand</th></tr>`
       + ["5j", "10j", "20j"].map((j, i) => `<tr><td>${j}</td><td>${cell(c.nu, i)}</td><td>${cell(c.week, i)}</td><td>${cell(c.maand, i)}</td></tr>`).join("")
-      + `<tr class="st"><td>steil</td><td>${st(c.nu)}</td><td>${st(c.week)}</td><td>${st(c.maand)}</td></tr></table>
-      <div class="small">Steilheid = 20j min 5j. Peildata: nu ${dm(c.peil)} · week ${dm(c.week_peil)} · maand ${dm(c.maand_peil)}</div></div>`;
+      + `<tr class="st"><td>steil</td><td>${st(c.nu)}</td><td>${st(c.week)}</td><td>${st(c.maand)}</td></tr></table></div>`;
   }
-  h += `<div class="sh">Toelichting</div><div class="small">Rente: gemiddelde van de 5 laagste tarieven 10 jaar vast bij 100% LTV (Moneywise, ${dm(k.rente_peil)}). Swap: slot ${dm(k.swap_slot)} (BlueGamma). Marge: rente − swap, norm 125 bp. Rentecurve: gemiddelde van de 5 laagste NHG-tarieven per looptijd (5, 10 en 20 jaar), zelfde methode en bron als de top 5, dus de 10j-waarde is gelijk aan het gemiddelde van de top 5 met NHG. Top 5: laagste reguliere tarief per aanbieder, zonder groene producten (Moneywise, ${dm(k.top5_stand)}); Argenta en Vista blauw, Centraal Beheer, Syntrus en Attens groen.${k.bronnoot ? " " + esc(k.bronnoot) : ""}</div></details>`;
+  h += `<details class="uitleg"><summary>Hoe berekend?</summary><div class="small">Rente: gemiddelde van de 5 laagste tarieven 10 jaar vast bij 100% LTV (Moneywise, ${dm(k.rente_peil)}). Swap: slot ${dm(k.swap_slot)} (BlueGamma). Marge: rente − swap, vergeleken met de laagste en hoogste marge van de laatste 30 noteringen. Positie: plek van het laagste reguliere tarief per aanbieder op Moneywise, zonder groene producten. Top 5: laagste reguliere tarief per aanbieder. Rentecurve: gemiddelde van de 5 laagste NHG-tarieven per looptijd; steilheid = 20j min 5j${c && c.peil ? ` (peildata nu ${dm(c.peil)}, week ${dm(c.week_peil)}, maand ${dm(c.maand_peil)})` : ""}. Groen = eigen labels, blauw = gevolgd.${k.bronnoot ? " " + esc(k.bronnoot) : ""}</div></details></details>`;
   return h;
+}
+
+// Positie van de eigen en gevolgde labels per scenario: plek (tarief, afstand tot #1)
+function positie(pos) {
+  const rows = (pos && pos.rijen) || [];
+  if (!rows.length) return "";
+  const by = new Map();
+  rows.forEach((r) => { if (!by.has(r.naam)) by.set(r.naam, { naam: r.naam, soort: r.soort, c: {} }); by.get(r.naam).c[r.pagina] = r; });
+  const cel = (r) => {
+    if (!r) return `<td class="na" title="Niet in de lijst">–</td>`;
+    const tip = `${r.naam} ${PAG[r.pagina]}: ${pc(r.tarief)}% · plek ${r.rang} van ${r.van} · ${r.tot1} bp boven #1, ${r.tot5 > 0 ? r.tot5 + " bp boven #5" : "in de top 5"}${r.stap ? ` · stap ${sg(r.stap)} bp` : ""}`;
+    return `<td class="${r.rang <= 5 ? "in5" : ""}" title="${esc(tip)}"><b>${r.rang}${r.stap ? `<i class="${r.stap < 0 ? "down" : "up"}" aria-hidden="true">${r.stap < 0 ? "▼" : "▲"}</i>` : ""}</b><span>+${r.tot1}</span></td>`;
+  };
+  let lastSoort = null;
+  const body = [...by.values()].map((x) => {
+    const sep = lastSoort && x.soort !== lastSoort ? " sep" : ""; lastSoort = x.soort;
+    return `<tr class="${x.soort}${sep}"><th scope="row">${esc(x.naam)}</th>${PAGS.map((p) => cel(x.c[p])).join("")}</tr>`;
+  }).join("");
+  return `<div class="sh">Positie op Moneywise${pos.datum ? ` · ${dm(pos.datum)}` : ""}</div><table class="pos"><tr><th></th><th>NHG<br>5j</th><th>NHG<br>10j</th><th>NHG<br>20j</th><th>100%<br>10j</th></tr>${body}</table>
+    <div class="small">Plek in de ranglijst en afstand tot #1 in bp. Vetgedrukt groen = top 5; ▼▲ = stap sinds de vorige stand.</div>`;
 }
 
 function groupBy(arr, key) {
@@ -162,33 +310,79 @@ function groupBy(arr, key) {
   return [...m.entries()];
 }
 
-function mainPanel(soort, ed, items, li) {
+// Rentewijzigingen als matrix: verstrekker × scenario, stap in bp
+function matrix(mx) {
+  const rows = (mx && mx.rijen) || [];
+  if (!rows.length) return null;
+  const by = new Map();
+  rows.forEach((r) => { if (!by.has(r.naam)) by.set(r.naam, { naam: r.naam, soort: r.soort, c: {} }); by.get(r.naam).c[r.pagina] = r; });
+  const all = [...by.values()];
+  const steps = (x) => PAGS.map((p) => x.c[p] && x.c[p].stap).filter((s) => s);
+  const moved = all.filter((x) => steps(x).length);
+  const still = all.filter((x) => x.soort && !steps(x).length);
+  const minS = (x) => Math.min(...steps(x));
+  moved.sort((a, b) => (b.soort ? 1 : 0) - (a.soort ? 1 : 0) || minS(a) - minS(b) || a.naam.localeCompare(b.naam));
+  const alle = moved.flatMap(steps);
+  const neer = moved.filter((x) => steps(x).some((s) => s < 0)).length, op = moved.filter((x) => steps(x).some((s) => s > 0)).length;
+  const gem = alle.length ? Math.round(alle.reduce((t, s) => t + s, 0) / alle.length) : 0;
+  const samen = moved.length
+    ? `${neer ? `${neer} verlaagd` : ""}${neer && op ? ", " : ""}${op ? `${op} verhoogd` : ""} · gemiddeld ${sg(gem)} bp`
+    : "geen wijzigingen";
+  const cell = (x, p) => { const r = x.c[p]; if (!r) return `<td class="na">–</td>`; return `<td title="${esc(`${x.naam} ${PAG[p]}: ${pc(r.tarief)}%`)}">${r.stap ? stapHtml(r.stap) : `<span class="flat">·</span>`}</td>`; };
+  const tr = (x, cls) => `<tr class="${x.soort || ""}${cls ? " " + cls : ""}"><th scope="row" class="${nameCls(x.naam)}">${esc(x.naam)}</th>${PAGS.map((p) => cell(x, p)).join("")}</tr>`;
+  const body = moved.map((x) => tr(x)).join("") + (still.length ? `<tr class="kop"><td colspan="5">Eigen en gevolgde labels zonder wijziging</td></tr>` + still.map((x) => tr(x, "still")).join("") : "");
+  return { n: moved.length, html: `<details class="mx"${mobiel() ? "" : " open"}><summary><b>${moved.length} verstrekker${moved.length === 1 ? "" : "s"}</b>: ${samen}<span class="small"> · t.o.v. ${dm(mx.van)}</span></summary>
+    <table class="mtx"><tr><th></th>${PAGS.map((p) => `<th>${PAG[p].replace(" ", "<br>")}</th>`).join("")}</tr>${body}</table>
+    <div class="small">Stap in basispunten in het laagste reguliere tarief per verstrekker (Moneywise), stand ${dm(mx.tot)} tegen ${dm(mx.van)}.</div></details>` };
+}
+
+function mainPanel(soort, ed, items, li, x) {
+  SHARE.clear();
+  const reg = (i) => { SHARE.set(String(i.id), { kop: i.kop, zin: i.zin, bron_url: i.bron_url, soort, datum: ed.datum }); return i.id; };
+  const nw = (i) => (x.nieuw && x.nieuw.has(i.id) ? `<span class="nieuw">nieuw</span> ` : "");
+  const datumMeta = (i) => (i.nieuws_datum && (soort === "week" || i.nieuws_datum !== ed.datum) ? esc(kort(i.nieuws_datum)) : "");
   const by = (s) => items.filter((i) => i.sectie === s);
   const top = by("top"), nws = by("nieuws"), toez = by("toezicht"), bed = by("bedrijf");
   const dui = ed.duiding || [];
-  const duiBlk = block(soort === "week" ? "Weekduiding" : "Duiding van de week", dui.map((x) => item({ text: x.tekst, m: meta(pills(x.labels)) })).join(""), dui.length || null);
   const out = [];
+  if (x.gemist > 0) out.push(`<div class="gemist" role="status">Je hebt ${x.gemist === 1 ? "1 editie" : `${x.gemist} edities`} gemist sinds je laatste bezoek (${esc(kort(x.gezien))}). De belangrijkste berichten staan onder <a href="#eerder">Eerder</a>.</div>`);
+  // Binnenkort: komende data uit de agenda
+  const bk = x.bk || [];
+  if (bk.length) out.push(`<details class="binnen"><summary><b>Binnenkort</b> ${bk.map((b) => `<span class="bk">${esc(dm(b.datum))} ${esc(b.instantie || (b.tekst || "").split(" ").slice(0, 3).join(" "))}</span>`).join("")}</summary>${bk.map((b) => `<div class="bki"><b>${esc(kort(b.datum))}</b> ${b.instantie ? `<span class="small">${esc(b.instantie)}</span> ` : ""}${esc(b.tekst)}</div>`).join("")}</details>`);
+  const duiBlk = block(soort === "week" ? "Weekduiding" : "Duiding van de week", dui.map((d) => item({ text: d.tekst, m: meta(pills(d.labels)), labels: d.labels })).join(""), dui.length || null);
   if (soort === "week") out.push(duiBlk);
   out.push(block(soort === "week" ? "Top 5 van de week" : "Belangrijkst vandaag",
-    top.map((t, i) => item({ head: `<span class="num">${i + 1}</span>${esc(t.kop)}`, text: t.zin, sub: t.waarom ? `<b>Waarom relevant:</b> ${esc(t.waarom)}` : "", m: meta(pills(t.labels), src(t.bron_naam, t.bron_url)) })).join("") || item({ text: "Geen nieuws van betekenis in deze periode." }), top.length));
+    top.map((t, i) => item({ id: reg(t), labels: t.labels, head: `<span class="num">${i + 1}</span>${nw(t)}${esc(t.kop)}`, text: t.zin, sub: t.waarom ? `<b>Waarom relevant:</b> ${esc(t.waarom)}` : "", m: meta(pills(t.labels), datumMeta(t), src(t.bron_naam, t.bron_url)) })).join("") || item({ text: "Geen nieuws van betekenis in deze periode." }), top.length));
   const wt = ed.watch || [];
   out.push(block("Watchlist", wt.map((w) => item({ lead: esc(w.naam) + arrow(w.richting, w.per), text: w.tekst, m: meta(w.bron ? src(w.bron[0], w.bron[1]) : "") })).join(""), wt.length));
-  out.push(block("Bedrijven in beeld", bed.map((b) => item({ lead: esc(b.categorie), text: b.zin, m: meta(pills(b.labels), src(b.bron_naam, b.bron_url)) })).join(""), bed.length));
+  out.push(block("Bedrijven in beeld", bed.map((b) => item({ id: reg(b), labels: b.labels, head: b.kop ? nw(b) + esc(b.kop) : "", lead: b.kop ? "" : nw(b) + esc(b.categorie), text: b.zin, m: meta(b.kop ? esc(b.categorie) : "", pills(b.labels), datumMeta(b), src(b.bron_naam, b.bron_url)) })).join(""), bed.length));
   if (li.length) out.push(block(soort === "week" ? "LinkedIn deze week" : "Nieuw op LinkedIn", li.map((p) => liItem(p)).join("") + `<div class="item small"><a href="#linkedin">Alle LinkedIn-posts en de volglijst →</a></div>`, li.length));
-  out.push(block("Nieuws per categorie", groupBy(nws, "categorie").map(([c, its]) => `<div class="sg">${esc(c)}</div>` + its.map((i) => item({ text: i.zin, m: meta(pills(i.labels), src(i.bron_naam, i.bron_url)) })).join("")).join(""), nws.length));
-  let tr = groupBy(toez, "categorie").map(([c, its]) => `<div class="sg">${esc(c)}</div>` + its.map((i) => item({ text: i.zin, sub: i.impact ? `<b>Impact:</b> ${esc(i.impact)}` : "", m: meta(pills(i.labels), src(i.bron_naam, i.bron_url)) })).join("")).join("");
+  out.push(block("Nieuws per categorie", groupBy(nws, "categorie").map(([c, its]) => `<div class="sg">${esc(c)}</div>` + its.map((i) => item({ id: reg(i), labels: i.labels, head: i.kop ? nw(i) + esc(i.kop) : "", lead: i.kop ? "" : nw(i), text: i.zin, m: meta(pills(i.labels), datumMeta(i), src(i.bron_naam, i.bron_url)) })).join("")).join(""), nws.length));
+  let tr = groupBy(toez, "categorie").map(([c, its]) => `<div class="sg">${esc(c)}</div>` + its.map((i) => item({ id: reg(i), labels: i.labels, head: i.kop ? nw(i) + esc(i.kop) : "", lead: i.kop ? "" : nw(i), text: i.zin, sub: i.impact ? `<b>Impact:</b> ${esc(i.impact)}` : "", m: meta(pills(i.labels), datumMeta(i), src(i.bron_naam, i.bron_url)) })).join("")).join("");
   const ag = ed.agenda || [];
-  if (ag.length) tr += `<div class="sg">Komende data</div>` + ag.map((x) => item({ lead: `${esc(x.datum)} · ${esc(x.instantie)}`, text: x.tekst, m: meta(pills(x.labels)) })).join("");
+  if (ag.length) tr += `<div class="sg">Komende data</div>` + ag.map((a) => item({ lead: `${esc(a.datum)} · ${esc(a.instantie)}`, text: a.tekst, m: meta(pills(a.labels)), labels: a.labels })).join("");
   if (!tr && soort === "week") tr = item({ text: "Geen relevante toezicht- of beleidsberichten in deze periode." });
   out.push(block("Toezicht &amp; beleid", tr, toez.length || null));
+  // Rente: matrix uit de tarieven; zonder tarieven (vóór 23-11) de tekstlijst van de run
   const rw = ed.rente_wijzigingen || [];
-  let rr = rw.map((x) => item({ lead: esc(x.verstrekker) + arrow(x.richting), text: x.tekst, m: meta(esc(x.datum)) })).join("") || item({ text: "Geen rentewijzigingen gevonden." });
+  const m = matrix(x.mx);
+  let rr = m ? `<div class="item">${m.html}</div>` : (rw.map((r) => item({ lead: `<span class="${nameCls(r.verstrekker)}">${esc(r.verstrekker)}</span>` + arrow(r.richting), text: r.tekst, m: meta(esc(r.datum)) })).join("") || item({ text: "Geen rentewijzigingen gevonden." }));
   const vz = ed.vooruitzicht;
   if (vz && vz.tekst) rr += item({ text: vz.tekst, m: meta(vz.bron ? src(vz.bron[0], vz.bron[1]) : "") });
-  out.push(block(soort === "week" ? "Rente deze week" : "Rentewijzigingen", rr, rw.length));
+  out.push(block(soort === "week" ? "Rente deze week" : "Rentewijzigingen", rr, m ? m.n : rw.length, "rente"));
   const vb = ed.vooruitblik || [];
-  out.push(block("Vooruitblik volgende week", vb.map((x) => item({ lead: esc(x.datum), text: x.tekst, m: meta(pills(x.labels)) })).join(""), vb.length));
-  out.push(`<div class="foot">${ed.niet_gevonden ? `<b>Niet gevonden of achter betaalmuur:</b> ${esc(ed.niet_gevonden)}<br>` : ""}${ed.basis ? `<b>Basis:</b> ${esc(ed.basis)}<br>` : ""}Samengesteld door Claude op basis van openbare bronnen. Labels: ${pills(["Hypo"])} hypotheekexpert · ${pills(["Digi"])} digitalisering · ${pills(["Board"])} directie.</div>`);
+  out.push(block("Vooruitblik volgende week", vb.map((v) => item({ lead: esc(v.datum), text: v.tekst, m: meta(pills(v.labels)), labels: v.labels })).join(""), vb.length));
+  // Eerder: topberichten van de vorige dagedities
+  const er = x.eerder || [];
+  if (er.length) {
+    const rows = groupBy(er, "datum").map(([d, its]) => `<div class="sg"><a href="#dag/${esc(d)}">${esc(lang(d))}</a></div>` + its.map((i) => `<div class="item compact" ${i.labels && i.labels.length ? `data-l="${esc(i.labels.join(" "))}"` : ""}><a href="#dag/${esc(d)}/i${esc(i.id)}">${esc(i.kop || i.zin)}</a></div>`).join("")).join("");
+    out.push(`<details class="block eerder" id="eerder"${x.gemist > 0 ? " open" : ""}><summary class="bh">Eerder<span class="badge">${er.length}</span></summary>${rows}</details>`);
+  }
+  // Verantwoording: één regel; de productienotities van de run staan ingeklapt
+  const v = x.ver;
+  const vr = v && v.beoordeeld != null ? `<div class="ver">${v.beoordeeld ? `${v.beoordeeld} feedberichten uit ${v.bronnen} bronnen beoordeeld, ` : ""}${v.opgenomen} opgenomen${v.bijgewerkt ? ` · bijgewerkt ${new Date(v.bijgewerkt).toLocaleTimeString("nl-NL", { timeZone: "Europe/Amsterdam", hour: "2-digit", minute: "2-digit" })}` : ""}</div>` : "";
+  const notes = [ed.niet_gevonden ? `<b>Niet gevonden of achter betaalmuur:</b> ${esc(ed.niet_gevonden)}` : "", ed.basis ? `<b>Basis:</b> ${esc(ed.basis)}` : ""].filter(Boolean).join("<br>");
+  out.push(`<div class="foot">${vr}Samengesteld door Claude op basis van openbare bronnen. Labels: ${pills(["Hypo"])} hypotheekexpert · ${pills(["Digi"])} digitalisering · ${pills(["Board"])} directie.${notes ? `<details class="uitleg"><summary>Bronnen en beperkingen</summary>${notes}</details>` : ""}</div>`);
   return out.join("");
 }
 
@@ -208,7 +402,7 @@ function liItem(p, opts = {}) {
   const via = (p.gevonden_via === "media" ? `<span class="tag" title="Uitspraak uit de media; de LinkedIn-post zelf had geen vaststelbare datum">media</span>` : "")
     + (p.laat ? ` <span class="tag" title="Geplaatst vóór deze week, maar pas na de vorige weekmail gevonden">eerder geplaatst, deze week gevonden</span>` : "");
   const head = `<span class="av" aria-hidden="true">${esc(initials(p.auteur))}</span><span>${esc(p.auteur)}${p.functie ? ` <span class="fn">· ${esc(p.functie)}</span>` : ""}</span>`;
-  return item({ head, text: p.kern, sub: p.waarom ? `<b>Waarom relevant:</b> ${esc(p.waarom)}` : "", m: meta(dots(p.relevantie), pills(p.labels), opts.thema !== false && p.thema ? esc(p.thema) : "", esc(when), found, via, link) }).replace('class="item"', 'class="item li"');
+  return item({ head, labels: p.labels, text: p.kern, sub: p.waarom ? `<b>Waarom relevant:</b> ${esc(p.waarom)}` : "", m: meta(dots(p.relevantie), pills(p.labels), opts.thema !== false && p.thema ? esc(p.thema) : "", esc(when), found, via, link), cls: "li" });
 }
 
 async function liAccounts() {
@@ -229,13 +423,13 @@ async function linkedinView() {
   if (my !== rid) return;
   const groups = groupBy(accounts, "bedrijf").sort((a, b) => Math.min(...a[1].map((x) => x.prioriteit)) - Math.min(...b[1].map((x) => x.prioriteit)) || a[0].localeCompare(b[0]));
   const last = run && run[0];
-  $("#sub").innerHTML = last ? `laatste run ${esc(dmy(last.datum))}<br>${last.toegevoegd} nieuw` : "nog geen run";
+  $("#sub").innerHTML = last ? `laatste run ${esc(dmy(last.datum))}<span class="lang"><br>${last.toegevoegd} nieuw</span>` : "nog geen run";
   main.innerHTML = `<div class="bar">
     <select id="lb" aria-label="Bedrijf"><option value="">Alle bedrijven</option>${groups.map(([g]) => `<option>${esc(g)}</option>`).join("")}</select>
     <select id="lw" aria-label="Wie"><option value="">Iedereen</option><option value="persoon">Alleen bestuurders</option><option value="bedrijf">Alleen bedrijfspagina's</option></select>
     <select id="ll" aria-label="Label"><option value="">Alle labels</option><option>Hypo</option><option>Digi</option><option>Board</option></select>
     <select id="lp" aria-label="Periode"><option value="7">Laatste 7 dagen</option><option value="30">Laatste 30 dagen</option><option value="90" selected>Laatste 90 dagen</option><option value="0">Alles</option></select>
-    <input type="search" id="lq" aria-label="Zoeken in LinkedIn-posts" placeholder="Zoek in posts…" style="flex:1;min-width:140px">
+    <input type="search" id="lq" aria-label="Zoeken in LinkedIn-posts" placeholder="Zoek in posts…" class="fill">
   </div><div class="layout"><aside class="side" aria-label="Volglijst" id="lside"></aside><section class="mainp" id="lres" aria-live="polite"></section></div>`;
   const kind = new Map(accounts.map((a) => [a.id, a.soort]));
   let rq = 0;
@@ -260,7 +454,7 @@ async function linkedinView() {
       return;
     }
     $("#lres").innerHTML = groupBy(posts.map((p) => ({ ...p, _dag: liDay(p.post_datum) })), "_dag")
-      .map(([d, ps]) => `<div class="hit-date">${esc(lang(d))}</div><div class="block" style="margin-bottom:12px">${ps.map((p) => liItem(p)).join("").replace('class="item li"', 'class="item li" style="border-top:0"')}</div>`).join("")
+      .map(([d, ps]) => `<div class="hit-date">${esc(lang(d))}</div><div class="block flat-first">${ps.map((p) => liItem(p)).join("")}</div>`).join("")
       + `<div class="foot">Bron: openbare LinkedIn-posts die via zoekmachines vindbaar zijn, en uitspraken van gevolgde bestuurders in de media. De samenvatting is in eigen woorden; open de link voor de volledige post. Een post verschijnt pas als de plaatsingsdatum vaststaat (uit de postlink zelf of uit het artikel), soms enkele dagen na plaatsing.</div>`;
   };
   ["lb", "lw", "ll", "lp"].forEach((id) => ($("#" + id).onchange = run2));
@@ -281,12 +475,38 @@ function liSide(groups, posts, n, last) {
     const note = a.opmerking && !sig ? `<div class="small"><i>${esc(a.opmerking)}</i></div>` : "";
     return `<div class="la${a.soort === "bedrijf" ? " co" : ""}">${nm}${warn}${a.functie ? `<div class="small">${esc(a.functie)}</div>` : ""}${note}${a.laatste_post ? `<div class="small">laatste post ${esc(dm(a.laatste_post))}</div>` : ""}</div>`;
   }).join("") + `</div>`).join("");
-  const mobiel = window.matchMedia("(max-width:760px)").matches;
   return `<div class="sh">Activiteit ${n ? `${n} dagen` : "totaal"}</div>${bars || `<div class="small">Geen posts in deze periode.</div>`}`
-    + `<details class="more"${mobiel ? "" : " open"}><summary>Volglijst (${groups.reduce((t, [, a]) => t + a.length, 0)} accounts)</summary>`
+    + `<details class="more"${mobiel() ? "" : " open"}><summary>Volglijst (${groups.reduce((t, [, a]) => t + a.length, 0)} accounts)</summary>`
     + `<div class="sh">Volglijst</div><div class="small" style="margin-bottom:6px">${groups.reduce((t, [, a]) => t + a.length, 0)} accounts. Een <span class="warn">!</span> is een signaal om te controleren (bijv. een mogelijke functiewissel); beweeg erover voor uitleg.</div>${vl}`
     + (last ? `<div class="sh">Laatste run</div><div class="small">${esc(dmy(last.datum))}: ${last.toegevoegd} nieuw, ${last.overgeslagen} overgeslagen.</div>` : "")
     + `</details>`;
+}
+
+// ---------- zoeken (volledige tekst in de database, treffers gemarkeerd)
+const hl = (s, terms) => {
+  let h = esc(s);
+  terms.forEach((t) => { const e = esc(t).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); if (e.length >= 2) h = h.replace(new RegExp(`(${e})`, "gi"), "<mark>$1</mark>"); });
+  return h;
+};
+async function zoekView(q) {
+  const my = rid;
+  $("#kicker").textContent = "Zoeken"; $("#sub").innerHTML = "";
+  $("#zoekQ").value = q;
+  if (q.length < 2) { main.innerHTML = `<div class="empty">Typ minstens twee tekens in het zoekveld.</div>`; return; }
+  loading();
+  const { data, error } = await sb.rpc("zoek_items", { p_q: q, p_n: 80 });
+  if (my !== rid) return;
+  if (error) return fail(error);
+  // Woordstammen markeren: "aflossingsvrij" vindt ook "aflossingsvrije"
+  const terms = q.replace(/["()]/g, " ").split(/\s+/).filter((w) => w.length >= 2 && !/^(or|of|en|-.*)$/i.test(w)).map((w) => (w.length > 6 ? w.slice(0, w.length - 2) : w));
+  if (!data.length) { main.innerHTML = `<div class="empty">Niets gevonden voor “${esc(q)}”.<br><span class="small">Probeer een ander woord, of gebruik het <a href="#archief">archief</a> met filters.</span></div>`; return; }
+  const seen = new Set();
+  main.innerHTML = `<div class="wrap"><div class="small">${data.length} berichten${data.length === 80 ? " (eerste 80)" : ""} voor “${esc(q)}” · nieuwste eerst · <a href="#archief">verfijn in het archief</a></div>` + data.map((i) => {
+    const key = i.soort + i.datum; let head = "";
+    if (!seen.has(key)) { seen.add(key); head = `<div class="hit-date"><a href="#${esc(i.soort)}/${esc(i.datum)}">${esc(lang(i.datum))} · ${i.soort === "week" ? "weekoverzicht" : "dagoverzicht"}</a></div>`; }
+    const sub = i.waarom ? `<b>Waarom relevant:</b> ${hl(i.waarom, terms)}` : i.impact ? `<b>Impact:</b> ${hl(i.impact, terms)}` : "";
+    return head + `<div class="block flat-first"><div class="item"><div class="hd"><a href="#${esc(i.soort)}/${esc(i.datum)}/i${esc(i.id)}">${i.kop ? hl(i.kop, terms) : esc(i.categorie || i.sectie)}</a></div>${hl(i.zin, terms)}${sub ? `<div class="why">${sub}</div>` : ""}${meta(esc(i.categorie || i.sectie), pills(i.labels), i.nieuws_datum ? `nieuws ${esc(dmy(i.nieuws_datum))}` : "", src(i.bron_naam, i.bron_url))}</div></div>`;
+  }).join("") + `</div>`;
 }
 
 // ---------- archief
@@ -301,7 +521,7 @@ async function archiefView() {
   if (my !== rid) return;
   const catList = catCache || [];
   main.innerHTML = `<div class="bar">
-    <input type="search" id="q" aria-label="Zoeken in nieuws" placeholder="Zoeken in nieuws…" style="flex:1;min-width:160px">
+    <input type="search" id="q" aria-label="Zoeken in nieuws" placeholder="Zoeken in nieuws…" class="fill">
     <select id="lab" aria-label="Label"><option value="">Alle labels</option><option>Hypo</option><option>Digi</option><option>Board</option></select>
     <select id="sec" aria-label="Soort"><option value="">Alle soorten</option><option value="top">Top</option><option value="nieuws">Nieuws</option><option value="toezicht">Toezicht</option><option value="bedrijf">Bedrijven</option></select>
     <select id="cat" aria-label="Categorie"><option value="">Alle categorieën</option>${catList.map((c) => `<option>${esc(c)}</option>`).join("")}</select>
@@ -329,7 +549,7 @@ async function archiefView() {
     $("#res").innerHTML = `<div class="small">${data.length} resultaten${data.length === 300 ? " (eerste 300; verfijn je zoekopdracht)" : ""}</div>` + data.map((i) => {
       const key = i.editions.soort + i.editions.datum; let head = "";
       if (!seen.has(key)) { seen.add(key); head = `<div class="hit-date"><a href="#${i.editions.soort}/${i.editions.datum}">${esc(lang(i.editions.datum))} · ${i.editions.soort === "week" ? "weekoverzicht" : "dagoverzicht"}</a></div>`; }
-      return head + `<div class="block" style="margin-bottom:8px">${item({ head: i.kop ? esc(i.kop) : "", text: i.zin, sub: i.waarom ? `<b>Waarom relevant:</b> ${esc(i.waarom)}` : i.impact ? `<b>Impact:</b> ${esc(i.impact)}` : "", m: meta(esc(i.categorie || i.sectie), pills(i.labels), `nieuws ${esc(dmy(i.nieuws_datum))}`, src(i.bron_naam, i.bron_url)) }).replace('class="item"', 'class="item" style="border-top:0"')}</div>`;
+      return head + `<div class="block flat-first">${item({ head: i.kop ? `<a href="#${i.editions.soort}/${i.editions.datum}/i${esc(i.id)}">${esc(i.kop)}</a>` : "", text: i.zin, sub: i.waarom ? `<b>Waarom relevant:</b> ${esc(i.waarom)}` : i.impact ? `<b>Impact:</b> ${esc(i.impact)}` : "", m: meta(esc(i.categorie || i.sectie), pills(i.labels), `nieuws ${esc(dmy(i.nieuws_datum))}`, src(i.bron_naam, i.bron_url)) })}</div>`;
     }).join("");
   };
   $("#go").onclick = run; $("#q").addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
@@ -339,34 +559,73 @@ async function archiefView() {
 
 // ---------- grafieken
 const CH = {}; let chSeq = 0; // per grafiek: schaalfuncties en data voor de hover
+const KLEUR = ["#4F46E5", "#16A34A", "#D97706", "#0EA5E9", "#DB2777", "#64748B", "#7C3AED", "#B45309"];
 async function grafiekenView() {
   const my = rid;
   $("#kicker").textContent = "Grafieken"; $("#sub").innerHTML = ""; loading();
-  const { data, error } = await sb.from("kerncijfers").select("datum,rente10_ltv100,swap10,marge_bp,top5_nhg").order("datum");
+  const [{ data, error }] = await Promise.all([
+    sb.from("kerncijfers").select("datum,rente10_ltv100,swap10,marge_bp,top5_nhg,verouderd").order("datum"),
+    eigenLabels(),
+  ]);
   if (my !== rid) return;
   if (error) return fail(error);
   if (!data.length) { main.innerHTML = `<div class="empty">Nog geen kerncijfers in de database.</div>`; return; }
-  main.innerHTML = `<div class="bar"><select id="rng" aria-label="Periode"><option value="30">Laatste 30 dagen</option><option value="90" selected>Laatste 90 dagen</option><option value="365">Laatste jaar</option><option value="0">Alles</option></select></div><div class="wrap"><div class="charts" id="ch"></div></div>`;
+  const pagKeuze = pref.get("grafiekPagina", "nhg_10");
+  main.innerHTML = `<div class="bar"><select id="rng" aria-label="Periode"><option value="30">Laatste 30 dagen</option><option value="90" selected>Laatste 90 dagen</option><option value="365">Laatste jaar</option><option value="0">Alles</option></select></div>
+    <div class="wrap"><div class="charts" id="ch"></div>
+    <div class="chart wide" id="tarbox"><h3>Tarief per aanbieder</h3>
+      <div class="tctl"><select id="tpag" aria-label="Scenario">${PAGS.map((p) => `<option value="${p}" ${p === pagKeuze ? "selected" : ""}>${PAG[p]}</option>`).join("")}</select><span class="small" id="tinfo"></span></div>
+      <div id="tnames" class="tnames" role="group" aria-label="Aanbieders"></div><div id="tchart"></div></div></div>`;
   const ch = $("#ch");
   const draw = () => {
-    for (const k in CH) delete CH[k];
-    chSeq = 0;
+    for (const k in CH) if (!k.startsWith("t")) delete CH[k];
     const n = +$("#rng").value;
     const cut = n ? iso(new Date(Date.now() - n * 864e5)) : "";
     const rows = data.filter((r) => r.datum >= cut);
     const avg5 = (l) => (Array.isArray(l) && l.length ? l.reduce((a, x) => a + +x[1], 0) / l.length : null);
-    const pts = (f) => rows.filter((r) => f(r) != null).map((r) => ({ x: r.datum, y: +f(r) }));
+    const pts = (f, veld) => rows.filter((r) => f(r) != null && !(veld && (r.verouderd || []).includes(veld))).map((r) => ({ x: r.datum, y: +f(r) }));
+    const overgeslagen = rows.filter((r) => (r.verouderd || []).includes("top5_nhg")).length;
     ch.innerHTML = [
-      chart("Hypotheekrente 10j (100% LTV) en swaprente 10j, %", [["Hypotheekrente", pts((r) => r.rente10_ltv100), "#4F46E5"], ["Swaprente", pts((r) => r.swap10), "#0EA5E9"]], 2),
-      chart("Rentemarge (bp), norm 125", [["Marge", pts((r) => r.marge_bp), "#D97706"]], 0, 125),
-      chart("Gemiddelde 5 laagste tarieven met NHG, 10j (%)", [["Top 5 NHG", pts((r) => avg5(r.top5_nhg)), "#16A34A"]], 2),
+      chart("Hypotheekrente 10j (100% LTV), %", [["Hypotheekrente", pts((r) => r.rente10_ltv100), "#4F46E5"]], 2),
+      chart("Swaprente 10j, %", [["Swaprente", pts((r) => r.swap10), "#0EA5E9"]], 2),
+      chart("Rentemarge, bp", [["Marge", pts((r) => r.marge_bp), "#D97706"]], 0),
+      chart("Gemiddelde 5 laagste tarieven met NHG, 10j (%)", [["Top 5 NHG", pts((r) => avg5(r.top5_nhg), "top5_nhg"), "#16A34A"]], 2, null,
+        overgeslagen ? `${overgeslagen} ${overgeslagen === 1 ? "dag" : "dagen"} overgeslagen: de bronpagina was die dag verouderd.` : ""),
     ].join("");
   };
+  // Tarief per aanbieder uit de tariefdatabase (sinds 23-11-2026)
+  let tdata = [], tsel = null;
+  const tdraw = () => {
+    const names = [...new Set(tdata.map((r) => r.naam))].sort((a, b) => a.localeCompare(b));
+    if (!tsel) {
+      const laatste = tdata.length ? tdata[tdata.length - 1].datum : null;
+      const beste = tdata.filter((r) => r.datum === laatste).sort((a, b) => a.tarief - b.tarief)[0];
+      tsel = new Set(pref.get("grafiekNamen", null) || [...names.filter((x) => labelCache && labelCache.has(x)), beste && beste.naam].filter(Boolean));
+    }
+    $("#tnames").innerHTML = names.map((x) => `<label class="tn ${nameCls(x)}"><input type="checkbox" value="${esc(x)}" ${tsel.has(x) ? "checked" : ""}> ${esc(x)}</label>`).join("");
+    $("#tnames").querySelectorAll("input").forEach((c) => (c.onchange = () => {
+      if (c.checked && tsel.size >= 8) { c.checked = false; $("#tinfo").textContent = "Maximaal 8 aanbieders tegelijk."; return; }
+      c.checked ? tsel.add(c.value) : tsel.delete(c.value);
+      pref.set("grafiekNamen", [...tsel]); tdraw();
+    }));
+    const series = [...tsel].filter((x) => names.includes(x)).map((x, i) => [x, tdata.filter((r) => r.naam === x).map((r) => ({ x: r.datum, y: +r.tarief })), KLEUR[i % KLEUR.length]]);
+    $("#tchart").innerHTML = series.length ? chart("", series, 2, null, "", "t", Math.max(340, Math.min(960, $("#tchart").clientWidth || 640))) : `<div class="small">Kies een of meer aanbieders.</div>`;
+    $("#tinfo").textContent = tdata.length ? `Laagste reguliere tarief per aanbieder (Moneywise), ${dm(tdata[0].datum)} t/m ${dm(tdata[tdata.length - 1].datum)}.` : "";
+  };
+  const tload = async () => {
+    const p = $("#tpag").value; pref.set("grafiekPagina", p);
+    $("#tchart").innerHTML = `<div class="small">Laden…</div>`;
+    const { data: td, error: te } = await safe(sb.from("tarief_dag").select("datum,naam,tarief").eq("pagina", p).order("datum").limit(2000));
+    if (my !== rid) return;
+    if (te || !td) { $("#tchart").innerHTML = `<div class="small">Tarieven niet beschikbaar.</div>`; return; }
+    tdata = td; tdraw();
+  };
   // Hover/aanraken: cursorlijn, punten en een tekstballon met de waarden op die datum.
-  const hide = (c) => { c.querySelectorAll(".cur,.dot").forEach((o) => o.setAttribute("visibility", "hidden")); c.querySelector(".tip").hidden = true; };
+  const wrap = main.querySelector(".wrap");
+  const hide = (c) => { c.querySelectorAll(".cur,.dot").forEach((o) => o.setAttribute("visibility", "hidden")); const t = c.querySelector(".tip"); if (t) t.hidden = true; };
   const move = (e) => {
     const c = e.target.closest && e.target.closest(".chart[data-c]");
-    ch.querySelectorAll(".chart").forEach((o) => o !== c && hide(o));
+    wrap.querySelectorAll(".chart[data-c]").forEach((o) => o !== c && hide(o));
     const m = c && CH[c.dataset.c]; if (!m) return;
     const svg = c.querySelector("svg"), r = svg.getBoundingClientRect();
     const t = m.x0 + (((e.clientX - r.left) * (m.W / r.width) - m.L) / (m.W - m.L - m.R)) * (m.x1 - m.x0);
@@ -375,11 +634,11 @@ async function grafiekenView() {
     if (!best) return hide(c);
     const bx = m.X(dObj(best).getTime());
     const cur = c.querySelector(".cur"); cur.setAttribute("x1", bx); cur.setAttribute("x2", bx); cur.setAttribute("visibility", "visible");
-    const dots = c.querySelectorAll(".dot"); let lines = "";
+    const dts = c.querySelectorAll(".dot"); let lines = "";
     m.series.forEach(([n, p, col], i) => {
       const q = p.find((z) => z.x === best);
-      if (!q) return dots[i].setAttribute("visibility", "hidden");
-      dots[i].setAttribute("cx", bx); dots[i].setAttribute("cy", m.Y(q.y)); dots[i].setAttribute("visibility", "visible");
+      if (!q) return dts[i].setAttribute("visibility", "hidden");
+      dts[i].setAttribute("cx", bx); dts[i].setAttribute("cy", m.Y(q.y)); dts[i].setAttribute("visibility", "visible");
       lines += `<div><span style="color:${col}">●</span> ${esc(n)}: <b>${m.fmt(q.y)}</b></div>`;
     });
     const tip = c.querySelector(".tip");
@@ -388,29 +647,31 @@ async function grafiekenView() {
     tip.style.left = Math.max(4, Math.min(svg.offsetLeft + bx * (r.width / m.W) - w / 2, c.clientWidth - w - 4)) + "px";
     tip.style.top = svg.offsetTop + 4 + "px";
   };
-  ch.onpointermove = move; ch.onpointerdown = move;
-  ch.onpointerleave = () => ch.querySelectorAll(".chart").forEach(hide);
+  wrap.onpointermove = move; wrap.onpointerdown = move;
+  wrap.onpointerleave = () => wrap.querySelectorAll(".chart[data-c]").forEach(hide);
   $("#rng").onchange = draw; draw();
+  $("#tpag").onchange = () => { tsel = null; tload(); };
+  tload();
 }
-function chart(title, series, dec, ref) {
+function chart(title, series, dec, ref, note, prefix, breed) {
   const all = series.flatMap((s) => s[1]);
   if (all.length < 2) return `<div class="chart"><h3>${esc(title)}</h3><div class="small">Te weinig datapunten voor een grafiek.</div></div>`;
-  const W = 640, H = 240, L = 46, R = 12, T = 12, B = 28;
+  const W = breed || 460, H = breed ? Math.max(240, Math.round(breed * 0.32)) : 250, L = 46, R = 12, T = 12, B = 28;
   const xs = all.map((p) => dObj(p.x).getTime()); const x0 = Math.min(...xs), x1 = Math.max(...xs);
-  let ys = all.map((p) => p.y); if (ref != null) ys.push(ref);
-  let y0 = Math.min(...ys), y1 = Math.max(...ys); const pad = (y1 - y0) * 0.1 || 1; y0 -= pad; y1 += pad;
+  const ys = all.map((p) => p.y); if (ref != null) ys.push(ref);
+  let y0 = Math.min(...ys), y1 = Math.max(...ys); const pad = (y1 - y0) * 0.1 || (dec ? 0.05 : 1); y0 -= pad; y1 += pad;
   const X = (t) => L + ((t - x0) / (x1 - x0 || 1)) * (W - L - R), Y = (v) => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
   const fmt = (v) => (dec ? v.toFixed(dec).replace(".", ",") : Math.round(v));
-  const id = "c" + chSeq++;
+  const id = (prefix || "c") + chSeq++;
   CH[id] = { series, X, Y, x0, x1, W, L, R, fmt };
   let g = "";
   for (let i = 0; i <= 4; i++) { const v = y0 + ((y1 - y0) * i) / 4, y = Y(v); g += `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="#E2E8F0"/><text x="${L - 6}" y="${y + 4}" text-anchor="end" font-size="11" fill="#64748B">${fmt(v)}</text>`; }
   for (let i = 0; i <= 3; i++) { const t = x0 + ((x1 - x0) * i) / 3; g += `<text x="${X(t)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="#64748B">${dm(iso(new Date(t)))}</text>`; }
   if (ref != null) g += `<line x1="${L}" x2="${W - R}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="#D97706" stroke-dasharray="4 4"/>`;
-  const lines = series.map(([n, p, c]) => p.length ? `<polyline fill="none" stroke="${c}" stroke-width="2" points="${p.map((q) => `${X(dObj(q.x).getTime())},${Y(q.y)}`).join(" ")}"/>` : "").join("");
+  const lines = series.map(([, p, c]) => p.length ? `<polyline fill="none" stroke="${c}" stroke-width="2" points="${p.map((q) => `${X(dObj(q.x).getTime())},${Y(q.y)}`).join(" ")}"/>` : "").join("");
   const hover = `<line class="cur" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="#94A3B8" visibility="hidden"/>` + series.map(([, , c]) => `<circle class="dot" r="4" fill="${c}" stroke="#fff" stroke-width="1.5" visibility="hidden"/>`).join("");
   const legend = series.map(([n, , c]) => `<span style="color:${c};font-weight:bold;margin-right:12px">● ${esc(n)}</span>`).join("");
-  return `<div class="chart" data-c="${id}"><h3>${esc(title)}</h3><div class="small">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${g}${lines}${hover}</svg><div class="tip" hidden></div></div>`;
+  return `<div class="chart" data-c="${id}">${title ? `<h3>${esc(title)}</h3>` : ""}<div class="small">${legend}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title || series.map((s) => s[0]).join(", "))}">${g}${lines}${hover}</svg><div class="tip" hidden></div>${note ? `<div class="small">${esc(note)}</div>` : ""}</div>`;
 }
 
 boot();
