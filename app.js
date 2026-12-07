@@ -672,7 +672,7 @@ async function dossiersView(slug) {
   main.innerHTML = `<div class="bar">
       <div class="lf" role="group" aria-label="Toon dossiers voor"><span class="small">Voor:</span>${LABELS.map((l) => `<button type="button" class="pill-btn ${l}" data-l="${l}" aria-pressed="${f.includes(l)}">${l}</button>`).join("")}</div>
       <label class="small dvolg"><input type="checkbox" id="dvolg"${pref.get("dosAlleenVolg", false) ? " checked" : ""}> alleen gevolgd</label>
-      <span class="grow"></span>${dosKeuze(lijst, null)}
+      <span class="grow"></span>${dosKeuze(lijst, null)}${pdfKnoppen()}
     </div>
     <div class="wrap">
       <section class="komt" aria-label="Wat komt eraan"><div class="dsec-t">Wat komt eraan <span class="small">besluiten, deadlines en data uit alle dossiers</span></div><div id="komtSvg"></div><div id="komtLater" class="small"></div></section>
@@ -685,6 +685,7 @@ async function dossiersView(slug) {
     // volgorde komt uit de database (score); filters halen alleen dossiers weg
     const zicht = lijst.map((d, k) => ({ ...d, plek: k + 1 })).filter((d) => (!fl.length || (d.labels || []).some((l) => fl.includes(l)))
       && (!alleen || vs.includes(d.slug)));
+    zichtbaar = zicht;
     $("#dgrid").innerHTML = zicht.map((d) => dossierKaart(d, vs.includes(d.slug))).join("") || `<div class="empty">Geen dossiers in deze selectie.</div>`;
   };
   main.querySelectorAll(".lf .pill-btn").forEach((b) => (b.onclick = () => {
@@ -694,6 +695,11 @@ async function dossiersView(slug) {
   }));
   $("#dvolg").onchange = (e) => { pref.set("dosAlleenVolg", e.target.checked); teken(); };
   $("#dKies").onchange = (e) => { if (e.target.value) location.hash = "#dossiers/" + e.target.value; };
+  let zichtbaar = lijst;
+  const maakOverzicht = () => pdfOverzicht(zichtbaar, kom || []);  // de PDF volgt de filters op het scherm
+  $("#dPdf").onclick = (e) => pdfKnop(e.currentTarget, maakOverzicht);
+  $("#dPdfDl").onclick = (e) => pdfKnop(e.currentTarget, maakOverzicht);
+  jspdfVoorladen();
   $("#dgrid").onclick = (e) => {
     const s = e.target.closest(".ster");
     if (s) { wisselVolg(s.dataset.slug); teken(); return; }
@@ -794,7 +800,7 @@ async function dossierView(slug) {
       <button type="button" class="btn ghost nav" id="dVorig" ${vorigD ? "" : "disabled"} aria-label="Vorig dossier${vorigD ? ": " + esc(vorigD.titel) : ""}"><span aria-hidden="true">←</span></button>
       ${L.length ? dosKeuze(L, slug) : ""}
       <button type="button" class="btn ghost nav" id="dVolg" ${volgD ? "" : "disabled"} aria-label="Volgend dossier${volgD ? ": " + esc(volgD.titel) : ""}"><span aria-hidden="true">→</span></button>
-      <span class="grow"></span>${ster(slug)}<button type="button" class="btn ghost" id="dDeel">Deel</button></div>
+      <span class="grow"></span>${ster(slug)}<button type="button" class="btn ghost" id="dDeel" title="Kopieer de link naar dit dossier">Deel link</button>${pdfKnoppen()}</div>
     <header class="dhero">
       <div class="dh-k"><span class="dstat ${esc(d.status)}">${STATUS[d.status] || ""}</span>${pills(d.labels)}${nieuwSinds ? `<span class="nieuw">${nieuwSinds} nieuw sinds je vorige bezoek</span>` : ""}</div>
       <h2>${esc(d.titel)}</h2>
@@ -836,6 +842,9 @@ async function dossierView(slug) {
   if (kies) kies.onchange = (e) => (location.hash = "#dossiers/" + e.target.value);
   $("#dVorig").onclick = () => vorigD && (location.hash = "#dossiers/" + vorigD.slug);
   $("#dVolg").onclick = () => volgD && (location.hash = "#dossiers/" + volgD.slug);
+  $("#dPdf").onclick = (e) => pdfKnop(e.currentTarget, pdfDossier);
+  $("#dPdfDl").onclick = (e) => pdfKnop(e.currentTarget, pdfDossier);
+  jspdfVoorladen();
   const sterKlik = () => { wisselVolg(slug); main.querySelector(".bar .ster").outerHTML = ster(slug); main.querySelector(".bar .ster").onclick = sterKlik; };
   main.querySelector(".bar .ster").onclick = sterKlik;
   $("#dDeel").onclick = async (e) => {
@@ -846,7 +855,7 @@ async function dossierView(slug) {
       const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
       document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch { ok = false; } ta.remove();
     }
-    e.target.textContent = ok ? "Gekopieerd ✓" : "Kopiëren lukte niet"; setTimeout(() => (e.target.textContent = "Deel"), 2000);
+    e.target.textContent = ok ? "Gekopieerd ✓" : "Kopiëren lukte niet"; setTimeout(() => (e.target.textContent = "Deel link"), 2000);
   };
   main.querySelectorAll(".dfilt .rchip[data-rol]").forEach((b) => (b.onclick = () => {
     const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
@@ -958,6 +967,210 @@ function tijdlijnTeken() {
 }
 let dosResize = null;
 window.addEventListener("resize", () => { clearTimeout(dosResize); dosResize = setTimeout(() => { if (location.hash.startsWith("#dossiers/")) tijdlijnTeken(); else if (location.hash.startsWith("#dossiers")) komendTeken(); }, 220); });
+
+// ---------- PDF van het dossieroverzicht of van één dossier, en mailen (sinds 7-12-2026)
+// De PDF wordt in de browser gemaakt met jsPDF (zelf gehost, pas geladen bij gebruik). Mailen: waar het systeem
+// bestanden kan delen (telefoon, Chrome/Edge op Windows) gaat de PDF via het deelmenu naar de mailapp, als bijlage.
+// Anders wordt de PDF gedownload en opent het mailprogramma met onderwerp en tekst; de bijlage voeg je zelf toe
+// (een mailto-link kan geen bijlage meegeven).
+const JSPDF_SRC = "vendor/jspdf-4.2.1.umd.min.js";
+const JSPDF_SRI = "sha384-qovJwSBbRDPP5cEjCp8S0UP66wrvnjaa60XMOGzTNanrThcrGfXfnZkvgY8N1KT3";
+let jspdfLaden = null;
+function laadJsPDF() {
+  if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+  if (!jspdfLaden) jspdfLaden = new Promise((ok, nee) => {
+    const s = document.createElement("script");
+    s.src = JSPDF_SRC; s.integrity = JSPDF_SRI; s.crossOrigin = "anonymous";
+    s.onload = () => (window.jspdf && window.jspdf.jsPDF ? ok(window.jspdf.jsPDF) : nee(new Error("jsPDF niet beschikbaar")));
+    s.onerror = () => { jspdfLaden = null; nee(new Error("jsPDF kon niet worden geladen")); };
+    document.head.appendChild(s);
+  });
+  return jspdfLaden;
+}
+// De standaardletter van een PDF kent alleen Windows-1252: andere tekens omzetten of weglaten
+const WINANSI = new Set("€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ");
+const pdfT = (s) => String(s ?? "").replace(/−/g, "-").replace(/→/g, "->").replace(/[★☆]/g, "*").replace(/ /g, " ")
+  .replace(/[^\x00-\xFF]/gu, (c) => (WINANSI.has(c) ? c : ""));
+const bestandsnaam = (s) => s.normalize("NFC").replace(/[^\p{L}\p{N} ._-]/gu, "").replace(/\s+/g, " ").trim();
+const GRIJS = [100, 116, 139], DONKER = [15, 23, 42], INDIGO = [49, 46, 129];
+
+function pdfSchrijver(jsPDF) {
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const W = 210, H = 297, M = 18, B = W - 2 * M, ONDER = H - 18;
+  let y = M;
+  const ruimte = (h) => { if (y + h > ONDER) { doc.addPage(); y = M; } };
+  const zet = (size, stijl, kleur) => { doc.setFont("helvetica", stijl); doc.setFontSize(size); doc.setTextColor(...kleur); };
+  const lh = (size, f = 1.38) => size * 0.3528 * f;
+  const tekst = (t, { size = 10, stijl = "normal", kleur = DONKER, x = 0, na = 1.6 } = {}) => {
+    if (!t) return;
+    zet(size, stijl, kleur);
+    doc.splitTextToSize(pdfT(t), B - x).forEach((r) => { ruimte(lh(size)); doc.text(r, M + x, y + lh(size) * 0.78); y += lh(size); });
+    y += na;
+  };
+  const kop = (t) => { ruimte(14); y += 1; tekst(t.toUpperCase(), { size: 7.5, stijl: "bold", kleur: GRIJS, na: 0.8 }); };
+  const opsom = (items, size = 9.5) => items.forEach((t) => {
+    zet(size, "normal", DONKER);
+    doc.splitTextToSize(pdfT(t), B - 5).forEach((r, k) => { ruimte(lh(size)); if (!k) doc.text("•", M + 1, y + lh(size) * 0.78); doc.text(r, M + 5, y + lh(size) * 0.78); y += lh(size); });
+    y += 0.8;
+  });
+  // twee kolommen: links een datum, rechts de tekst (met optioneel een vet begin); de eerste regel wordt apart
+  // afgebroken, zodat het vette deel en de gewone tekst samen precies passen
+  const rij = (links, vet, rest, { size = 9.5, breedte = 26 } = {}) => {
+    const bw = B - breedte, x0 = M + breedte;
+    const regels = [];  // [{vet, tekst}]
+    zet(size, "bold", DONKER);
+    const vetR = vet ? doc.splitTextToSize(pdfT(vet), bw) : [];
+    vetR.forEach((r) => regels.push({ vet: r, tekst: "" }));
+    let restT = pdfT(rest || "").trim();
+    if (restT) {
+      zet(size, "normal", DONKER);
+      if (regels.length) {
+        const laatste = regels[regels.length - 1];
+        zet(size, "bold", DONKER); const wv = doc.getTextWidth(laatste.vet) + size * 0.3528 * 0.6;
+        zet(size, "normal", DONKER);
+        const ruimteOver = bw - wv;
+        if (ruimteOver > 20) {
+          const eerste = doc.splitTextToSize(restT, ruimteOver)[0] || "";
+          laatste.tekst = eerste; laatste.x = wv;
+          restT = restT.slice(eerste.length).trim();
+        }
+      }
+      if (restT) doc.splitTextToSize(restT, bw).forEach((r) => regels.push({ vet: "", tekst: r }));
+    }
+    ruimte(lh(size) * Math.min(regels.length, 2));
+    zet(size, "bold", GRIJS); doc.text(pdfT(links), M, y + lh(size) * 0.78);
+    regels.forEach((r) => {
+      ruimte(lh(size));
+      const yy = y + lh(size) * 0.78;
+      if (r.vet) { zet(size, "bold", DONKER); doc.text(r.vet, x0, yy); }
+      if (r.tekst) { zet(size, "normal", DONKER); doc.text(r.tekst, x0 + (r.vet ? r.x || 0 : 0), yy); }
+      y += lh(size);
+    });
+    y += 1;
+  };
+  const lijn = () => { ruimte(4); y += 1; doc.setDrawColor(203, 213, 225); doc.setLineWidth(0.3); doc.line(M, y, W - M, y); y += 4; };
+  const voet = (titel) => {
+    const n = doc.getNumberOfPages();
+    for (let i = 1; i <= n; i++) {
+      doc.setPage(i); zet(7.5, "normal", GRIJS);
+      doc.text(pdfT(`${titel} · Hypotheekmarkt · vertrouwelijk`), M, H - 9);
+      doc.text(`pagina ${i} van ${n}`, W - M, H - 9, { align: "right" });
+    }
+  };
+  return { doc, tekst, kop, opsom, rij, lijn, voet };
+}
+const datumKort = (d) => `${+d.slice(8, 10)} ${MNDK[+d.slice(5, 7) - 1]} ${d.slice(0, 4)}`;
+const momentLinks = (m) => (m.label || m.datum_label || datumKort(m.datum));
+
+// Overzicht: wat komt eraan, en per dossier kern, stand, duiding, open vragen en volgende moment
+async function pdfOverzicht(lijst, kom) {
+  const [jsPDF, { data: teksten }] = await Promise.all([laadJsPDF(), safe(sb.from("dossiers").select("slug,stand,betekenis,open_vragen,stand_bijgewerkt").eq("actief", true))]);
+  const T = new Map((teksten || []).map((d) => [d.slug, d]));
+  const p = pdfSchrijver(jsPDF), nu = vandaag();
+  p.tekst("Hypotheekmarkt · Dossiers", { size: 20, stijl: "bold", kleur: INDIGO, na: 0.5 });
+  p.tekst(`Stand ${lang(nu)} · ${lijst.length} ${lijst.length === 1 ? "dossier" : "dossiers"}`, { size: 10, kleur: GRIJS, na: 0.5 });
+  p.tekst("Volgorde: aantal berichten plus 3 voor elk bericht van de afgelopen 7 dagen.", { size: 8.5, kleur: GRIJS, na: 3 });
+  const slugs = new Set(lijst.map((d) => d.slug));
+  const komend = (kom || []).filter((m) => m.dossiers && slugs.has(m.dossiers.slug)).slice(0, 14);
+  if (komend.length) {
+    p.kop("Wat komt eraan");
+    komend.forEach((m) => p.rij(momentLinks(m), m.dossiers.titel + ":", m.titel + (m.zeker ? "" : " (datum onzeker)"), { breedte: 30 }));
+    p.lijn();
+  }
+  lijst.forEach((d, k) => {
+    const t = T.get(d.slug) || {};
+    p.tekst(`${k + 1}. ${d.titel}`, { size: 13, stijl: "bold", na: 0.4 });
+    p.tekst([STATUS[d.status], (d.labels || []).join(", "), `${d.n} berichten`, d.n7 ? `${d.n7} deze week` : "", d.laatste ? `laatste ${datumKort(d.laatste)}` : ""].filter(Boolean).join(" · "), { size: 8.5, kleur: GRIJS, na: 1 });
+    p.tekst(d.kern, { size: 10, stijl: "italic", na: 1.5 });
+    if (t.stand) { p.kop("Stand van zaken"); p.tekst(t.stand, { size: 9.5 }); }
+    if (t.betekenis) { p.kop("Wat betekent het voor ons"); p.tekst(t.betekenis, { size: 9.5 }); }
+    if ((t.open_vragen || []).length) { p.kop("Open vragen"); p.opsom(t.open_vragen); }
+    if (d.volgende) { p.kop("Volgende moment"); p.rij(momentLinks(d.volgende), d.volgende.titel, "", { breedte: 30 }); }
+    if (t.stand_bijgewerkt) p.tekst(`Stand bijgewerkt ${tijdDag(t.stand_bijgewerkt)}.`, { size: 7.5, kleur: GRIJS, na: 0.5 });
+    if (k < lijst.length - 1) p.lijn();
+  });
+  p.voet("Dossieroverzicht");
+  const top = lijst.slice(0, 5).map((d, k) => `${k + 1}. ${d.titel} (${d.n} berichten${d.n7 ? `, ${d.n7} deze week` : ""})`).join("\n");
+  const kTxt = komend.slice(0, 5).map((m) => `- ${momentLinks(m)}: ${m.titel} (${m.dossiers.titel})`).join("\n");
+  return {
+    blob: p.doc.output("blob"), naam: `Hypotheekmarkt dossiers ${nu}.pdf`, onderwerp: `Hypotheekmarkt: dossieroverzicht ${datumKort(nu)}`,
+    tekst: `Bijgaand het dossieroverzicht van de hypotheekmarkt, stand ${lang(nu)}.\n\nBovenaan:\n${top}${kTxt ? `\n\nWat komt eraan:\n${kTxt}` : ""}`,
+  };
+}
+
+// Eén dossier: alles van de pagina, met de volledige verhaallijn
+async function pdfDossier() {
+  const jsPDF = await laadJsPDF();
+  const { d, items, mom } = DOS, nu = vandaag();
+  const p = pdfSchrijver(jsPDF);
+  p.tekst("Hypotheekmarkt · Dossier", { size: 9, stijl: "bold", kleur: GRIJS, na: 0.5 });
+  p.tekst(d.titel, { size: 20, stijl: "bold", kleur: INDIGO, na: 0.5 });
+  p.tekst(d.kern, { size: 11, stijl: "italic", na: 1 });
+  p.tekst([STATUS[d.status], (d.labels || []).join(", "), `${items.length} berichten`, `stand ${datumKort(nu)}`].filter(Boolean).join(" · "), { size: 8.5, kleur: GRIJS, na: 2 });
+  if (d.stand) { p.kop("Stand van zaken"); p.tekst(d.stand, { size: 10 }); }
+  if (d.betekenis) { p.kop("Wat betekent het voor ons"); p.tekst(d.betekenis, { size: 10 }); p.tekst("Duiding door Claude op basis van de berichten in dit dossier; geen standpunt van de organisatie.", { size: 7.5, kleur: GRIJS }); }
+  if ((d.open_vragen || []).length) { p.kop("Open vragen"); p.opsom(d.open_vragen); }
+  const komend = mom.filter((m) => m.datum > nu);
+  if (komend.length) { p.kop("Wat komt"); komend.forEach((m) => p.rij(momentLinks(m), m.titel, `(${SOORT_M[m.soort] || ""}${m.zeker ? "" : ", datum onzeker"})`, { breedte: 30 })); }
+  if ((d.spelers || []).length) { p.kop("Spelers"); p.tekst(d.spelers.join(", "), { size: 9.5 }); }
+  p.lijn();
+  p.kop("Verhaallijn");
+  const regels = items.map((i) => ({ datum: i.nieuws_datum, i })).concat(mom.filter((m) => !m.item_id && m.datum <= nu).map((m) => ({ datum: m.datum, m })))
+    .sort((a, b) => a.datum.localeCompare(b.datum));
+  let maand = "";
+  regels.forEach((r) => {
+    const mk = r.datum.slice(0, 7);
+    if (mk !== maand) { maand = mk; p.tekst(`${MND[+mk.slice(5, 7) - 1]} ${mk.slice(0, 4)}`, { size: 10, stijl: "bold", kleur: INDIGO, na: 0.8 }); }
+    if (r.m) { p.rij(datumKort(r.datum), "Moment:", r.m.titel); return; }
+    const i = r.i;
+    p.rij(datumKort(r.datum), `[${ROL[i.rol] || ""}]${i.kop ? " " + i.kop + "." : ""}`, `${i.zin}${i.bron_naam ? ` (${i.bron_naam})` : ""}`);
+  });
+  p.voet(`Dossier ${d.titel}`);
+  const url = `${location.origin}${location.pathname}#dossiers/${encodeURIComponent(d.slug)}`;
+  return {
+    blob: p.doc.output("blob"), naam: bestandsnaam(`Dossier ${d.titel} ${nu}`) + ".pdf", onderwerp: `Dossier ${d.titel} (${datumKort(nu)})`,
+    tekst: `Bijgaand het dossier "${d.titel}", stand ${lang(nu)}.\n\n${d.kern}\n\n${komend[0] ? `Volgende moment: ${momentLinks(komend[0])}, ${komend[0].titel}.\n\n` : ""}Online (met inlog): ${url}`,
+  };
+}
+
+function downloadBlob(blob, naam) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = naam; a.style.display = "none";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 15000);
+}
+function openMail(onderwerp, tekst) {
+  const a = document.createElement("a");
+  a.href = `mailto:?subject=${encodeURIComponent(onderwerp)}&body=${encodeURIComponent(tekst)}`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+// knop.dataset.alleen = "1": alleen downloaden, niet mailen
+async function pdfKnop(knop, maak) {
+  const oud = knop.textContent, alleen = knop.dataset.alleen === "1";
+  knop.disabled = true; knop.textContent = "PDF maken…";
+  let klaar = oud;
+  try {
+    const { blob, naam, onderwerp, tekst } = await maak();
+    const file = !alleen && typeof File === "function" ? new File([blob], naam, { type: "application/pdf" }) : null;
+    let gedeeld = false;
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: onderwerp, text: tekst }); gedeeld = true; klaar = "Gedeeld ✓"; }
+      catch (e) { if (e && e.name === "AbortError") { gedeeld = true; klaar = oud; } }  // zelf geannuleerd: niets meer doen
+    }
+    if (!gedeeld) {
+      downloadBlob(blob, naam);
+      if (!alleen) openMail(onderwerp, `${tekst}\n\nDe PDF "${naam}" staat in je map Downloads: voeg hem toe als bijlage.`);
+      klaar = alleen ? "Gedownload ✓" : "PDF gedownload, mail geopend ✓";
+    }
+  } catch (e) {
+    klaar = "PDF maken lukte niet";
+  } finally {
+    knop.disabled = false; knop.textContent = klaar;
+    if (klaar !== oud) setTimeout(() => (knop.textContent = oud), 5000);
+  }
+}
+const pdfKnoppen = () => `<button type="button" class="btn ghost" id="dPdf" title="Maak een PDF en open je mailapp">PDF mailen</button><button type="button" class="link small" id="dPdfDl" data-alleen="1">alleen PDF</button>`;
+const jspdfVoorladen = () => setTimeout(() => laadJsPDF().catch(() => {}), 1200);
 
 // ---------- LinkedIn-radar
 const LI_TZ = { timeZone: "Europe/Amsterdam" };

@@ -9092,6 +9092,52 @@
   "linkedin_posts": [],
   "linkedin_accounts": [],
   "linkedin_runs": [],
+  "dossiers": [
+   {
+    "slug": "test-normen",
+    "stand": "Verzonnen stand van zaken voor de visuele test. Er gebeurde het een en ander; de tekst loopt over een paar regels zodat de opmaak zichtbaar wordt. Daarna volgde nog een voorbeeldbesluit.",
+    "betekenis": "Verzonnen duiding: wat dit voor de eigen labels zou kunnen betekenen.",
+    "open_vragen": [
+     "Verzonnen open vraag één?",
+     "Verzonnen open vraag twee?"
+    ],
+    "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+    "actief": true
+   },
+   {
+    "slug": "test-ai",
+    "stand": "Verzonnen stand van zaken voor de visuele test. Er gebeurde het een en ander; de tekst loopt over een paar regels zodat de opmaak zichtbaar wordt. Daarna volgde nog een voorbeeldbesluit.",
+    "betekenis": "Verzonnen duiding: wat dit voor de eigen labels zou kunnen betekenen.",
+    "open_vragen": [
+     "Verzonnen open vraag één?",
+     "Verzonnen open vraag twee?"
+    ],
+    "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+    "actief": true
+   },
+   {
+    "slug": "test-keten",
+    "stand": "Verzonnen stand van zaken voor de visuele test. Er gebeurde het een en ander; de tekst loopt over een paar regels zodat de opmaak zichtbaar wordt. Daarna volgde nog een voorbeeldbesluit.",
+    "betekenis": "Verzonnen duiding: wat dit voor de eigen labels zou kunnen betekenen.",
+    "open_vragen": [
+     "Verzonnen open vraag één?",
+     "Verzonnen open vraag twee?"
+    ],
+    "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+    "actief": true
+   },
+   {
+    "slug": "test-advies",
+    "stand": "Verzonnen stand van zaken voor de visuele test. Er gebeurde het een en ander; de tekst loopt over een paar regels zodat de opmaak zichtbaar wordt. Daarna volgde nog een voorbeeldbesluit.",
+    "betekenis": "Verzonnen duiding: wat dit voor de eigen labels zou kunnen betekenen.",
+    "open_vragen": [
+     "Verzonnen open vraag één?",
+     "Verzonnen open vraag twee?"
+    ],
+    "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+    "actief": true
+   }
+  ],
   "dossier_items": [
    {
     "item_id": 1001,

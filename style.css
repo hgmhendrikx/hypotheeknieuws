@@ -448,3 +448,8 @@ mark{background:#FEF08A;color:inherit;padding:0 1px;border-radius:2px}
 .dplek{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;border-radius:10px;background:#0F172A;color:#fff;font-size:11px;font-weight:bold;margin-right:4px;padding:0 5px}
 .dweek{color:var(--down)}
 @media (max-width:760px){.dkies{flex:1 1 100%;max-width:none}.dbar .dkies{flex:1 1 0}}
+/* PDF mailen (7-12-2026) */
+#dPdf{white-space:nowrap}
+#dPdfDl{font-size:12px}
+@media (max-width:760px){.dbar #dPdfDl{display:none}}
+@media (max-width:760px){.dbar .grow{flex-basis:100%;height:0}.dbar .dkies{flex:1 1 0}}
