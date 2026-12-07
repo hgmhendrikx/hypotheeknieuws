@@ -14381,6 +14381,8 @@
     ],
     "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
     "n": 13,
+    "n7": 3,
+    "score": 22,
     "eerste": "2026-11-30",
     "laatste": "2026-12-04",
     "nieuw_na_stand": 1,
@@ -14419,59 +14421,6 @@
     }
    },
    {
-    "slug": "test-ai",
-    "titel": "Testdossier AI",
-    "kern": "Verzonnen dossier over AI in acceptatie en advies.",
-    "labels": [
-     "Digi",
-     "Board"
-    ],
-    "status": "loopt",
-    "spelers": [
-     "Voorbeeldbank",
-     "Toezichthouder",
-     "Testbranche"
-    ],
-    "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
-    "n": 12,
-    "eerste": "2026-12-01",
-    "laatste": "2026-12-03",
-    "nieuw_na_stand": 1,
-    "weken": [
-     0,
-     0,
-     0,
-     0,
-     0,
-     0,
-     1,
-     2,
-     1,
-     3,
-     1,
-     2
-    ],
-    "recent": [
-     {
-      "id": 1030,
-      "datum": "2026-12-04",
-      "kop": "Testbericht 1030: voorbeeldkop over de hypotheekmarkt"
-     },
-     {
-      "id": 1034,
-      "datum": "2026-12-03",
-      "kop": "Testbericht 1034: voorbeeldkop over de hypotheekmarkt"
-     }
-    ],
-    "volgende": {
-     "datum": "2027-02-15",
-     "label": null,
-     "titel": "Voorbeeld: regel gaat in (2)",
-     "soort": "ingang",
-     "zeker": true
-    }
-   },
-   {
     "slug": "test-keten",
     "titel": "Testdossier keten",
     "kern": "Verzonnen dossier over overnames in de keten.",
@@ -14486,6 +14435,8 @@
     ],
     "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
     "n": 12,
+    "n7": 2,
+    "score": 18,
     "eerste": "2026-12-01",
     "laatste": "2026-12-04",
     "nieuw_na_stand": 1,
@@ -14538,6 +14489,8 @@
     ],
     "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
     "n": 12,
+    "n7": 1,
+    "score": 15,
     "eerste": "2026-11-30",
     "laatste": "2026-12-04",
     "nieuw_na_stand": 1,
@@ -14571,6 +14524,61 @@
      "datum": "2027-04-15",
      "label": null,
      "titel": "Voorbeeld: regel gaat in (4)",
+     "soort": "ingang",
+     "zeker": true
+    }
+   },
+   {
+    "slug": "test-ai",
+    "titel": "Testdossier AI",
+    "kern": "Verzonnen dossier over AI in acceptatie en advies.",
+    "labels": [
+     "Digi",
+     "Board"
+    ],
+    "status": "loopt",
+    "spelers": [
+     "Voorbeeldbank",
+     "Toezichthouder",
+     "Testbranche"
+    ],
+    "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+    "n": 12,
+    "n7": 0,
+    "score": 12,
+    "eerste": "2026-12-01",
+    "laatste": "2026-12-03",
+    "nieuw_na_stand": 1,
+    "weken": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     1,
+     3,
+     1,
+     2
+    ],
+    "recent": [
+     {
+      "id": 1030,
+      "datum": "2026-12-04",
+      "kop": "Testbericht 1030: voorbeeldkop over de hypotheekmarkt"
+     },
+     {
+      "id": 1034,
+      "datum": "2026-12-03",
+      "kop": "Testbericht 1034: voorbeeldkop over de hypotheekmarkt"
+     }
+    ],
+    "volgende": {
+     "datum": "2027-02-15",
+     "label": null,
+     "titel": "Voorbeeld: regel gaat in (2)",
      "soort": "ingang",
      "zeker": true
     }

@@ -130,6 +130,8 @@ end $f$;
 -- ---------- 4. Lezen voor de website
 -- Overzicht: per dossier de kern, activiteit per week (12 weken), eerstvolgende moment en het aantal berichten
 -- dat na de laatste stand van zaken binnenkwam.
+-- Volgorde (sinds 7-12-2026, middag): score = aantal berichten + 3 per bericht van de afgelopen 7 dagen (nieuwsdatum),
+-- daarna het laatste bericht. Zo staan grote dossiers vooraan, maar komt een dossier met nieuws deze week naar voren.
 create or replace function public.dossiers_lijst()
  returns jsonb language sql stable set search_path to 'public'
 as $f$
@@ -143,6 +145,8 @@ as $f$
       'slug', d.slug, 'titel', d.titel, 'kern', d.kern, 'labels', d.labels, 'status', d.status, 'spelers', d.spelers,
       'stand_bijgewerkt', d.stand_bijgewerkt,
       'n', (select count(*) from di where di.dossier_id = d.id),
+      'n7', (select count(*) from di where di.dossier_id = d.id and di.nieuws_datum > current_date - 7),
+      'score', (select count(*) + 3 * count(*) filter (where di.nieuws_datum > current_date - 7) from di where di.dossier_id = d.id),
       'eerste', (select min(nieuws_datum) from di where di.dossier_id = d.id),
       'laatste', (select max(nieuws_datum) from di where di.dossier_id = d.id),
       'nieuw_na_stand', (select count(*) from di where di.dossier_id = d.id and d.stand_bijgewerkt is not null and di.created_at > d.stand_bijgewerkt),
@@ -153,8 +157,11 @@ as $f$
                    from (select * from di where di.dossier_id = d.id order by nieuws_datum desc, id desc limit 2) r),
       'volgende', (select jsonb_build_object('datum', m.datum, 'label', m.datum_label, 'titel', m.titel, 'soort', m.soort, 'zeker', m.zeker)
                      from dossier_momenten m where m.dossier_id = d.id and m.datum > current_date order by m.datum limit 1)
-    ) order by d.volgorde, d.titel), '[]'::jsonb)
-  from dossiers d where d.actief
+    ) order by sc.score desc, sc.laatste desc nulls last, d.titel), '[]'::jsonb)
+  from dossiers d
+  cross join lateral (select count(*) + 3 * count(*) filter (where di.nieuws_datum > current_date - 7) as score, max(di.nieuws_datum) as laatste
+                        from di where di.dossier_id = d.id) sc
+  where d.actief
 $f$;
 
 -- Eén dossier: alles voor de dossierpagina
