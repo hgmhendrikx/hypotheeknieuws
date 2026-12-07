@@ -257,6 +257,8 @@ data = {
     "tables": {"editions": editions, "items": items, "kerncijfers": kerncijfers, "tarief_dag": tarief_dag,
                "eigen_labels": [{"naam": n, "soort": s, "volgorde": v} for n, s, v in EIGEN],
                "linkedin_posts": [], "linkedin_accounts": [], "linkedin_runs": [],
+               "dossiers": [{"slug": d["dossier"]["slug"], "stand": d["dossier"]["stand"], "betekenis": d["dossier"]["betekenis"],
+                             "open_vragen": d["dossier"]["open_vragen"], "stand_bijgewerkt": d["dossier"]["stand_bijgewerkt"], "actief": True} for d in detail.values()],
                "dossier_items": dossier_items, "dossier_momenten": sorted(dossier_momenten, key=lambda m: m["datum"])},
     "rpc": {
         "onze_positie": {"per": "p_datum", "waarden": {e["datum"]: positie(date.fromisoformat(e["datum"])) for e in editions}},
