@@ -50,6 +50,11 @@ def flt(rows, params):
             out = [r for r in out if str(get(r)).lower() == val.lower()]
         elif op == "lte":
             out = [r for r in out if get(r) is not None and str(get(r)) <= val]
+        elif op == "gt":
+            out = [r for r in out if get(r) is not None and str(get(r)) > val]
+        elif op == "in":
+            want = {x.strip('"') for x in val.strip("()").split(",")}
+            out = [r for r in out if str(get(r)) in want]
         elif op == "gte":
             out = [r for r in out if get(r) is not None and str(get(r)) >= val]
         elif op == "cs":

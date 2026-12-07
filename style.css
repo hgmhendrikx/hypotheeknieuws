@@ -312,3 +312,133 @@ mark{background:#FEF08A;color:inherit;padding:0 1px;border-radius:2px}
   .seg button{padding:5px 7px}
   .pr{font-size:12px}
 }
+
+/* Dossiers (sinds 7-12-2026) */
+.dsec-t{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;color:var(--mu);padding:18px 0 8px}
+.dsec-t .small{text-transform:none;letter-spacing:0;font-weight:normal;margin-left:6px}
+.dvolg{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.komt{border:1px solid var(--ru);border-radius:12px;padding:0 14px 10px;margin-bottom:18px;background:#FBFCFE}
+.komt svg{width:100%;height:auto;display:block;overflow:visible}
+.komt .kg{stroke:#E2E8F0}.komt .kas{stroke:#94A3B8;stroke-width:1.5}
+.komt .kt{font-size:11px;fill:#64748B}.komt .kt.nu{fill:var(--ac);font-weight:bold}
+.komt .kl{stroke:#CBD5E1}
+.komt .kd{fill:#0F172A}.komt .kd.ingang,.komt .kd.deadline{fill:var(--up)}.komt .kd.stemming,.komt .kd.besluit{fill:var(--ac)}
+.komt .kd.onz{fill:#fff;stroke:#64748B;stroke-dasharray:2 2}
+.komt .kdt{font-size:10.5px;fill:#64748B}.komt .kti{font-size:12px;font-weight:bold;fill:var(--tx)}
+.komt a:hover .kti{fill:var(--ac);text-decoration:underline}
+#komtLater{padding-top:4px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-bottom:18px}
+.dkaart{border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.dkaart:hover{border-color:var(--ac);box-shadow:0 2px 10px rgba(79,70,229,.10)}
+.dkaart.volg{border-color:#A5B4FC;background:#FAFAFF}
+.dkaart h3{margin:0;font-size:17px;line-height:22px}
+.dkaart h3 a{color:var(--tx);text-decoration:none}
+.dk-top{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.dk-kern{margin:0;font-size:13px;line-height:19px;color:#475569}
+.dk-mid{display:flex;align-items:flex-end;gap:12px}
+.dspark{width:120px;height:30px;flex:none}
+.dspark rect{fill:#E2E8F0}.dspark rect.on{fill:#A5B4FC}.dspark rect.on.nu{fill:var(--ac)}
+.dk-recent{margin:0;padding:0;list-style:none;font-size:12px;line-height:17px}
+.dk-recent li{padding:2px 0;border-top:1px dashed var(--ru);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dk-volg{margin-top:auto;font-size:12px;line-height:17px;background:#F1F5F9;border-radius:8px;padding:5px 8px}
+.dk-volg.onzeker{background:#F8FAFC;border:1px dashed #CBD5E1}
+.dstat{font-size:10px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:1px 6px;margin-right:4px;background:#E0E7FF;color:#3730A3}
+.dstat.besloten{background:#DCFCE7;color:#166534}.dstat.rustig,.dstat.gesloten{background:#F1F5F9;color:#475569}
+.ster{font:inherit;font-size:18px;line-height:18px;border:0;background:none;color:#94A3B8;cursor:pointer;padding:2px 4px}
+.ster[aria-pressed=true]{color:#D97706}
+.dia{display:inline-block;width:8px;height:8px;transform:rotate(45deg);background:#0F172A;margin:0 6px 1px 1px;flex:none}
+.dia.ingang,.dia.deadline{background:var(--up)}.dia.besluit,.dia.stemming{background:var(--ac)}
+.onzeker .dia{background:#fff;border:1.5px dashed #64748B}
+
+.dhero{padding:20px 30px 6px}
+.dh-k{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.dhero h2{font-family:Georgia,"Times New Roman",serif;font-size:32px;line-height:38px;margin:8px 0 6px;font-weight:bold;letter-spacing:-.3px}
+.dkern{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:27px;color:#334155;margin:0 0 14px;max-width:760px;font-style:italic}
+.dtegels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.dtegel{border:1px solid var(--ru);border-radius:10px;padding:8px 12px;background:#fff;min-width:0}
+.dtegel .dv{font-size:22px;line-height:28px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtegel .small{overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.dtijd{padding:0 30px 6px}
+#dtl svg{width:100%;height:auto;display:block;cursor:pointer;overflow:visible}
+#dtl .tfut{fill:#F1F5F9}
+#dtl .tbaan{stroke:#E2E8F0;stroke-width:1}
+#dtl .tbl{font-size:11px;fill:#64748B}
+#dtl .tgr{stroke:#F1F5F9}#dtl .tgr.m{stroke:#E2E8F0}
+#dtl .tt{font-size:10.5px;fill:#64748B;text-anchor:middle}
+#dtl .tnu{stroke:var(--ac);stroke-width:1.5;stroke-dasharray:3 3}
+#dtl .tnut{font-size:10.5px;fill:var(--ac);font-weight:bold}
+#dtl .tver{fill:#F8FAFC;stroke:#E2E8F0;stroke-dasharray:3 3}
+#dtl .tvt{font-size:10.5px;fill:#64748B}
+.tdot{stroke:#fff;stroke-width:1.5}
+.tdot:hover,.tdia:hover{stroke:#0F172A;stroke-width:2}
+.tdot.besluit,.rdot.besluit{fill:#4F46E5;background:#4F46E5}
+.tdot.standpunt,.rdot.standpunt{fill:#D97706;background:#D97706}
+.tdot.cijfers,.rdot.cijfers{fill:#0EA5E9;background:#0EA5E9}
+.tdot.aankondiging,.rdot.aankondiging{fill:#DB2777;background:#DB2777}
+.tdot.ontwikkeling,.rdot.ontwikkeling{fill:#94A3B8;background:#94A3B8}
+.tdia{fill:#0F172A}.tdia.toek{fill:#fff;stroke:#0F172A;stroke-width:1.5}.tdia.onz{stroke-dasharray:2 2}
+.dleg{display:flex;flex-wrap:wrap;gap:4px 14px;padding:4px 0 0}
+.dleg span{display:inline-flex;align-items:center;gap:5px}
+.rdot{display:inline-block;width:9px;height:9px;border-radius:5px}
+.rdia{display:inline-block;width:8px;height:8px;transform:rotate(45deg);background:#0F172A}.rdia.leeg{background:#fff;border:1.5px solid #0F172A;width:6px;height:6px}
+
+.dlayout{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"stand side" "verhaal side";grid-template-rows:auto 1fr;column-gap:28px;padding:0 30px 26px}
+.dstandbox{grid-area:stand;min-width:0}.dmain{grid-area:verhaal;min-width:0}.dside{grid-area:side}
+.dstand{font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:26px;color:var(--tx)}
+.dfilt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;align-items:center}
+.rchip{font:inherit;font-size:12px;border:1px solid #CBD5E1;border-radius:14px;padding:2px 10px;background:#fff;color:var(--mu);cursor:pointer}
+.rchip[aria-pressed=true]{color:#fff;border-color:transparent}
+.rchip.besluit[aria-pressed=true]{background:#4F46E5}.rchip.standpunt[aria-pressed=true]{background:#D97706}.rchip.cijfers[aria-pressed=true]{background:#0EA5E9}
+.rchip.aankondiging[aria-pressed=true]{background:#DB2777}.rchip.ontwikkeling[aria-pressed=true]{background:#64748B}
+.rchip.nw[aria-pressed=true]{background:#92400E}.rchip.on{background:#0F172A;color:#fff;border-color:transparent}
+.vmaand{font-size:13px;font-weight:bold;color:var(--headtx);padding:16px 0 6px 58px;text-transform:capitalize}
+.vmaand.toek{color:var(--mu)}
+.ve,.vm{display:grid;grid-template-columns:46px 1fr;gap:12px;position:relative;scroll-margin-top:90px}
+.ve::before,.vm::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:2px;background:#E2E8F0}
+.vm.toek::before{background:repeating-linear-gradient(#CBD5E1 0 4px,transparent 4px 8px)}
+.ve-d{position:relative;z-index:1;text-align:center;background:#fff;border:1px solid var(--ru);border-radius:10px;height:42px;margin-top:8px;display:flex;flex-direction:column;justify-content:center;line-height:15px}
+.ve-d b{font-size:16px}.ve-d span{font-size:10px;color:var(--mu);text-transform:uppercase}
+.ve.r-besluit .ve-d{border-color:#4F46E5;box-shadow:inset 3px 0 #4F46E5}.ve.r-standpunt .ve-d{box-shadow:inset 3px 0 #D97706}
+.ve.r-cijfers .ve-d{box-shadow:inset 3px 0 #0EA5E9}.ve.r-aankondiging .ve-d{box-shadow:inset 3px 0 #DB2777}
+.ve-b{padding:8px 0 12px;border-bottom:1px solid var(--ru);font-size:14px;line-height:21px}
+.ve.top1 .ve-k{font-size:16px}
+.ve.na .ve-b{background:linear-gradient(90deg,#FFFBEB,transparent 70%)}
+.ve-k{font-weight:bold;font-size:15px;line-height:21px}
+.ve-t{display:flex;gap:6px;align-items:center;margin-bottom:2px}
+.ve-m{display:flex;align-items:center;font-size:12px;font-weight:bold;color:#0F172A;background:#F1F5F9;border-radius:6px;padding:2px 8px;margin-bottom:4px;width:fit-content}
+.ve.flash{animation:flash 2.4s ease-out}
+.rol{font-size:10px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;color:#fff;border-radius:5px;padding:0 6px;line-height:16px}
+.rol.besluit{background:#4F46E5}.rol.standpunt{background:#D97706}.rol.cijfers{background:#0EA5E9}.rol.aankondiging{background:#DB2777}.rol.ontwikkeling{background:#94A3B8}
+.vm-b{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;padding:18px 0;font-size:14px}
+.vm.onzeker .vm-b{color:#475569}
+.dside{min-width:0}
+.dbet{background:#EEF2FF;border-radius:12px;padding:2px 14px 12px;margin-top:10px}
+.dbet p{margin:0 0 6px;font-size:14px;line-height:21px;color:#1E1B4B}
+.dvragen{margin:0;padding:0;list-style:none}
+.dvragen li{position:relative;padding:6px 0 6px 26px;font-size:13px;line-height:19px;border-top:1px solid var(--ru)}
+.dvragen li::before{content:"?";position:absolute;left:0;top:6px;width:18px;height:18px;border-radius:9px;background:#FEF3C7;color:#92400E;font-weight:bold;font-size:12px;text-align:center;line-height:18px}
+.dkomt{margin:0;padding:0;list-style:none}
+.dkomt li{display:flex;align-items:flex-start;gap:4px;padding:6px 0;border-top:1px solid var(--ru);font-size:13px;line-height:18px}
+.dkomt .dia{margin-top:5px}
+.dspelers{display:flex;flex-wrap:wrap;gap:5px}
+.spl{font:inherit;font-size:12px;border:1px solid var(--ru);border-radius:12px;padding:2px 9px;background:#F8FAFC;color:var(--tx);cursor:pointer}
+.spl:hover{border-color:var(--ac)}.spl.on{background:#0F172A;color:#fff;border-color:transparent}
+.dli{font-size:13px;line-height:19px;padding:6px 0;border-top:1px solid var(--ru)}
+.dverw{margin:0;padding:0;list-style:none;font-size:13px;line-height:22px}
+.dchips{display:flex;flex-wrap:wrap;gap:4px;padding-top:5px}
+.dchip{font-size:11px;line-height:17px;border:1px solid #C7D2FE;background:#EEF2FF;color:var(--headtx);border-radius:9px;padding:0 7px;text-decoration:none;white-space:nowrap}
+.dchip:hover{background:#E0E7FF}
+.dchip.volg{background:#FEF3C7;border-color:#FDE68A;color:#92400E}
+
+@media (max-width:760px){
+  .dhero{padding:14px 12px 4px}
+  .dhero h2{font-size:25px;line-height:30px}
+  .dkern{font-size:16px;line-height:23px}
+  .dtegels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dtijd{padding:0 12px 4px}
+  .dlayout{grid-template-columns:1fr;grid-template-areas:"stand" "side" "verhaal";padding:0 12px 20px}
+  .vmaand{padding-left:0}
+  .komt{padding:0 8px 8px}
+  .dgrid{grid-template-columns:1fr}
+}
+.bar a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:4px}

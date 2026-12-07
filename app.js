@@ -39,10 +39,12 @@ const safe = (p) => Promise.resolve(p).then((r) => (r && r.error ? { data: null,
 
 // Eén bericht. id maakt een eigen link en een deelknop mogelijk; labels maken filteren mogelijk.
 const SHARE = new Map();
+let DOSK = new Map(); // bericht-id -> [{slug, titel}] (dossierlabels in de dag- en weekweergave)
+const dosChips = (id) => { const l = id && DOSK.get(Number(id)); return l ? `<div class="dchips">${l.map((d) => `<a class="dchip${volgt(d.slug) ? " volg" : ""}" href="#dossiers/${esc(d.slug)}" title="Open het dossier">${volgt(d.slug) ? "★" : "▸"} ${esc(d.titel)}</a>`).join("")}</div>` : ""; };
 function item({ head, lead, text, sub, m, id, labels, extra, cls }) {
   const attrs = (id ? ` id="i${esc(id)}"` : "") + (labels && labels.length ? ` data-l="${esc(labels.join(" "))}"` : "");
   const share = id ? `<button type="button" class="share" data-id="${esc(id)}" aria-label="Kopieer link en tekst van dit bericht">Deel</button>` : "";
-  return `<div class="item${cls ? " " + cls : ""}"${attrs}>${share}${head ? `<div class="hd">${head}</div>` : ""}${lead ? `<b>${lead}</b> ` : ""}${esc(text)}${sub ? `<div class="why">${sub}</div>` : ""}${m || ""}${extra || ""}</div>`;
+  return `<div class="item${cls ? " " + cls : ""}"${attrs}>${share}${head ? `<div class="hd">${head}</div>` : ""}${lead ? `<b>${lead}</b> ` : ""}${esc(text)}${sub ? `<div class="why">${sub}</div>` : ""}${m || ""}${dosChips(id)}${extra || ""}</div>`;
 }
 const block = (title, rows, n, cls) => (rows ? `<div class="block${cls ? " " + cls : ""}"><div class="bh">${title}${n != null ? `<span class="badge">${n}</span>` : ""}</div>${rows}</div>` : "");
 
@@ -128,6 +130,7 @@ function route() {
   if (on && on.scrollIntoView && mobiel()) on.scrollIntoView({ block: "nearest", inline: "nearest" });
   if (v !== "zoek") { document.body.classList.remove("zoek-open"); }
   if (v === "dag" || v === "week") return editionView(v, arg, arg2);
+  if (v === "dossiers") return dossiersView(arg);
   if (v === "linkedin") return linkedinView();
   if (v === "archief") return archiefView();
   if (v === "grafieken") return grafiekenView();
@@ -213,6 +216,10 @@ async function editionView(soort, datum, focus) {
     <div class="lf" role="group" aria-label="Toon vooral berichten voor"><span class="small">Voor jou:</span>${LABELS.map((l) => `<button type="button" class="pill-btn ${l}" data-l="${l}" aria-pressed="${filt.includes(l)}">${l}</button>`).join("")}</div>
   </div>`;
   const heeftPel = !!(pel && pel.rijen && pel.rijen.length);
+  const { data: dk } = items.length ? await safe(sb.from("dossier_items").select("item_id,dossiers(slug,titel)").eq("uitgesloten", false).in("item_id", items.map((i) => i.id))) : { data: null };
+  if (my !== rid) return;
+  DOSK = new Map();
+  (dk || []).forEach((r) => { if (!r.dossiers) return; if (!DOSK.has(r.item_id)) DOSK.set(r.item_id, []); DOSK.get(r.item_id).push(r.dossiers); });
   main.innerHTML = sel + (heeftPel ? pelotonKader(pel, pelPag, pelTerug) : "")
     + `<div class="layout"><aside class="side" aria-label="Kerncijfers">${sidebar(k, hist || [], pos, heeftPel)}</aside><section class="mainp">${mainPanel(soort, ed, items, li || [], { mx, bk, ver, eerder, gemist, gezien, nieuw, golf, pelPag })}</section></div>`;
   if (heeftPel) pelotonStart(pel, cur.datum, my);
@@ -615,6 +622,320 @@ document.addEventListener("click", (e) => {
   if (info) info.textContent = td.dataset.tip.replaceAll(" | ", " · ");
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches && e.target.matches(".gk td[data-tip]")) e.target.click(); });
+
+// ---------- Dossiers (sinds 7-12-2026): verhaallijnen die over weken doorlopen
+// Data: dossiers_lijst(), dossier_detail(slug), tabel dossier_momenten. Koppelen gebeurt in de database (zoekregel
+// per dossier, trigger op items); het weekoverzicht werkt stand, duiding en open vragen bij.
+const ROL = { besluit: "Besluit", standpunt: "Standpunt", cijfers: "Cijfers", aankondiging: "Aankondiging", ontwikkeling: "Ontwikkeling" };
+const ROLLEN = Object.keys(ROL);
+const SOORT_M = { besluit: "Besluit", ingang: "Gaat in", deadline: "Deadline", stemming: "Stemming", publicatie: "Publicatie", bijeenkomst: "Bijeenkomst", aankondiging: "Aankondiging", horizon: "Vooruitzicht" };
+const STATUS = { loopt: "Loopt", besloten: "Besloten", rustig: "Rustig", gesloten: "Gesloten" };
+const MNDK = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+const vandaag = () => dagVan(Date.now());
+const dagenTot = (d) => Math.round((dObj(d) - dObj(vandaag())) / 864e5);
+const overTxt = (d) => { const n = dagenTot(d); return n === 0 ? "vandaag" : n === 1 ? "morgen" : n > 0 ? `over ${n} dagen` : n === -1 ? "gisteren" : `${-n} dagen geleden`; };
+const mDatum = (m) => m.label || (m.datum ? `${+m.datum.slice(8, 10)} ${MND[+m.datum.slice(5, 7) - 1]} ${m.datum.slice(0, 4)}` : "");
+const volgt = (slug) => pref.get("dosVolg", []).includes(slug);
+function wisselVolg(slug) {
+  const v = pref.get("dosVolg", []);
+  pref.set("dosVolg", v.includes(slug) ? v.filter((x) => x !== slug) : [...v, slug]);
+  return !v.includes(slug);
+}
+const ster = (slug) => { const on = volgt(slug); return `<button type="button" class="ster" data-slug="${esc(slug)}" aria-pressed="${on}" title="${on ? "Je volgt dit dossier" : "Volg dit dossier"}" aria-label="${on ? "Niet meer volgen" : "Volg dit dossier"}">${on ? "★" : "☆"}</button>`; };
+
+async function dossiersView(slug) {
+  if (slug) return dossierView(decodeURIComponent(slug));
+  const my = rid;
+  $("#kicker").textContent = "Dossiers"; $("#sub").innerHTML = ""; loading();
+  const [{ data: lijst, error }, { data: kom }] = await Promise.all([
+    sb.rpc("dossiers_lijst"),
+    safe(sb.from("dossier_momenten").select("datum,datum_label,titel,soort,zeker,dossiers(slug,titel)").gt("datum", vandaag()).order("datum").limit(80)),
+  ]);
+  if (my !== rid) return;
+  if (error) return fail(error);
+  if (!lijst || !lijst.length) { main.innerHTML = `<div class="empty">Nog geen dossiers.</div>`; return; }
+  $("#sub").innerHTML = `${lijst.length} dossiers<span class="lang"><br>${(kom || []).length} momenten in aantocht</span>`;
+  const f = pref.get("dosLabels", []);
+  main.innerHTML = `<div class="bar">
+      <div class="lf" role="group" aria-label="Toon dossiers voor"><span class="small">Voor:</span>${LABELS.map((l) => `<button type="button" class="pill-btn ${l}" data-l="${l}" aria-pressed="${f.includes(l)}">${l}</button>`).join("")}</div>
+      <label class="small dvolg"><input type="checkbox" id="dvolg"${pref.get("dosAlleenVolg", false) ? " checked" : ""}> alleen gevolgd</label>
+      <input type="search" id="dq" class="fill" placeholder="Zoek een dossier…" aria-label="Zoek een dossier">
+    </div>
+    <div class="wrap">
+      <section class="komt" aria-label="Wat komt eraan"><div class="dsec-t">Wat komt eraan <span class="small">besluiten, deadlines en data uit alle dossiers</span></div><div id="komtSvg"></div><div id="komtLater" class="small"></div></section>
+      <div class="dgrid" id="dgrid"></div>
+      <div class="foot">Een dossier bundelt alle berichten over één onderwerp, ook als ze weken uit elkaar liggen. Nieuwe berichten worden direct gekoppeld via een zoekregel per dossier; het weekoverzicht van vrijdag werkt de stand van zaken, de duiding en de open vragen bij. Met ☆ volg je een dossier: het staat dan bovenaan en berichten ervan krijgen in de dagweergave een label.</div>
+    </div>`;
+  const teken = () => {
+    const fl = pref.get("dosLabels", []), alleen = $("#dvolg").checked, q = $("#dq").value.trim().toLowerCase();
+    const vs = pref.get("dosVolg", []);
+    const zicht = lijst.filter((d) => (!fl.length || (d.labels || []).some((l) => fl.includes(l)))
+      && (!alleen || vs.includes(d.slug))
+      && (!q || (d.titel + " " + d.kern + " " + (d.spelers || []).join(" ")).toLowerCase().includes(q)))
+      .sort((a, b) => (vs.includes(b.slug) ? 1 : 0) - (vs.includes(a.slug) ? 1 : 0) || String(b.laatste || "").localeCompare(String(a.laatste || "")));
+    $("#dgrid").innerHTML = zicht.map((d) => dossierKaart(d, vs.includes(d.slug))).join("") || `<div class="empty">Geen dossiers in deze selectie.</div>`;
+  };
+  main.querySelectorAll(".lf .pill-btn").forEach((b) => (b.onclick = () => {
+    b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+    pref.set("dosLabels", [...main.querySelectorAll('.lf .pill-btn[aria-pressed="true"]')].map((x) => x.dataset.l));
+    teken();
+  }));
+  $("#dvolg").onchange = (e) => { pref.set("dosAlleenVolg", e.target.checked); teken(); };
+  $("#dq").oninput = teken;
+  $("#dgrid").onclick = (e) => {
+    const s = e.target.closest(".ster");
+    if (s) { wisselVolg(s.dataset.slug); teken(); return; }
+    const k = e.target.closest(".dkaart");
+    if (k && !e.target.closest("a")) location.hash = "#dossiers/" + k.dataset.slug;
+  };
+  teken();
+  KOMT = kom || [];
+  komendTeken();
+}
+let KOMT = null;
+
+function dossierKaart(d, volg) {
+  const bezoek = pref.get("dosBezoek", {})[d.slug];
+  const nieuw = bezoek && d.laatste && d.laatste > dagVan(bezoek);
+  const w = d.weken || [], max = Math.max(1, ...w);
+  const spark = `<svg class="dspark" viewBox="0 0 120 30" aria-hidden="true">${w.map((n, i) => { const h = n ? Math.max(3, (n / max) * 28) : 1.5; return `<rect x="${i * 10 + 1}" y="${30 - h}" width="8" height="${h}" rx="1.5" class="${n ? "on" : ""}${i === w.length - 1 ? " nu" : ""}"/>`; }).join("")}</svg>`;
+  const v = d.volgende;
+  return `<article class="dkaart${volg ? " volg" : ""}" data-slug="${esc(d.slug)}">
+    <div class="dk-top"><span class="dstat ${esc(d.status)}">${STATUS[d.status] || ""}</span>${pills(d.labels)}${nieuw ? `<span class="nieuw">nieuw</span>` : ""}<span class="grow"></span>${ster(d.slug)}</div>
+    <h3><a href="#dossiers/${esc(d.slug)}">${esc(d.titel)}</a></h3>
+    <p class="dk-kern">${esc(d.kern)}</p>
+    <div class="dk-mid">${spark}<div class="small"><b>${d.n}</b> berichten${d.laatste ? `<br>laatst ${esc(kort(d.laatste))}` : ""}</div></div>
+    ${(d.recent || []).length ? `<ul class="dk-recent">${d.recent.map((r) => `<li><span class="small">${esc(dm(r.datum))}</span> ${esc(r.kop)}</li>`).join("")}</ul>` : ""}
+    ${v ? `<div class="dk-volg${v.zeker ? "" : " onzeker"}"><span class="dia ${esc(v.soort)}" aria-hidden="true"></span><b>${esc(v.label || dm(v.datum))}</b> ${esc(v.titel)}${v.label ? "" : ` <span class="small">· ${esc(overTxt(v.datum))}</span>`}</div>` : ""}
+  </article>`;
+}
+
+// Strook "Wat komt eraan": alle komende momenten op één as (tot ±7 maanden; later als lijst)
+function komendTeken() {
+  const box = document.getElementById("komtSvg");
+  if (!box || !KOMT) return;
+  const kom = KOMT.filter((m) => m.dossiers).map((m) => ({ ...m, label: m.label || m.datum_label }));
+  if (!kom.length) { box.innerHTML = `<div class="small">Geen komende momenten bekend.</div>`; return; }
+  const W = Math.max(320, Math.round(box.clientWidth || 900)), mob = W < 560;
+  const t0 = dObj(vandaag()).getTime(), grens = t0 + 213 * 864e5;
+  const binnen = kom.filter((m) => dObj(m.datum).getTime() <= grens), later = kom.filter((m) => dObj(m.datum).getTime() > grens);
+  const t1 = Math.max(t0 + 45 * 864e5, ...binnen.map((m) => dObj(m.datum).getTime())) + 6 * 864e5;
+  const L = 8, R = W - 8, X = (t) => L + ((t - t0) / (t1 - t0)) * (R - L);
+  const rijH = mob ? 30 : 32, maxRij = mob ? 5 : 4;
+  const rijen = []; const lab = [];
+  binnen.forEach((m) => {
+    const x = X(dObj(m.datum).getTime());
+    const tekst = m.titel.length > (mob ? 34 : 46) ? m.titel.slice(0, mob ? 32 : 44) + "…" : m.titel;
+    const w = Math.max(tekst.length * 6.1, m.dossiers.titel.length * 5.6) + 10;
+    const links = x + w > R;
+    const a = links ? x - w : x, b = links ? x : x + w;
+    let r = rijen.findIndex((eind) => eind < a - 4);
+    if (r < 0 && rijen.length < maxRij) { r = rijen.length; rijen.push(-1e9); }
+    if (r >= 0) rijen[r] = b;
+    lab.push({ m, x, r, links, tekst });
+  });
+  const AX = 14 + rijen.length * rijH + 14, H = AX + 26;
+  let g = "";
+  for (let d = new Date(t0); d.getTime() <= t1; d.setDate(d.getDate() + 1)) {
+    if (d.getDate() !== 1) continue;
+    const x = X(d.getTime());
+    g += `<line class="kg" x1="${x}" x2="${x}" y1="8" y2="${AX}"/><text class="kt" x="${x + 3}" y="${AX + 16}">${MNDK[d.getMonth()]}${d.getMonth() === 0 ? " " + d.getFullYear() : ""}</text>`;
+  }
+  g += `<line class="kas" x1="${L}" x2="${R}" y1="${AX}" y2="${AX}"/><text class="kt nu" x="${L}" y="${AX + 16}">vandaag</text>`;
+  const items = lab.map((o) => {
+    const y = 14 + o.r * rijH;
+    const href = `#dossiers/${esc(o.m.dossiers.slug)}`;
+    const tip = `${mDatum(o.m)} · ${o.m.dossiers.titel}: ${o.m.titel}`;
+    const mk = `<a href="${href}"><title>${esc(tip)}</title><rect class="kd ${esc(o.m.soort)}${o.m.zeker ? "" : " onz"}" x="${o.x - 5}" y="${AX - 5}" width="10" height="10" transform="rotate(45 ${o.x} ${AX})"/></a>`;
+    if (o.r < 0) return mk;
+    const anker = o.links ? "end" : "start", tx = o.links ? o.x - 4 : o.x + 4;
+    return `<line class="kl" x1="${o.x}" x2="${o.x}" y1="${y + 4}" y2="${AX - 6}"/>${mk}<a href="${href}" class="ka"><title>${esc(tip)}</title><text x="${tx}" y="${y}" text-anchor="${anker}" class="kdt">${esc(o.m.label || dm(o.m.datum))} · ${esc(o.m.dossiers.titel)}</text><text x="${tx}" y="${y + 13}" text-anchor="${anker}" class="kti">${esc(o.tekst)}</text></a>`;
+  }).join("");
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Komende momenten uit alle dossiers op een tijdas">${g}${items}</svg>`;
+  $("#komtLater").innerHTML = later.length ? `<b>Verder weg:</b> ${later.map((m) => `<a href="#dossiers/${esc(m.dossiers.slug)}">${esc(mDatum(m))}: ${esc(m.titel)}</a>`).join(" · ")}` : "";
+}
+
+// ---------- Eén dossier
+let DOS = null;
+async function dossierView(slug) {
+  const my = rid;
+  $("#kicker").textContent = "Dossier"; $("#sub").innerHTML = ""; loading();
+  const { data, error } = await sb.rpc("dossier_detail", { p_slug: slug });
+  if (my !== rid) return;
+  if (error) return fail(error);
+  if (!data) { main.innerHTML = `<div class="empty">Dit dossier bestaat niet (meer). <a href="#dossiers">Naar alle dossiers</a></div>`; return; }
+  const d = data.dossier, items = data.items || [], mom = data.momenten || [];
+  const bezoeken = pref.get("dosBezoek", {}), vorig = bezoeken[slug] || null;
+  bezoeken[slug] = new Date().toISOString(); pref.set("dosBezoek", bezoeken);
+  DOS = { d, items, mom, vorig, rollen: new Set(ROLLEN), speler: null, nieuw: false };
+  $("#sub").innerHTML = `<span class="kort">${esc(d.titel)}</span><span class="lang">${items.length} berichten</span>`;
+  const t = vandaag();
+  const komend = mom.filter((m) => m.datum > t), volgende = komend[0];
+  const besluiten = items.filter((i) => i.rol === "besluit").length;
+  const eerste = items.length ? items[0].nieuws_datum : null, laatste = items.length ? items[items.length - 1].nieuws_datum : null;
+  const naStand = d.stand_bijgewerkt ? items.filter((i) => i.created_at > d.stand_bijgewerkt).length : 0;
+  const nieuwSinds = vorig ? items.filter((i) => i.created_at > vorig).length : 0;
+  const tegel = (t1, v, s) => `<div class="dtegel"><div class="small">${t1}</div><div class="dv">${v}</div><div class="small">${s}</div></div>`;
+  main.innerHTML = `<div class="bar"><a href="#dossiers" class="btn ghost nav">← <span class="lt">Alle dossiers</span></a><span class="grow"></span>${ster(slug)}<button type="button" class="btn ghost" id="dDeel">Deel</button></div>
+    <header class="dhero">
+      <div class="dh-k"><span class="dstat ${esc(d.status)}">${STATUS[d.status] || ""}</span>${pills(d.labels)}${nieuwSinds ? `<span class="nieuw">${nieuwSinds} nieuw sinds je vorige bezoek</span>` : ""}</div>
+      <h2>${esc(d.titel)}</h2>
+      <p class="dkern">${esc(d.kern)}</p>
+      <div class="dtegels">
+        ${tegel("Berichten", items.length, eerste ? `sinds ${esc(dm(eerste))}` : "")}
+        ${tegel("Besluiten", besluiten, `${mom.filter((m) => m.datum <= t).length} momenten achter de rug`)}
+        ${volgende ? tegel("Volgende moment", esc(volgende.label || dm(volgende.datum)), esc(volgende.titel)) : tegel("Volgende moment", "–", "niets gepland")}
+        ${tegel("Laatste bericht", laatste ? esc(dm(laatste)) : "–", laatste ? esc(overTxt(laatste)) : "")}
+      </div>
+    </header>
+    <section class="dtijd" aria-label="Tijdlijn"><div class="dsec-t">Tijdlijn <span class="small">elke stip is een bericht, ◆ een moment; klik om naar het bericht te gaan</span></div><div id="dtl"></div>
+      <div class="dleg small">${ROLLEN.map((r) => `<span><i class="rdot ${r}"></i>${ROL[r]}</span>`).join("")}<span><i class="rdia"></i>Moment</span><span><i class="rdia leeg"></i>Moment in aantocht</span></div></section>
+    <div class="dlayout">
+      <section class="dstandbox">
+        <div class="dsec-t">Stand van zaken</div>
+        <div class="dstand">${esc(d.stand || "Nog geen samenvatting.")}</div>
+        <div class="small">Bijgewerkt ${d.stand_bijgewerkt ? esc(tijdDag(d.stand_bijgewerkt)) : "–"}${d.stand_door ? ` door ${esc(d.stand_door)}` : ""}${naStand ? ` · daarna ${naStand} ${naStand === 1 ? "nieuw bericht" : "nieuwe berichten"}, gemarkeerd in de verhaallijn` : ""}</div>
+      </section>
+      <section class="dmain">
+        <div class="dsec-t" id="verhaalKop">Verhaallijn</div>
+        <div class="dfilt" role="group" aria-label="Filter de verhaallijn">${ROLLEN.filter((r) => items.some((i) => i.rol === r)).map((r) => `<button type="button" class="rchip ${r}" data-rol="${r}" aria-pressed="true">${ROL[r]} <b>${items.filter((i) => i.rol === r).length}</b></button>`).join("")}
+          ${nieuwSinds ? `<button type="button" class="rchip nw" id="dNieuw" aria-pressed="false">Alleen nieuw</button>` : ""}<span id="dSpelerF"></span></div>
+        <div id="dverhaal"></div>
+      </section>
+      <aside class="dside">
+        ${d.betekenis ? `<div class="dbet"><div class="dsec-t">Wat betekent het voor ons</div><p>${esc(d.betekenis)}</p><div class="small">Duiding door Claude op basis van de berichten in dit dossier; geen standpunt van de organisatie.</div></div>` : ""}
+        ${(d.open_vragen || []).length ? `<div class="dsec-t">Open vragen</div><ul class="dvragen">${d.open_vragen.map((v) => `<li>${esc(v)}</li>`).join("")}</ul>` : ""}
+        ${komend.length ? `<div class="dsec-t">Wat komt</div><ul class="dkomt">${komend.map((m) => `<li class="${m.zeker ? "" : "onzeker"}"><span class="dia ${esc(m.soort)}" aria-hidden="true"></span><div><b>${esc(mDatum(m))}</b>${m.label ? "" : ` <span class="small">${esc(overTxt(m.datum))}</span>`}<br>${esc(m.titel)} <span class="small">· ${SOORT_M[m.soort] || ""}${m.zeker ? "" : ", datum onzeker"}</span></div></li>`).join("")}</ul>` : ""}
+        ${(d.spelers || []).length ? `<div class="dsec-t">Spelers <span class="small">klik om te filteren</span></div><div class="dspelers">${d.spelers.map((s) => `<button type="button" class="spl" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>` : ""}
+        ${(data.linkedin || []).length ? `<div class="dsec-t">Stemmen op LinkedIn</div>${data.linkedin.map((p) => `<div class="dli"><b>${esc(p.auteur)}</b>${p.functie ? ` <span class="small">${esc(p.functie)}</span>` : ""}<div>${esc(p.kern)}</div><div class="small">${esc(dm(dagVan(p.post_datum)))}${safeUrl(p.post_url) ? ` · <a href="${esc(p.post_url)}" target="_blank" rel="noopener noreferrer">bekijk</a>` : ""}</div></div>`).join("")}` : ""}
+        ${(data.verwant || []).length ? `<div class="dsec-t">Verwante dossiers</div><ul class="dverw">${data.verwant.map((v) => `<li><a href="#dossiers/${esc(v.slug)}">${esc(v.titel)}</a> <span class="small">${v.n} ${v.n === 1 ? "bericht" : "berichten"} gedeeld</span></li>`).join("")}</ul>` : ""}
+        <details class="uitleg"><summary>Hoe werkt dit dossier?</summary><div class="small">Berichten worden automatisch gekoppeld met een zoekregel op kop, tekst en categorie; dubbele en verkeerde treffers worden met de hand uitgezet. De rol (besluit, standpunt, cijfers, aankondiging, ontwikkeling) wordt afgeleid uit de tekst. Stand van zaken, duiding, open vragen en momenten worden elke vrijdag door het weekoverzicht bijgewerkt. Momenten met een onzekere datum staan gestippeld.</div></details>
+      </aside>
+    </div>`;
+  verhaalTeken();
+  tijdlijnTeken();
+  const sterKlik = () => { wisselVolg(slug); main.querySelector(".bar .ster").outerHTML = ster(slug); main.querySelector(".bar .ster").onclick = sterKlik; };
+  main.querySelector(".bar .ster").onclick = sterKlik;
+  $("#dDeel").onclick = async (e) => {
+    const url = `${location.origin}${location.pathname}#dossiers/${slug}`;
+    const txt = `Dossier ${d.titel}\n${d.kern}\n${url}`;
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; } catch {
+      const ta = document.createElement("textarea"); ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select(); try { ok = document.execCommand("copy"); } catch { ok = false; } ta.remove();
+    }
+    e.target.textContent = ok ? "Gekopieerd ✓" : "Kopiëren lukte niet"; setTimeout(() => (e.target.textContent = "Deel"), 2000);
+  };
+  main.querySelectorAll(".dfilt .rchip[data-rol]").forEach((b) => (b.onclick = () => {
+    const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on);
+    on ? DOS.rollen.add(b.dataset.rol) : DOS.rollen.delete(b.dataset.rol); verhaalTeken();
+  }));
+  const nw = document.getElementById("dNieuw");
+  if (nw) nw.onclick = () => { DOS.nieuw = nw.getAttribute("aria-pressed") !== "true"; nw.setAttribute("aria-pressed", DOS.nieuw); verhaalTeken(); };
+  main.querySelectorAll(".spl").forEach((b) => (b.onclick = () => {
+    DOS.speler = DOS.speler === b.dataset.s ? null : b.dataset.s;
+    main.querySelectorAll(".spl").forEach((x) => x.classList.toggle("on", x.dataset.s === DOS.speler));
+    verhaalTeken();
+    document.getElementById("verhaalKop").scrollIntoView({ block: "start", behavior: rustig() ? "auto" : "smooth" });
+  }));
+}
+
+// Verhaallijn: berichten en momenten per maand, toekomst apart onderaan
+function verhaalTeken() {
+  const { d, items, mom, vorig } = DOS, t = vandaag();
+  const spl = DOS.speler ? DOS.speler.toLowerCase() : null;
+  const sleutel = (s) => s.toLowerCase().replace(/^(ministerie van|de)\s+/, "");
+  const zicht = items.filter((i) => DOS.rollen.has(i.rol) && (!DOS.nieuw || (vorig && i.created_at > vorig))
+    && (!spl || ((i.kop || "") + " " + i.zin + " " + (i.bron_naam || "")).toLowerCase().includes(sleutel(spl))));
+  $("#dSpelerF").innerHTML = DOS.speler ? `<button type="button" class="rchip on" id="dSplUit">${esc(DOS.speler)} ✕</button>` : "";
+  const su = document.getElementById("dSplUit");
+  if (su) su.onclick = () => { DOS.speler = null; main.querySelectorAll(".spl").forEach((x) => x.classList.remove("on")); verhaalTeken(); };
+  const momPerItem = new Map();
+  mom.forEach((m) => { if (m.item_id) { if (!momPerItem.has(m.item_id)) momPerItem.set(m.item_id, []); momPerItem.get(m.item_id).push(m); } });
+  // tijdlijn van regels: berichten + momenten zonder bericht (verleden)
+  const regels = zicht.map((i) => ({ datum: i.nieuws_datum, i }))
+    .concat(spl || DOS.nieuw ? [] : mom.filter((m) => !m.item_id && m.datum <= t).map((m) => ({ datum: m.datum, m })))
+    .sort((a, b) => a.datum.localeCompare(b.datum) || (a.m ? -1 : 1));
+  let maand = "", h = "";
+  regels.forEach((r) => {
+    const mk = r.datum.slice(0, 7);
+    if (mk !== maand) { maand = mk; h += `<div class="vmaand">${MND[+mk.slice(5, 7) - 1]} ${mk.slice(0, 4)}</div>`; }
+    if (r.m) { h += `<div class="vm"><div class="ve-d"><b>${+r.datum.slice(8, 10)}</b><span>${MNDK[+r.datum.slice(5, 7) - 1]}</span></div><div class="vm-b"><span class="dia ${esc(r.m.soort)}" aria-hidden="true"></span><b>${esc(r.m.titel)}</b> <span class="small">· ${SOORT_M[r.m.soort] || ""}</span></div></div>`; return; }
+    const i = r.i;
+    const naStand = d.stand_bijgewerkt && i.created_at > d.stand_bijgewerkt;
+    const nieuw = vorig && i.created_at > vorig;
+    const ms = (momPerItem.get(i.id) || []).filter((m) => m.datum <= t);
+    const sub = i.waarom ? `<div class="why"><b>Waarom relevant:</b> ${esc(i.waarom)}</div>` : i.impact ? `<div class="why"><b>Impact:</b> ${esc(i.impact)}</div>` : "";
+    h += `<div class="ve r-${esc(i.rol)}${i.sectie === "top" ? " top1" : ""}${naStand ? " na" : ""}" id="d${esc(i.id)}">
+      <div class="ve-d"><b>${+i.nieuws_datum.slice(8, 10)}</b><span>${MNDK[+i.nieuws_datum.slice(5, 7) - 1]}</span></div>
+      <div class="ve-b">${ms.map((m) => `<div class="ve-m"><span class="dia ${esc(m.soort)}" aria-hidden="true"></span>${esc(m.titel)}</div>`).join("")}
+        <div class="ve-t"><span class="rol ${esc(i.rol)}">${ROL[i.rol] || ""}</span>${i.sectie === "top" ? `<span class="tag">topbericht</span>` : ""}${nieuw ? `<span class="nieuw">nieuw</span>` : ""}${naStand && !nieuw ? `<span class="tag">na de stand</span>` : ""}</div>
+        ${i.kop ? `<div class="ve-k">${esc(i.kop)}</div>` : ""}<div>${esc(i.zin)}</div>${sub}
+        ${meta(pills(i.labels), src(i.bron_naam, i.bron_url), `<a href="#${esc(i.ed_soort)}/${esc(i.ed_datum)}/i${esc(i.id)}">in de ${i.ed_soort === "week" ? "weekeditie" : "editie"} van ${esc(kort(i.ed_datum))}</a>`)}</div></div>`;
+  });
+  const komend = mom.filter((m) => m.datum > t);
+  if (komend.length && !spl && !DOS.nieuw) {
+    h += `<div class="vmaand toek">In aantocht</div>` + komend.map((m) => `<div class="vm toek${m.zeker ? "" : " onzeker"}"><div class="ve-d"><b>${m.label ? "" : +m.datum.slice(8, 10)}</b><span>${m.label ? esc(m.label) : MNDK[+m.datum.slice(5, 7) - 1] + " " + m.datum.slice(2, 4)}</span></div><div class="vm-b"><span class="dia ${esc(m.soort)}" aria-hidden="true"></span><b>${esc(m.titel)}</b> <span class="small">· ${SOORT_M[m.soort] || ""}${m.label ? "" : " · " + esc(overTxt(m.datum))}</span></div></div>`).join("");
+  }
+  $("#dverhaal").innerHTML = h || `<div class="small" style="padding:12px 0">Geen berichten in deze selectie${DOS.speler ? `: geen bericht noemt „${esc(DOS.speler)}” letterlijk` : ""}.</div>`;
+}
+
+// Tijdlijn: een baan per rol plus een baan voor momenten; de toekomst gearceerd; ver weg in een eigen vak
+function tijdlijnTeken() {
+  const box = document.getElementById("dtl");
+  if (!box || !DOS) return;
+  const { items, mom } = DOS, t = vandaag();
+  const W = Math.max(320, Math.round(box.clientWidth || 900)), mob = W < 560;
+  const LBL = mob ? 0 : 92, L = LBL + 8, VER = 74, R = W - VER - 10;
+  const banen = ["moment", ...ROLLEN.filter((r) => items.some((i) => i.rol === r))];
+  const BH = mob ? 22 : 24, TOP = 10, H = TOP + banen.length * BH + 28;
+  const ts = (s) => dObj(s).getTime();
+  const nu = ts(t), max = nu + 200 * 864e5;
+  const alle = items.map((i) => ts(i.nieuws_datum)).concat(mom.map((m) => ts(m.datum)).filter((x) => x <= max));
+  const t0 = Math.min(nu, ...alle) - 4 * 864e5, t1 = Math.max(nu + 20 * 864e5, ...alle) + 5 * 864e5;
+  const X = (x) => L + ((x - t0) / (t1 - t0)) * (R - L);
+  const Y = (b) => TOP + banen.indexOf(b) * BH + BH / 2;
+  let g = `<rect class="tfut" x="${X(nu)}" y="${TOP - 4}" width="${R - X(nu)}" height="${banen.length * BH + 8}"/>`;
+  banen.forEach((b, k) => {
+    g += `<line class="tbaan" x1="${L}" x2="${R}" y1="${Y(b)}" y2="${Y(b)}"/>`;
+    if (!mob) g += `<text class="tbl" x="${LBL}" y="${Y(b) + 4}" text-anchor="end">${b === "moment" ? "Momenten" : ROL[b]}</text>`;
+  });
+  for (let d = new Date(t0); d.getTime() <= t1; d.setDate(d.getDate() + 1)) {
+    if (d.getDate() !== 1 && !(d.getDate() === 15 && !mob)) continue;
+    const x = X(d.getTime());
+    g += `<line class="tgr${d.getDate() === 1 ? " m" : ""}" x1="${x}" x2="${x}" y1="${TOP - 4}" y2="${H - 22}"/><text class="tt" x="${x}" y="${H - 8}">${d.getDate() === 1 ? MNDK[d.getMonth()] + (d.getMonth() === 0 ? " " + String(d.getFullYear()).slice(2) : "") : "15"}</text>`;
+  }
+  g += `<line class="tnu" x1="${X(nu)}" x2="${X(nu)}" y1="${TOP - 8}" y2="${H - 22}"/><text class="tnut" x="${X(nu) + 3}" y="${TOP - 1}">vandaag</text>`;
+  // berichten: stippen; meerdere op dezelfde dag in dezelfde baan schuiven op
+  const tel = new Map();
+  const dots = items.map((i) => {
+    const k = i.rol + i.nieuws_datum, n = tel.get(k) || 0; tel.set(k, n + 1);
+    const x = X(ts(i.nieuws_datum)) + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * 5;
+    return `<circle class="tdot ${esc(i.rol)}${i.sectie === "top" ? " top1" : ""}" data-id="${esc(i.id)}" cx="${x}" cy="${Y(i.rol)}" r="${i.sectie === "top" ? 6 : 4.5}"><title>${esc(dm(i.nieuws_datum) + " · " + (i.kop || i.zin).slice(0, 110))}</title></circle>`;
+  }).join("");
+  // momenten: ruiten; ver weg in het vak rechts
+  const ver = mom.filter((m) => ts(m.datum) > max);
+  const ruit = (x, y, m) => `<rect class="tdia ${m.datum > t ? "toek" : ""}${m.zeker ? "" : " onz"}" ${m.item_id ? `data-id="${esc(m.item_id)}"` : ""} x="${x - 5}" y="${y - 5}" width="10" height="10" transform="rotate(45 ${x} ${y})"><title>${esc(mDatum(m) + " · " + m.titel)}</title></rect>`;
+  const ruiten = mom.filter((m) => ts(m.datum) <= max).map((m) => ruit(X(ts(m.datum)), Y("moment"), m)).join("");
+  let verG = "";
+  if (ver.length) {
+    const vx = R + 12;
+    verG = `<rect class="tver" x="${vx}" y="${TOP - 4}" width="${VER - 4}" height="${banen.length * BH + 8}" rx="6"/><text class="tt" x="${vx + (VER - 4) / 2}" y="${H - 8}">later</text>`
+      + ver.map((m, k) => ruit(vx + 14 + (k % 3) * 20, Y("moment") + Math.floor(k / 3) * 18, m)).join("")
+      + `<text class="tvt" x="${vx + (VER - 4) / 2}" y="${Y("moment") + 30}" text-anchor="middle">${esc([...new Set(ver.map((m) => m.datum.slice(0, 4)))].join("–"))}</text>`;
+  }
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Tijdlijn van het dossier: berichten per rol en momenten">${g}${ruiten}${dots}${verG}</svg>`;
+  box.onclick = (e) => {
+    const el = e.target.closest("[data-id]");
+    if (!el) return;
+    const doel = document.getElementById("d" + el.dataset.id);
+    if (!doel) { DOS.rollen = new Set(ROLLEN); DOS.speler = null; DOS.nieuw = false; verhaalTeken(); }
+    const d2 = document.getElementById("d" + el.dataset.id);
+    if (d2) { d2.scrollIntoView({ block: "center", behavior: rustig() ? "auto" : "smooth" }); d2.classList.remove("flash"); void d2.offsetWidth; d2.classList.add("flash"); }
+  };
+}
+let dosResize = null;
+window.addEventListener("resize", () => { clearTimeout(dosResize); dosResize = setTimeout(() => { if (location.hash.startsWith("#dossiers/")) tijdlijnTeken(); else if (location.hash.startsWith("#dossiers")) komendTeken(); }, 220); });
 
 // ---------- LinkedIn-radar
 const LI_TZ = { timeZone: "Europe/Amsterdam" };

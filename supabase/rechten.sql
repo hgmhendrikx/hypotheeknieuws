@@ -25,7 +25,9 @@ declare
     -- pagina's ophalen
     'pagina_lezen', 'paginas_lezen', 'paginabronnen_ophalen', 'robots_groepen', 'robots_toegestaan', 'sitemap_links',
     -- alleen voor de runs
-    'week_mail', 'run_signalen'];
+    'week_mail', 'run_signalen',
+    -- dossiers: koppelen en bijwerken
+    'dossier_koppel', 'dossier_regel_toepassen', 'dossier_bijwerken', 'dossier_werk', 'items_dossiers'];
 begin
   for f in select p.oid::regprocedure as sig, p.proname, p.prorettype::regtype::text as rt
              from pg_proc p join pg_namespace n on n.oid = p.pronamespace

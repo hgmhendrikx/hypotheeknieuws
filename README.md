@@ -9,7 +9,7 @@ Geplande taken (Claude)  ──schrijven──▶  Supabase (data)  ◀──lez
 | Onderdeel | Waar | In deze repo |
 |---|---|---|
 | Website | statische bestanden, leest live uit Supabase na inloggen | `index.html`, `app.js`, `style.css`, `config.js`, `vendor/` (supabase-js, zelf gehost), `test/` (visuele test) |
-| Database | Supabase-project `Hypotheeknieuwsdatabase` (`bxxoimlsvkpauatfxuqz`, eu-west-1) | `supabase/schema.sql`, `supabase/functions.sql`, `supabase/ontdubbeling.sql`, `supabase/bronnen_blokkades.sql`, `supabase/feeds.sql`, `supabase/pagina.sql`, `supabase/tarieven.sql`, `supabase/runs.sql`, `supabase/mail.sql`, `supabase/linkedin.sql`, `supabase/vangnet.sql`, `supabase/filter_verdacht.sql`, `supabase/kerncijfers_db.sql`, `supabase/voorkant.sql`, `supabase/peloton.sql`, `supabase/rechten.sql` |
+| Database | Supabase-project `Hypotheeknieuwsdatabase` (`bxxoimlsvkpauatfxuqz`, eu-west-1) | `supabase/schema.sql`, `supabase/functions.sql`, `supabase/ontdubbeling.sql`, `supabase/bronnen_blokkades.sql`, `supabase/feeds.sql`, `supabase/pagina.sql`, `supabase/tarieven.sql`, `supabase/runs.sql`, `supabase/mail.sql`, `supabase/linkedin.sql`, `supabase/vangnet.sql`, `supabase/filter_verdacht.sql`, `supabase/kerncijfers_db.sql`, `supabase/voorkant.sql`, `supabase/peloton.sql`, `supabase/rechten.sql`, `supabase/dossiers.sql` |
 | Dagelijkse runs | Geplande taken in Claude | `runs/*.md` (kopie van elke prompt) |
 
 ## Geplande taken
@@ -116,3 +116,13 @@ Twee weergaven op basis van de tarieven per aanbieder op Moneywise (laagste regu
 **Hersteld.** `tarief_wijzigingen()` en `rente_matrix()` vergeleken alleen met een stand met een oudere standdatum; daardoor ontbraken op 27-11 de verlagingen van ING, Tulp, Vista en Florius in het renteblok. Ze vergelijken nu met de vorige opgeslagen dag.
 
 **Controle.** `run_signalen()` (nu in `peloton.sql`) meldt ook een ontbrekende of mislukte meting door de database en een swap ouder dan 4 dagen.
+
+## Dossiers (sinds 7-12-2026)
+
+Tabblad **Dossiers**: verhaallijnen die over weken doorlopen (bijvoorbeeld normen 2027, aflossingsvrij, DORA, de ECB-wissel). Database: `supabase/dossiers.sql`. De inhoud zelf (dossiers, zoekregels, teksten, momenten) staat alleen in de database.
+
+- **Overzicht** (`#dossiers`): strook "Wat komt eraan" met alle komende momenten op één tijdas, en een kaart per dossier met activiteit per week (12 weken), laatste berichten en het volgende moment. Filter op Hypo/Digi/Board, zoeken, en ☆ volgen (per browser); gevolgde dossiers staan bovenaan.
+- **Dossierpagina** (`#dossiers/<slug>`): kern, stand van zaken, kerncijfers, een tijdlijn met een baan per rol (besluit, standpunt, cijfers, aankondiging, ontwikkeling) plus momenten, de verhaallijn per maand met "In aantocht", en opzij de duiding ("wat betekent het voor ons"), open vragen, wat komt, spelers (klik = filter), LinkedIn-stemmen en verwante dossiers. Berichten van na je vorige bezoek en van na de laatste stand zijn gemarkeerd.
+- **Dag- en weekweergave**: elk bericht dat bij een dossier hoort, krijgt een label met een link naar het dossier (★ bij een gevolgd dossier).
+- **Koppelen zonder AI**: elk dossier heeft een zoekregel (regex op kop, zin en categorie); de trigger `items_dossiers` koppelt nieuwe en gewijzigde berichten direct. Handmatige correcties: `dossier_items.uitgesloten` of `bron = 'hand'`. Regel aangepast? `select public.dossier_regel_toepassen('<slug>');`
+- **Bijwerken**: het weekoverzicht (vrijdag) leest `dossier_werk()` en werkt per dossier met nieuwe berichten stand, duiding, open vragen, momenten en rollen bij via `dossier_bijwerken(jsonb)` (zie AANVULLING DOSSIERS in `runs/weekoverzicht.md`). Die functies zijn alleen voor de runs.

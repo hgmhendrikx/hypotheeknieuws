@@ -9091,7 +9091,535 @@
   ],
   "linkedin_posts": [],
   "linkedin_accounts": [],
-  "linkedin_runs": []
+  "linkedin_runs": [],
+  "dossier_items": [
+   {
+    "item_id": 1001,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1005,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1008,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1009,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1013,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1015,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1017,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1021,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1022,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1025,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1029,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1033,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1036,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "item_id": 1002,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "item_id": 1006,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "item_id": 1009,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "item_id": 1010,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "item_id": 1014,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "item_id": 1016,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "item_id": 1018,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "item_id": 1022,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "item_id": 1023,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "item_id": 1026,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "item_id": 1030,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "item_id": 1034,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "item_id": 1003,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "item_id": 1007,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "item_id": 1010,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "item_id": 1011,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "item_id": 1015,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "item_id": 1017,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "item_id": 1019,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "item_id": 1023,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "item_id": 1024,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "item_id": 1027,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "item_id": 1031,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "item_id": 1035,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "item_id": 1004,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "item_id": 1008,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "item_id": 1011,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "item_id": 1012,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "item_id": 1016,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "item_id": 1018,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "item_id": 1020,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "item_id": 1024,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "item_id": 1025,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "item_id": 1028,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "item_id": 1032,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "item_id": 1036,
+    "uitgesloten": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   }
+  ],
+  "dossier_momenten": [
+   {
+    "datum": "2027-01-15",
+    "datum_label": null,
+    "titel": "Voorbeeld: regel gaat in (1)",
+    "soort": "ingang",
+    "zeker": true,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "datum": "2027-02-15",
+    "datum_label": null,
+    "titel": "Voorbeeld: regel gaat in (2)",
+    "soort": "ingang",
+    "zeker": true,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "datum": "2027-03-01",
+    "datum_label": "maart 2027",
+    "titel": "Voorbeeld: datum nog onzeker",
+    "soort": "deadline",
+    "zeker": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "datum": "2027-03-01",
+    "datum_label": "maart 2027",
+    "titel": "Voorbeeld: datum nog onzeker",
+    "soort": "deadline",
+    "zeker": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "datum": "2027-03-01",
+    "datum_label": "maart 2027",
+    "titel": "Voorbeeld: datum nog onzeker",
+    "soort": "deadline",
+    "zeker": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "datum": "2027-03-01",
+    "datum_label": "maart 2027",
+    "titel": "Voorbeeld: datum nog onzeker",
+    "soort": "deadline",
+    "zeker": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "datum": "2027-03-15",
+    "datum_label": null,
+    "titel": "Voorbeeld: regel gaat in (3)",
+    "soort": "ingang",
+    "zeker": true,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "datum": "2027-04-15",
+    "datum_label": null,
+    "titel": "Voorbeeld: regel gaat in (4)",
+    "soort": "ingang",
+    "zeker": true,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   },
+   {
+    "datum": "2028-12-31",
+    "datum_label": "eind 2028",
+    "titel": "Voorbeeld: horizon ver weg",
+    "soort": "horizon",
+    "zeker": false,
+    "dossiers": {
+     "slug": "test-normen",
+     "titel": "Testdossier normen"
+    }
+   },
+   {
+    "datum": "2028-12-31",
+    "datum_label": "eind 2028",
+    "titel": "Voorbeeld: horizon ver weg",
+    "soort": "horizon",
+    "zeker": false,
+    "dossiers": {
+     "slug": "test-ai",
+     "titel": "Testdossier AI"
+    }
+   },
+   {
+    "datum": "2028-12-31",
+    "datum_label": "eind 2028",
+    "titel": "Voorbeeld: horizon ver weg",
+    "soort": "horizon",
+    "zeker": false,
+    "dossiers": {
+     "slug": "test-keten",
+     "titel": "Testdossier keten"
+    }
+   },
+   {
+    "datum": "2028-12-31",
+    "datum_label": "eind 2028",
+    "titel": "Voorbeeld: horizon ver weg",
+    "soort": "horizon",
+    "zeker": false,
+    "dossiers": {
+     "slug": "test-advies",
+     "titel": "Testdossier advies"
+    }
+   }
+  ]
  },
  "rpc": {
   "onze_positie": {
@@ -13836,6 +14364,1759 @@
    }
   },
   "linkedin_week": [],
+  "dossiers_lijst": [
+   {
+    "slug": "test-normen",
+    "titel": "Testdossier normen",
+    "kern": "Verzonnen dossier over nieuwe normen voor het volgende jaar.",
+    "labels": [
+     "Hypo",
+     "Board"
+    ],
+    "status": "besloten",
+    "spelers": [
+     "Voorbeeldbank",
+     "Toezichthouder",
+     "Testbranche"
+    ],
+    "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+    "n": 13,
+    "eerste": "2026-11-30",
+    "laatste": "2026-12-04",
+    "nieuw_na_stand": 1,
+    "weken": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     0,
+     3,
+     1,
+     2
+    ],
+    "recent": [
+     {
+      "id": 1033,
+      "datum": "2026-12-04",
+      "kop": "Dit is verzonnen testbericht 1033 van 2026-12-04. Een geldverstrekker past de acceptatievo"
+     },
+     {
+      "id": 1036,
+      "datum": "2026-12-04",
+      "kop": "Dit is verzonnen testbericht 1036 van 2026-12-04. Een geldverstrekker past de acceptatievo"
+     }
+    ],
+    "volgende": {
+     "datum": "2027-01-15",
+     "label": null,
+     "titel": "Voorbeeld: regel gaat in (1)",
+     "soort": "ingang",
+     "zeker": true
+    }
+   },
+   {
+    "slug": "test-ai",
+    "titel": "Testdossier AI",
+    "kern": "Verzonnen dossier over AI in acceptatie en advies.",
+    "labels": [
+     "Digi",
+     "Board"
+    ],
+    "status": "loopt",
+    "spelers": [
+     "Voorbeeldbank",
+     "Toezichthouder",
+     "Testbranche"
+    ],
+    "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+    "n": 12,
+    "eerste": "2026-12-01",
+    "laatste": "2026-12-03",
+    "nieuw_na_stand": 1,
+    "weken": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     1,
+     3,
+     1,
+     2
+    ],
+    "recent": [
+     {
+      "id": 1030,
+      "datum": "2026-12-04",
+      "kop": "Testbericht 1030: voorbeeldkop over de hypotheekmarkt"
+     },
+     {
+      "id": 1034,
+      "datum": "2026-12-03",
+      "kop": "Testbericht 1034: voorbeeldkop over de hypotheekmarkt"
+     }
+    ],
+    "volgende": {
+     "datum": "2027-02-15",
+     "label": null,
+     "titel": "Voorbeeld: regel gaat in (2)",
+     "soort": "ingang",
+     "zeker": true
+    }
+   },
+   {
+    "slug": "test-keten",
+    "titel": "Testdossier keten",
+    "kern": "Verzonnen dossier over overnames in de keten.",
+    "labels": [
+     "Board"
+    ],
+    "status": "loopt",
+    "spelers": [
+     "Voorbeeldbank",
+     "Toezichthouder",
+     "Testbranche"
+    ],
+    "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+    "n": 12,
+    "eerste": "2026-12-01",
+    "laatste": "2026-12-04",
+    "nieuw_na_stand": 1,
+    "weken": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     2,
+     3,
+     1,
+     2
+    ],
+    "recent": [
+     {
+      "id": 1031,
+      "datum": "2026-12-03",
+      "kop": "Dit is verzonnen testbericht 1031 van 2026-12-04. Een geldverstrekker past de acceptatievo"
+     },
+     {
+      "id": 1035,
+      "datum": "2026-12-04",
+      "kop": "Dit is verzonnen testbericht 1035 van 2026-12-04. Een geldverstrekker past de acceptatievo"
+     }
+    ],
+    "volgende": {
+     "datum": "2027-03-15",
+     "label": null,
+     "titel": "Voorbeeld: regel gaat in (3)",
+     "soort": "ingang",
+     "zeker": true
+    }
+   },
+   {
+    "slug": "test-advies",
+    "titel": "Testdossier advies",
+    "kern": "Verzonnen dossier over het adviesvak.",
+    "labels": [
+     "Hypo"
+    ],
+    "status": "rustig",
+    "spelers": [
+     "Voorbeeldbank",
+     "Toezichthouder",
+     "Testbranche"
+    ],
+    "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+    "n": 12,
+    "eerste": "2026-11-30",
+    "laatste": "2026-12-04",
+    "nieuw_na_stand": 1,
+    "weken": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     1,
+     2,
+     3,
+     3,
+     1,
+     2
+    ],
+    "recent": [
+     {
+      "id": 1032,
+      "datum": "2026-12-04",
+      "kop": "Testbericht 1032: voorbeeldkop over de hypotheekmarkt"
+     },
+     {
+      "id": 1036,
+      "datum": "2026-12-04",
+      "kop": "Dit is verzonnen testbericht 1036 van 2026-12-04. Een geldverstrekker past de acceptatievo"
+     }
+    ],
+    "volgende": {
+     "datum": "2027-04-15",
+     "label": null,
+     "titel": "Voorbeeld: regel gaat in (4)",
+     "soort": "ingang",
+     "zeker": true
+    }
+   }
+  ],
+  "dossier_detail": {
+   "per": "p_slug",
+   "waarden": {
+    "test-normen": {
+     "dossier": {
+      "slug": "test-normen",
+      "titel": "Testdossier normen",
+      "kern": "Verzonnen dossier over nieuwe normen voor het volgende jaar.",
+      "labels": [
+       "Hypo",
+       "Board"
+      ],
+      "status": "besloten",
+      "stand": "Verzonnen stand van zaken voor de visuele test. Er gebeurde het een en ander; de tekst loopt over een paar regels zodat de opmaak zichtbaar wordt. Daarna volgde nog een voorbeeldbesluit.",
+      "betekenis": "Verzonnen duiding: wat dit voor de eigen labels zou kunnen betekenen.",
+      "open_vragen": [
+       "Verzonnen open vraag één?",
+       "Verzonnen open vraag twee?"
+      ],
+      "spelers": [
+       "Voorbeeldbank",
+       "Toezichthouder",
+       "Testbranche"
+      ],
+      "volgorde": 1,
+      "actief": true,
+      "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+      "stand_door": "testdata",
+      "created_at": "2026-12-03T11:00:00+00:00"
+     },
+     "items": [
+      {
+       "id": 1001,
+       "edition_id": "dag-2026-12-01",
+       "sectie": "top",
+       "categorie": "Markt & onderzoek",
+       "positie": 0,
+       "kop": "Testbericht 1001: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1001 van 2026-12-01. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Hypo"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-01T05:56:00+00:00",
+       "item_key": "k1001",
+       "nieuws_datum": "2026-11-30",
+       "herkomst": "feed",
+       "rol": "besluit",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-01",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1005,
+       "edition_id": "dag-2026-12-01",
+       "sectie": "nieuws",
+       "categorie": "Geldverstrekkers & producten",
+       "positie": 4,
+       "kop": "Testbericht 1005: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1005 van 2026-12-01. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-01T05:56:00+00:00",
+       "item_key": "k1005",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "standpunt",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-01",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1008,
+       "edition_id": "dag-2026-12-01",
+       "sectie": "toezicht",
+       "categorie": "Toezicht AFM",
+       "positie": 7,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1008 van 2026-12-01. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": "Voorbeeld van de impact op acceptatie en advies.",
+       "labels": [
+        "Hypo",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-01T05:56:00+00:00",
+       "item_key": "k1008",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "cijfers",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-01",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1009,
+       "edition_id": "dag-2026-12-01",
+       "sectie": "bedrijf",
+       "categorie": "Stater",
+       "positie": 8,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1009 van 2026-12-01. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-01T05:56:00+00:00",
+       "item_key": "k1009",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "aankondiging",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-01",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1013,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "nieuws",
+       "categorie": "Markt & onderzoek",
+       "positie": 3,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1013 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Digi",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1013",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "ontwikkeling",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1015,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "nieuws",
+       "categorie": "Technologie & AI",
+       "positie": 5,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1015 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Hypo",
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1015",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "besluit",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1017,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "toezicht",
+       "categorie": "Toezicht AFM",
+       "positie": 7,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1017 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": "Voorbeeld van de impact op acceptatie en advies.",
+       "labels": [
+        "Hypo",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1017",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "standpunt",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1022,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "nieuws",
+       "categorie": "Markt & onderzoek",
+       "positie": 3,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1022 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Digi",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1022",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "aankondiging",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1025,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "nieuws",
+       "categorie": "Markt & onderzoek",
+       "positie": 6,
+       "kop": "Testbericht 1025: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1025 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Hypo"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1025",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "ontwikkeling",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1021,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "top",
+       "categorie": "Technologie & AI",
+       "positie": 2,
+       "kop": "Testbericht 1021: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1021 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1021",
+       "nieuws_datum": "2026-12-03",
+       "herkomst": "feed",
+       "rol": "cijfers",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1029,
+       "edition_id": "dag-2026-12-04",
+       "sectie": "top",
+       "categorie": "Geldverstrekkers & producten",
+       "positie": 1,
+       "kop": "Testbericht 1029: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1029 van 2026-12-04. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Hypo",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-04T05:56:00+00:00",
+       "item_key": "k1029",
+       "nieuws_datum": "2026-12-04",
+       "herkomst": "feed",
+       "rol": "besluit",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-04",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1033,
+       "edition_id": "dag-2026-12-04",
+       "sectie": "nieuws",
+       "categorie": "Technologie & AI",
+       "positie": 5,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1033 van 2026-12-04. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Hypo",
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-04T05:56:00+00:00",
+       "item_key": "k1033",
+       "nieuws_datum": "2026-12-04",
+       "herkomst": "feed",
+       "rol": "standpunt",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-04",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1036,
+       "edition_id": "dag-2026-12-04",
+       "sectie": "bedrijf",
+       "categorie": "Stater",
+       "positie": 8,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1036 van 2026-12-04. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-04T05:56:00+00:00",
+       "item_key": "k1036",
+       "nieuws_datum": "2026-12-04",
+       "herkomst": "feed",
+       "rol": "cijfers",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-04",
+       "ed_soort": "dag"
+      }
+     ],
+     "momenten": [
+      {
+       "datum": "2026-11-20",
+       "label": null,
+       "titel": "Voorbeeldbesluit testdossier normen",
+       "soort": "besluit",
+       "zeker": true,
+       "item_id": null,
+       "bron_url": null
+      },
+      {
+       "datum": "2026-11-30",
+       "label": null,
+       "titel": "Voorbeeldmoment bij een bericht",
+       "soort": "publicatie",
+       "zeker": true,
+       "item_id": 1001,
+       "bron_url": null
+      },
+      {
+       "datum": "2027-01-15",
+       "label": null,
+       "titel": "Voorbeeld: regel gaat in (1)",
+       "soort": "ingang",
+       "zeker": true,
+       "item_id": null,
+       "bron_url": null
+      },
+      {
+       "datum": "2027-03-01",
+       "label": "maart 2027",
+       "titel": "Voorbeeld: datum nog onzeker",
+       "soort": "deadline",
+       "zeker": false,
+       "item_id": null,
+       "bron_url": null
+      },
+      {
+       "datum": "2028-12-31",
+       "label": "eind 2028",
+       "titel": "Voorbeeld: horizon ver weg",
+       "soort": "horizon",
+       "zeker": false,
+       "item_id": null,
+       "bron_url": null
+      }
+     ],
+     "linkedin": [],
+     "verwant": [
+      {
+       "slug": "test-ai",
+       "titel": "Testdossier AI",
+       "n": 2
+      }
+     ]
+    },
+    "test-ai": {
+     "dossier": {
+      "slug": "test-ai",
+      "titel": "Testdossier AI",
+      "kern": "Verzonnen dossier over AI in acceptatie en advies.",
+      "labels": [
+       "Digi",
+       "Board"
+      ],
+      "status": "loopt",
+      "stand": "Verzonnen stand van zaken voor de visuele test. Er gebeurde het een en ander; de tekst loopt over een paar regels zodat de opmaak zichtbaar wordt. Daarna volgde nog een voorbeeldbesluit.",
+      "betekenis": "Verzonnen duiding: wat dit voor de eigen labels zou kunnen betekenen.",
+      "open_vragen": [
+       "Verzonnen open vraag één?",
+       "Verzonnen open vraag twee?"
+      ],
+      "spelers": [
+       "Voorbeeldbank",
+       "Toezichthouder",
+       "Testbranche"
+      ],
+      "volgorde": 2,
+      "actief": true,
+      "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+      "stand_door": "testdata",
+      "created_at": "2026-12-03T11:00:00+00:00"
+     },
+     "items": [
+      {
+       "id": 1002,
+       "edition_id": "dag-2026-12-01",
+       "sectie": "top",
+       "categorie": "Geldverstrekkers & producten",
+       "positie": 1,
+       "kop": "Testbericht 1002: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1002 van 2026-12-01. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Hypo",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-01T05:56:00+00:00",
+       "item_key": "k1002",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "besluit",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-01",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1006,
+       "edition_id": "dag-2026-12-01",
+       "sectie": "nieuws",
+       "categorie": "Technologie & AI",
+       "positie": 5,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1006 van 2026-12-01. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Hypo",
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-01T05:56:00+00:00",
+       "item_key": "k1006",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "standpunt",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-01",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1009,
+       "edition_id": "dag-2026-12-01",
+       "sectie": "bedrijf",
+       "categorie": "Stater",
+       "positie": 8,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1009 van 2026-12-01. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-01T05:56:00+00:00",
+       "item_key": "k1009",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "cijfers",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-01",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1010,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "top",
+       "categorie": "Markt & onderzoek",
+       "positie": 0,
+       "kop": "Testbericht 1010: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1010 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Hypo"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1010",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "aankondiging",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1016,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "nieuws",
+       "categorie": "Markt & onderzoek",
+       "positie": 6,
+       "kop": "Testbericht 1016: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1016 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Hypo"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1016",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "besluit",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1014,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "nieuws",
+       "categorie": "Geldverstrekkers & producten",
+       "positie": 4,
+       "kop": "Testbericht 1014: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1014 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1014",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "ontwikkeling",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1018,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "bedrijf",
+       "categorie": "Stater",
+       "positie": 8,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1018 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1018",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "standpunt",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1022,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "nieuws",
+       "categorie": "Markt & onderzoek",
+       "positie": 3,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1022 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Digi",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1022",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "cijfers",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1023,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "nieuws",
+       "categorie": "Geldverstrekkers & producten",
+       "positie": 4,
+       "kop": "Testbericht 1023: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1023 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1023",
+       "nieuws_datum": "2026-12-03",
+       "herkomst": "feed",
+       "rol": "aankondiging",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1026,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "toezicht",
+       "categorie": "Toezicht AFM",
+       "positie": 7,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1026 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": "Voorbeeld van de impact op acceptatie en advies.",
+       "labels": [
+        "Hypo",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1026",
+       "nieuws_datum": "2026-12-03",
+       "herkomst": "feed",
+       "rol": "ontwikkeling",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1034,
+       "edition_id": "dag-2026-12-04",
+       "sectie": "nieuws",
+       "categorie": "Markt & onderzoek",
+       "positie": 6,
+       "kop": "Testbericht 1034: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1034 van 2026-12-04. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Hypo"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-04T05:56:00+00:00",
+       "item_key": "k1034",
+       "nieuws_datum": "2026-12-03",
+       "herkomst": "feed",
+       "rol": "standpunt",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-04",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1030,
+       "edition_id": "dag-2026-12-04",
+       "sectie": "top",
+       "categorie": "Technologie & AI",
+       "positie": 2,
+       "kop": "Testbericht 1030: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1030 van 2026-12-04. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-04T05:56:00+00:00",
+       "item_key": "k1030",
+       "nieuws_datum": "2026-12-04",
+       "herkomst": "feed",
+       "rol": "besluit",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-04",
+       "ed_soort": "dag"
+      }
+     ],
+     "momenten": [
+      {
+       "datum": "2026-11-20",
+       "label": null,
+       "titel": "Voorbeeldbesluit testdossier ai",
+       "soort": "besluit",
+       "zeker": true,
+       "item_id": null,
+       "bron_url": null
+      },
+      {
+       "datum": "2026-12-01",
+       "label": null,
+       "titel": "Voorbeeldmoment bij een bericht",
+       "soort": "publicatie",
+       "zeker": true,
+       "item_id": 1002,
+       "bron_url": null
+      },
+      {
+       "datum": "2027-02-15",
+       "label": null,
+       "titel": "Voorbeeld: regel gaat in (2)",
+       "soort": "ingang",
+       "zeker": true,
+       "item_id": null,
+       "bron_url": null
+      },
+      {
+       "datum": "2027-03-01",
+       "label": "maart 2027",
+       "titel": "Voorbeeld: datum nog onzeker",
+       "soort": "deadline",
+       "zeker": false,
+       "item_id": null,
+       "bron_url": null
+      },
+      {
+       "datum": "2028-12-31",
+       "label": "eind 2028",
+       "titel": "Voorbeeld: horizon ver weg",
+       "soort": "horizon",
+       "zeker": false,
+       "item_id": null,
+       "bron_url": null
+      }
+     ],
+     "linkedin": [],
+     "verwant": [
+      {
+       "slug": "test-keten",
+       "titel": "Testdossier keten",
+       "n": 2
+      }
+     ]
+    },
+    "test-keten": {
+     "dossier": {
+      "slug": "test-keten",
+      "titel": "Testdossier keten",
+      "kern": "Verzonnen dossier over overnames in de keten.",
+      "labels": [
+       "Board"
+      ],
+      "status": "loopt",
+      "stand": "Verzonnen stand van zaken voor de visuele test. Er gebeurde het een en ander; de tekst loopt over een paar regels zodat de opmaak zichtbaar wordt. Daarna volgde nog een voorbeeldbesluit.",
+      "betekenis": "Verzonnen duiding: wat dit voor de eigen labels zou kunnen betekenen.",
+      "open_vragen": [
+       "Verzonnen open vraag één?",
+       "Verzonnen open vraag twee?"
+      ],
+      "spelers": [
+       "Voorbeeldbank",
+       "Toezichthouder",
+       "Testbranche"
+      ],
+      "volgorde": 3,
+      "actief": true,
+      "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+      "stand_door": "testdata",
+      "created_at": "2026-12-03T11:00:00+00:00"
+     },
+     "items": [
+      {
+       "id": 1007,
+       "edition_id": "dag-2026-12-01",
+       "sectie": "nieuws",
+       "categorie": "Markt & onderzoek",
+       "positie": 6,
+       "kop": "Testbericht 1007: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1007 van 2026-12-01. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Hypo"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-01T05:56:00+00:00",
+       "item_key": "k1007",
+       "nieuws_datum": "2026-11-30",
+       "herkomst": "feed",
+       "rol": "standpunt",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-01",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1003,
+       "edition_id": "dag-2026-12-01",
+       "sectie": "top",
+       "categorie": "Technologie & AI",
+       "positie": 2,
+       "kop": "Testbericht 1003: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1003 van 2026-12-01. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-01T05:56:00+00:00",
+       "item_key": "k1003",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "besluit",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-01",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1010,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "top",
+       "categorie": "Markt & onderzoek",
+       "positie": 0,
+       "kop": "Testbericht 1010: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1010 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Hypo"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1010",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "cijfers",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1011,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "top",
+       "categorie": "Geldverstrekkers & producten",
+       "positie": 1,
+       "kop": "Testbericht 1011: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1011 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Hypo",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1011",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "aankondiging",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1015,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "nieuws",
+       "categorie": "Technologie & AI",
+       "positie": 5,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1015 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Hypo",
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1015",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "ontwikkeling",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1017,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "toezicht",
+       "categorie": "Toezicht AFM",
+       "positie": 7,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1017 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": "Voorbeeld van de impact op acceptatie en advies.",
+       "labels": [
+        "Hypo",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1017",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "besluit",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1019,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "top",
+       "categorie": "Markt & onderzoek",
+       "positie": 0,
+       "kop": "Testbericht 1019: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1019 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Hypo"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1019",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "standpunt",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1023,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "nieuws",
+       "categorie": "Geldverstrekkers & producten",
+       "positie": 4,
+       "kop": "Testbericht 1023: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1023 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1023",
+       "nieuws_datum": "2026-12-03",
+       "herkomst": "feed",
+       "rol": "cijfers",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1024,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "nieuws",
+       "categorie": "Technologie & AI",
+       "positie": 5,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1024 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Hypo",
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1024",
+       "nieuws_datum": "2026-12-03",
+       "herkomst": "feed",
+       "rol": "aankondiging",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1027,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "bedrijf",
+       "categorie": "Stater",
+       "positie": 8,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1027 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1027",
+       "nieuws_datum": "2026-12-03",
+       "herkomst": "feed",
+       "rol": "ontwikkeling",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1031,
+       "edition_id": "dag-2026-12-04",
+       "sectie": "nieuws",
+       "categorie": "Markt & onderzoek",
+       "positie": 3,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1031 van 2026-12-04. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Digi",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-04T05:56:00+00:00",
+       "item_key": "k1031",
+       "nieuws_datum": "2026-12-03",
+       "herkomst": "feed",
+       "rol": "besluit",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-04",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1035,
+       "edition_id": "dag-2026-12-04",
+       "sectie": "toezicht",
+       "categorie": "Toezicht AFM",
+       "positie": 7,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1035 van 2026-12-04. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": "Voorbeeld van de impact op acceptatie en advies.",
+       "labels": [
+        "Hypo",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-04T05:56:00+00:00",
+       "item_key": "k1035",
+       "nieuws_datum": "2026-12-04",
+       "herkomst": "feed",
+       "rol": "standpunt",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-04",
+       "ed_soort": "dag"
+      }
+     ],
+     "momenten": [
+      {
+       "datum": "2026-11-20",
+       "label": null,
+       "titel": "Voorbeeldbesluit testdossier keten",
+       "soort": "besluit",
+       "zeker": true,
+       "item_id": null,
+       "bron_url": null
+      },
+      {
+       "datum": "2026-12-01",
+       "label": null,
+       "titel": "Voorbeeldmoment bij een bericht",
+       "soort": "publicatie",
+       "zeker": true,
+       "item_id": 1003,
+       "bron_url": null
+      },
+      {
+       "datum": "2027-03-15",
+       "label": null,
+       "titel": "Voorbeeld: regel gaat in (3)",
+       "soort": "ingang",
+       "zeker": true,
+       "item_id": null,
+       "bron_url": null
+      },
+      {
+       "datum": "2027-03-01",
+       "label": "maart 2027",
+       "titel": "Voorbeeld: datum nog onzeker",
+       "soort": "deadline",
+       "zeker": false,
+       "item_id": null,
+       "bron_url": null
+      },
+      {
+       "datum": "2028-12-31",
+       "label": "eind 2028",
+       "titel": "Voorbeeld: horizon ver weg",
+       "soort": "horizon",
+       "zeker": false,
+       "item_id": null,
+       "bron_url": null
+      }
+     ],
+     "linkedin": [],
+     "verwant": [
+      {
+       "slug": "test-advies",
+       "titel": "Testdossier advies",
+       "n": 2
+      }
+     ]
+    },
+    "test-advies": {
+     "dossier": {
+      "slug": "test-advies",
+      "titel": "Testdossier advies",
+      "kern": "Verzonnen dossier over het adviesvak.",
+      "labels": [
+       "Hypo"
+      ],
+      "status": "rustig",
+      "stand": "Verzonnen stand van zaken voor de visuele test. Er gebeurde het een en ander; de tekst loopt over een paar regels zodat de opmaak zichtbaar wordt. Daarna volgde nog een voorbeeldbesluit.",
+      "betekenis": "Verzonnen duiding: wat dit voor de eigen labels zou kunnen betekenen.",
+      "open_vragen": [
+       "Verzonnen open vraag één?",
+       "Verzonnen open vraag twee?"
+      ],
+      "spelers": [
+       "Voorbeeldbank",
+       "Toezichthouder",
+       "Testbranche"
+      ],
+      "volgorde": 4,
+      "actief": true,
+      "stand_bijgewerkt": "2026-12-03T11:00:00+00:00",
+      "stand_door": "testdata",
+      "created_at": "2026-12-03T11:00:00+00:00"
+     },
+     "items": [
+      {
+       "id": 1004,
+       "edition_id": "dag-2026-12-01",
+       "sectie": "nieuws",
+       "categorie": "Markt & onderzoek",
+       "positie": 3,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1004 van 2026-12-01. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Digi",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-01T05:56:00+00:00",
+       "item_key": "k1004",
+       "nieuws_datum": "2026-11-30",
+       "herkomst": "feed",
+       "rol": "besluit",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-01",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1008,
+       "edition_id": "dag-2026-12-01",
+       "sectie": "toezicht",
+       "categorie": "Toezicht AFM",
+       "positie": 7,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1008 van 2026-12-01. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": "Voorbeeld van de impact op acceptatie en advies.",
+       "labels": [
+        "Hypo",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-01T05:56:00+00:00",
+       "item_key": "k1008",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "standpunt",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-01",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1016,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "nieuws",
+       "categorie": "Markt & onderzoek",
+       "positie": 6,
+       "kop": "Testbericht 1016: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1016 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Hypo"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1016",
+       "nieuws_datum": "2026-12-01",
+       "herkomst": "feed",
+       "rol": "ontwikkeling",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1011,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "top",
+       "categorie": "Geldverstrekkers & producten",
+       "positie": 1,
+       "kop": "Testbericht 1011: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1011 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Hypo",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1011",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "cijfers",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1012,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "top",
+       "categorie": "Technologie & AI",
+       "positie": 2,
+       "kop": "Testbericht 1012: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1012 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1012",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "aankondiging",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1018,
+       "edition_id": "dag-2026-12-02",
+       "sectie": "bedrijf",
+       "categorie": "Stater",
+       "positie": 8,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1018 van 2026-12-02. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-02T05:56:00+00:00",
+       "item_key": "k1018",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "besluit",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-02",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1025,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "nieuws",
+       "categorie": "Markt & onderzoek",
+       "positie": 6,
+       "kop": "Testbericht 1025: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1025 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Hypo"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1025",
+       "nieuws_datum": "2026-12-02",
+       "herkomst": "feed",
+       "rol": "aankondiging",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1020,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "top",
+       "categorie": "Geldverstrekkers & producten",
+       "positie": 1,
+       "kop": "Testbericht 1020: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1020 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Hypo",
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1020",
+       "nieuws_datum": "2026-12-03",
+       "herkomst": "feed",
+       "rol": "standpunt",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1024,
+       "edition_id": "dag-2026-12-03",
+       "sectie": "nieuws",
+       "categorie": "Technologie & AI",
+       "positie": 5,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1024 van 2026-12-03. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Hypo",
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-03T05:56:00+00:00",
+       "item_key": "k1024",
+       "nieuws_datum": "2026-12-03",
+       "herkomst": "feed",
+       "rol": "cijfers",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-03",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1028,
+       "edition_id": "dag-2026-12-04",
+       "sectie": "top",
+       "categorie": "Markt & onderzoek",
+       "positie": 0,
+       "kop": "Testbericht 1028: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1028 van 2026-12-04. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is.",
+       "impact": null,
+       "labels": [
+        "Hypo"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-04T05:56:00+00:00",
+       "item_key": "k1028",
+       "nieuws_datum": "2026-12-03",
+       "herkomst": "feed",
+       "rol": "ontwikkeling",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-04",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1032,
+       "edition_id": "dag-2026-12-04",
+       "sectie": "nieuws",
+       "categorie": "Geldverstrekkers & producten",
+       "positie": 4,
+       "kop": "Testbericht 1032: voorbeeldkop over de hypotheekmarkt",
+       "zin": "Dit is verzonnen testbericht 1032 van 2026-12-04. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Board"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-04T05:56:00+00:00",
+       "item_key": "k1032",
+       "nieuws_datum": "2026-12-04",
+       "herkomst": "feed",
+       "rol": "besluit",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-04",
+       "ed_soort": "dag"
+      },
+      {
+       "id": 1036,
+       "edition_id": "dag-2026-12-04",
+       "sectie": "bedrijf",
+       "categorie": "Stater",
+       "positie": 8,
+       "kop": null,
+       "zin": "Dit is verzonnen testbericht 1036 van 2026-12-04. Een geldverstrekker past de acceptatievoorwaarden aan en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
+       "waarom": null,
+       "impact": null,
+       "labels": [
+        "Digi"
+       ],
+       "bron_naam": "Voorbeeldbron",
+       "bron_url": "https://example.org/bericht",
+       "created_at": "2026-12-04T05:56:00+00:00",
+       "item_key": "k1036",
+       "nieuws_datum": "2026-12-04",
+       "herkomst": "feed",
+       "rol": "standpunt",
+       "koppeling": "regel",
+       "ed_datum": "2026-12-04",
+       "ed_soort": "dag"
+      }
+     ],
+     "momenten": [
+      {
+       "datum": "2026-11-20",
+       "label": null,
+       "titel": "Voorbeeldbesluit testdossier advies",
+       "soort": "besluit",
+       "zeker": true,
+       "item_id": null,
+       "bron_url": null
+      },
+      {
+       "datum": "2026-11-30",
+       "label": null,
+       "titel": "Voorbeeldmoment bij een bericht",
+       "soort": "publicatie",
+       "zeker": true,
+       "item_id": 1004,
+       "bron_url": null
+      },
+      {
+       "datum": "2027-04-15",
+       "label": null,
+       "titel": "Voorbeeld: regel gaat in (4)",
+       "soort": "ingang",
+       "zeker": true,
+       "item_id": null,
+       "bron_url": null
+      },
+      {
+       "datum": "2027-03-01",
+       "label": "maart 2027",
+       "titel": "Voorbeeld: datum nog onzeker",
+       "soort": "deadline",
+       "zeker": false,
+       "item_id": null,
+       "bron_url": null
+      },
+      {
+       "datum": "2028-12-31",
+       "label": "eind 2028",
+       "titel": "Voorbeeld: horizon ver weg",
+       "soort": "horizon",
+       "zeker": false,
+       "item_id": null,
+       "bron_url": null
+      }
+     ],
+     "linkedin": [],
+     "verwant": [
+      {
+       "slug": "test-normen",
+       "titel": "Testdossier normen",
+       "n": 2
+      }
+     ]
+    }
+   }
+  },
   "peloton": {
    "per": [
     "p_datum",
@@ -45438,6 +47719,14 @@
   [
    "archief",
    "#archief"
+  ],
+  [
+   "dossiers",
+   "#dossiers"
+  ],
+  [
+   "dossier",
+   "#dossiers/test-ai"
   ]
  ]
 }
