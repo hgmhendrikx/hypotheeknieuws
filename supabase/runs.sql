@@ -35,6 +35,7 @@ begin
   return jsonb_build_object('datum', to_char(r.datum, 'YYYY-MM-DD'), 'einde', to_char(r.einde, 'HH24:MI'));
 end $f$;
 
+-- Let op: sinds 7-12-2026 staat de geldende versie van run_signalen in peloton.sql (met de tariefmetingen en de swap).
 -- Signalen voor de controle. Vorm: ["feedrun: ...", "dagrun: ...", "tarieven: ..."]; [] als alles klopt.
 create or replace function public.run_signalen(p_datum date)
  returns jsonb language plpgsql stable set search_path to 'public'

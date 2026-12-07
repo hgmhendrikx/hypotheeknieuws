@@ -227,3 +227,88 @@ mark{background:#FEF08A;color:inherit;padding:0 1px;border-radius:2px}
   .charts{grid-template-columns:1fr}
   .block{margin-bottom:14px}
 }
+
+/* Peloton (sinds 7-12-2026): alle aanbieders van één scenario als stippen op een tariefas */
+.pel{padding:14px 30px 12px;border-bottom:1px solid var(--ru);background:#FBFCFE}
+.pel>summary{cursor:pointer;list-style:none;font-size:13px;line-height:22px}
+.pel>summary::-webkit-details-marker{display:none}
+.pel>summary::after{content:" ▸";color:var(--ac)}
+.pel[open]>summary::after{content:" ▾"}
+@media (min-width:761px){.pel>summary{display:none}}
+.pel-kop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:4px}
+.pel-t{margin-right:auto;font-size:15px}
+.seg{display:inline-flex;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;background:#fff}
+.seg button{font:inherit;font-size:12px;font-weight:600;border:0;border-left:1px solid #CBD5E1;background:#fff;color:var(--mu);padding:5px 10px;cursor:pointer;white-space:nowrap}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed=true]{background:var(--head);color:var(--headtx)}
+.pel-cmp select{padding:4px 8px;font-size:12px}
+.pel-play{padding:5px 12px;font-size:12px}
+.pel-svg{min-height:150px}
+.pel-svg svg{width:100%;height:auto;display:block;cursor:pointer;touch-action:pan-y;overflow:visible}
+.pel .pg{stroke:#E2E8F0}
+.pel .pt{font-size:11px;fill:#64748B;text-anchor:middle}
+.pel .pk{fill:#DCFCE7}
+.pel .pkt{font-size:10px;fill:#15803D;font-weight:bold;letter-spacing:.6px;text-transform:uppercase}
+.pd{transition:transform 1.2s cubic-bezier(.22,.8,.24,1)}
+.pel.stil .pd{transition:none}
+.pd circle{fill:#94A3B8;stroke:#fff;stroke-width:1.5}
+.pd.eigen circle{fill:var(--eigen)}
+.pd.volgen circle{fill:var(--ac)}
+.pd.nw circle{stroke:#D97706;stroke-width:2.5}
+.pd.sel circle{stroke:#0F172A;stroke-width:2.5}
+.pd:hover circle{stroke:#0F172A}
+.pspoor,.plbl{opacity:0;transition:opacity .45s}
+.pel.klaar .pspoor,.pel.klaar .plbl{opacity:1}
+.psp{stroke-width:1.5;stroke-dasharray:3 3}
+.psp.eigen{stroke:var(--eigen)}.psp.volgen{stroke:var(--ac)}
+.pgh{fill:#fff;stroke-width:1.5}
+.pgh.eigen{stroke:var(--eigen)}.pgh.volgen{stroke:var(--ac)}
+.plbl text{font-size:12px;font-weight:bold}
+.plbl text.eigen{fill:var(--eigen)}.plbl text.volgen{fill:var(--ac)}
+.plbl .prg{font-weight:normal;fill:#475569}
+.plbl line{stroke:#CBD5E1;stroke-width:1}
+.pel-info{min-height:16px;margin:2px 0 6px}
+.pel-eigen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 10px;margin:4px 0 8px}
+.pr{background:#fff;border:1px solid var(--ru);border-left:3px solid var(--eigen);border-radius:8px;padding:5px 9px;font-size:13px;line-height:19px}
+.pr.volgen{border-left-color:var(--ac)}
+.pr>b:first-child{color:var(--eigen)}
+.pr.volgen>b:first-child{color:var(--ac)}
+.pel-noot{margin-top:2px}
+.pel-let{background:#FEF9C3;border:1px solid #FDE68A;border-radius:8px;padding:5px 10px;font-size:12px;margin:4px 0}
+@media (prefers-reduced-motion:reduce){.pd,.pspoor,.plbl{transition:none}}
+
+/* Wie beweegt eerst: tariefstappen per aanbieder per dag */
+.gk-t{font-size:13px;margin-bottom:4px}
+.gk-wrap{overflow-x:auto;margin:2px 0 4px}
+.gk{border-collapse:separate;border-spacing:2px;font-size:12px;font-variant-numeric:tabular-nums}
+.gk th{font-weight:normal;color:var(--mu);font-size:11px;line-height:13px;padding:2px 3px;text-align:center;white-space:nowrap;vertical-align:bottom}
+.gk th.golf{color:var(--tx);font-weight:bold}
+.gk th i{display:block;font-style:normal;font-size:10px;font-weight:bold}
+.gk th[scope=row]{text-align:left;color:var(--tx);font-size:12px;position:sticky;left:0;background:#fff;z-index:1;padding:0 8px 0 0;vertical-align:middle}
+.gk tr.eigen th[scope=row]{color:var(--eigen);font-weight:bold}
+.gk tr.volgen th[scope=row]{color:var(--ac);font-weight:bold}
+.gk td{height:24px;min-width:32px;text-align:center;border-radius:4px;background:#F1F5F9;font-weight:600;padding:0 2px}
+.gk td[data-tip]{cursor:pointer}
+.gk tr.eigen td:not([class]),.gk tr.volgen td:not([class]){background:#E8EEF6}
+.gk td.d1{background:#DCFCE7;color:#166534}.gk td.d2{background:#86EFAC;color:#14532D}.gk td.d3{background:#22C55E;color:#fff}.gk td.d4{background:#15803D;color:#fff}
+.gk td.u1{background:#FEE2E2;color:#991B1B}.gk td.u2{background:#FCA5A5;color:#7F1D1D}.gk td.u3{background:#EF4444;color:#fff}.gk td.u4{background:#B91C1C;color:#fff}
+.gk td.n{background:#FEF3C7;color:#92400E;font-size:10px}
+.gk td.onz{outline:1.5px dashed #64748B;outline-offset:-3px}
+.gk td.tot{background:none;color:var(--tx);padding-left:6px}
+.gk tr.gsw td{background:none;font-weight:normal;font-size:11px;height:18px}
+.gk tr.gsw th[scope=row]{color:var(--mu);font-size:11px}
+.gk sup{font-size:9px}
+.gk-info{min-height:16px;color:var(--tx)}
+.gk-leg{margin-top:4px}
+.gl{display:inline-block;border-radius:4px;padding:0 4px;font-weight:bold;font-size:11px;line-height:16px}
+.gl.d2{background:#86EFAC;color:#14532D}.gl.u2{background:#FCA5A5;color:#7F1D1D}.gl.n{background:#FEF3C7;color:#92400E}
+.gl.onz{outline:1.5px dashed #64748B;outline-offset:-2px;background:#F1F5F9}
+.golfbox{margin-bottom:18px}
+
+@media (max-width:760px){
+  .pel{padding:8px 12px}
+  .pel-kop{gap:6px 10px;margin-top:6px}
+  .pel-t{flex-basis:100%}
+  .seg button{padding:5px 7px}
+  .pr{font-size:12px}
+}

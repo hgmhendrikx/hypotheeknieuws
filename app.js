@@ -179,7 +179,8 @@ async function editionView(soort, datum, focus) {
   const liQ = soort === "week"
     ? sb.rpc("linkedin_week", { p_datum: cur.datum })
     : sb.from("linkedin_posts").select("*").eq("gevonden_op", cur.datum).order("relevantie", { ascending: false }).order("post_datum", { ascending: false }).limit(12);
-  const [{ data: ed, error: e1 }, { data: items, error: e2 }, { data: hist, error: e3 }, { data: li }, { data: pos }, { data: mx }, { data: bk }, { data: ver }, { data: eerder }] = await Promise.all([
+  const pelPag = pref.get("pelPagina", "nhg_10"), pelTerug = pref.get("pelTerug", 7);
+  const [{ data: ed, error: e1 }, { data: items, error: e2 }, { data: hist, error: e3 }, { data: li }, { data: pos }, { data: mx }, { data: bk }, { data: ver }, { data: eerder }, { data: pel }, { data: golf }] = await Promise.all([
     sb.from("editions").select("*").eq("id", cur.id).single(),
     sb.from("items").select("*").eq("edition_id", cur.id).order("positie"),
     sb.from("kerncijfers").select("*").lte("datum", cur.datum).order("datum", { ascending: false }).limit(31),
@@ -189,6 +190,8 @@ async function editionView(soort, datum, focus) {
     safe(sb.rpc("binnenkort", { p_datum: cur.datum })),
     soort === "dag" ? safe(sb.rpc("verantwoording", { p_datum: cur.datum })) : { data: null },
     soort === "dag" ? safe(sb.rpc("eerdere_top", { p_datum: cur.datum, p_n: Math.min(Math.max(3, gemist), 5) })) : { data: null },
+    safe(sb.rpc("peloton", { p_datum: cur.datum, p_pagina: pelPag, p_terug: pelTerug })),
+    safe(sb.rpc("tarief_golven", { p_tot: cur.datum, p_dagen: 14, p_pagina: pelPag })),
     eigenLabels(),
   ]);
   if (my !== rid) return;
@@ -209,7 +212,10 @@ async function editionView(soort, datum, focus) {
     <span class="grow"></span>
     <div class="lf" role="group" aria-label="Toon vooral berichten voor"><span class="small">Voor jou:</span>${LABELS.map((l) => `<button type="button" class="pill-btn ${l}" data-l="${l}" aria-pressed="${filt.includes(l)}">${l}</button>`).join("")}</div>
   </div>`;
-  main.innerHTML = sel + `<div class="layout"><aside class="side" aria-label="Kerncijfers">${sidebar(k, hist || [], pos)}</aside><section class="mainp">${mainPanel(soort, ed, items, li || [], { mx, bk, ver, eerder, gemist, gezien, nieuw })}</section></div>`;
+  const heeftPel = !!(pel && pel.rijen && pel.rijen.length);
+  main.innerHTML = sel + (heeftPel ? pelotonKader(pel, pelPag, pelTerug) : "")
+    + `<div class="layout"><aside class="side" aria-label="Kerncijfers">${sidebar(k, hist || [], pos, heeftPel)}</aside><section class="mainp">${mainPanel(soort, ed, items, li || [], { mx, bk, ver, eerder, gemist, gezien, nieuw, golf, pelPag })}</section></div>`;
+  if (heeftPel) pelotonStart(pel, cur.datum, my);
   $("#pick").onchange = (e) => (location.hash = `#${soort}/${e.target.value}`);
   $("#nw").onclick = () => (location.hash = `#${soort}/${list[idx + 1].datum}`);
   $("#nx").onclick = () => (location.hash = `#${soort}/${list[idx - 1].datum}`);
@@ -236,7 +242,7 @@ function filterLabels() {
   });
 }
 
-function sidebar(k, hist, pos) {
+function sidebar(k, hist, pos, heeftPel) {
   if (!k) return `<div class="sh">Rente</div><div class="small">Geen kerncijfers voor deze dag.</div>`;
   const p = hist.find((r) => r.datum <= iso(new Date(dObj(k.datum).getTime() - 7 * 864e5)));
   const rD = p && p.rente10_ltv100 != null && k.rente10_ltv100 != null ? bp(k.rente10_ltv100 - p.rente10_ltv100) : null;
@@ -271,7 +277,8 @@ function sidebar(k, hist, pos) {
     + kpi("Swaprente 10j", pc(k.swap10) + "%", dl(sD), "", false, `10-jaars euroswap, slot ${dm(k.swap_slot)} (BlueGamma).`)
     + kpi("Rentemarge", marge != null ? marge + " bp" : "n.b.", dl(mD), mX, mWarn, "Hypotheekrente min swaprente. De band is het laagste en hoogste niveau van de laatste 30 noteringen.")
     + `</div>` + positie(pos)
-    + `<div class="sh">Top 5 laagste tarieven · 10j</div><div class="t5">${t5("Met NHG", k.top5_nhg)}${t5("100% LTV", k.top5_ltv)}</div>`;
+    // Met het Peloton bovenaan is de top 5 daar te zien; zonder tarieven (vóór 23-11) blijft de lijst van de run staan
+    + (heeftPel ? "" : `<div class="sh">Top 5 laagste tarieven · 10j</div><div class="t5">${t5("Met NHG", k.top5_nhg)}${t5("100% LTV", k.top5_ltv)}</div>`);
   const c = k.curve;
   if (c && c.nu) {
     const cell = (a, i) => (a ? pc(a[i]) : "n.b.");
@@ -311,7 +318,7 @@ function groupBy(arr, key) {
 }
 
 // Rentewijzigingen als matrix: verstrekker × scenario, stap in bp
-function matrix(mx) {
+function matrix(mx, open = !mobiel()) {
   const rows = (mx && mx.rijen) || [];
   if (!rows.length) return null;
   const by = new Map();
@@ -331,7 +338,7 @@ function matrix(mx) {
   const cell = (x, p) => { const r = x.c[p]; if (!r) return `<td class="na">–</td>`; return `<td title="${esc(`${x.naam} ${PAG[p]}: ${pc(r.tarief)}%`)}">${r.stap ? stapHtml(r.stap) : `<span class="flat">·</span>`}</td>`; };
   const tr = (x, cls) => `<tr class="${x.soort || ""}${cls ? " " + cls : ""}"><th scope="row" class="${nameCls(x.naam)}">${esc(x.naam)}</th>${PAGS.map((p) => cell(x, p)).join("")}</tr>`;
   const body = moved.map((x) => tr(x)).join("") + (still.length ? `<tr class="kop"><td colspan="5">Eigen en gevolgde labels zonder wijziging</td></tr>` + still.map((x) => tr(x, "still")).join("") : "");
-  return { n: moved.length, html: `<details class="mx"${mobiel() ? "" : " open"}><summary><b>${moved.length} verstrekker${moved.length === 1 ? "" : "s"}</b>: ${samen}<span class="small"> · t.o.v. ${dm(mx.van)}</span></summary>
+  return { n: moved.length, html: `<details class="mx"${open ? " open" : ""}><summary><b>${moved.length} verstrekker${moved.length === 1 ? "" : "s"}</b>: ${samen}<span class="small"> · t.o.v. ${dm(mx.van)}</span></summary>
     <table class="mtx"><tr><th></th>${PAGS.map((p) => `<th>${PAG[p].replace(" ", "<br>")}</th>`).join("")}</tr>${body}</table>
     <div class="small">Stap in basispunten in het laagste reguliere tarief per verstrekker (Moneywise), stand ${dm(mx.tot)} tegen ${dm(mx.van)}.</div></details>` };
 }
@@ -365,8 +372,10 @@ function mainPanel(soort, ed, items, li, x) {
   out.push(block("Toezicht &amp; beleid", tr, toez.length || null));
   // Rente: matrix uit de tarieven; zonder tarieven (vóór 23-11) de tekstlijst van de run
   const rw = ed.rente_wijzigingen || [];
-  const m = matrix(x.mx);
-  let rr = m ? `<div class="item">${m.html}</div>` : (rw.map((r) => item({ lead: `<span class="${nameCls(r.verstrekker)}">${esc(r.verstrekker)}</span>` + arrow(r.richting), text: r.tekst, m: meta(esc(r.datum)) })).join("") || item({ text: "Geen rentewijzigingen gevonden." }));
+  const gk = golvenHtml(x.golf, { compact: true });
+  const m = matrix(x.mx, !gk && !mobiel());
+  let rr = (gk ? `<div class="item" id="golfDag"><div class="gk-t"><b>Wie beweegt eerst</b> · ${esc(PAG[x.pelPag] || "")} · laatste 14 dagen</div>${gk}</div>` : "")
+    + (m ? `<div class="item">${m.html}</div>` : (rw.map((r) => item({ lead: `<span class="${nameCls(r.verstrekker)}">${esc(r.verstrekker)}</span>` + arrow(r.richting), text: r.tekst, m: meta(esc(r.datum)) })).join("") || item({ text: "Geen rentewijzigingen gevonden." })));
   const vz = ed.vooruitzicht;
   if (vz && vz.tekst) rr += item({ text: vz.tekst, m: meta(vz.bron ? src(vz.bron[0], vz.bron[1]) : "") });
   out.push(block(soort === "week" ? "Rente deze week" : "Rentewijzigingen", rr, m ? m.n : rw.length, "rente"));
@@ -385,6 +394,227 @@ function mainPanel(soort, ed, items, li, x) {
   out.push(`<div class="foot">${vr}Samengesteld door Claude op basis van openbare bronnen. Labels: ${pills(["Hypo"])} hypotheekexpert · ${pills(["Digi"])} digitalisering · ${pills(["Board"])} directie.${notes ? `<details class="uitleg"><summary>Bronnen en beperkingen</summary>${notes}</details>` : ""}</div>`);
   return out.join("");
 }
+
+// ---------- Peloton: alle aanbieders van één scenario als stippen op een tariefas (sinds 7-12-2026)
+// Data: database-functie peloton(datum, pagina, terug). De stippen schuiven van de stand "terug" dagen eerder
+// naar de stand van nu. Eigen labels groen, gevolgde blauw, de rest grijs; de kopgroep (top 5) is gearceerd.
+const TZ = { timeZone: "Europe/Amsterdam" };
+const tijd = (ts) => new Date(ts).toLocaleTimeString("nl-NL", { ...TZ, hour: "2-digit", minute: "2-digit" });
+const dagVan = (ts) => new Date(ts).toLocaleDateString("sv-SE", TZ);
+const tijdDag = (ts) => `${kort(dagVan(ts))} ${tijd(ts)}`;
+const TERUG = { 1: "de vorige dag", 7: "een week eerder", 30: "30 dagen eerder" };
+const rustig = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let PEL = null; // { p, datum } van het getoonde peloton, voor opnieuw tekenen bij een andere breedte
+
+function pelotonKader(p, pag, terug) {
+  const lab = (p.rijen || []).filter((r) => r.label === "eigen");
+  const samen = lab.map((r) => `${esc(r.naam)} <b>${r.rang}</b>`).join(" · ");
+  return `<details class="pel" id="pel"${mobiel() ? "" : " open"}>
+    <summary><b>Peloton ${esc(PAG[pag])}</b><span class="small"> plek van de eigen labels: </span>${samen}</summary>
+    <div class="pel-kop">
+      <div class="pel-t"><b>Peloton</b> <span class="small">laagste reguliere tarief per aanbieder op Moneywise</span></div>
+      <div class="seg" role="group" aria-label="Scenario">${PAGS.map((x) => `<button type="button" data-pag="${x}" aria-pressed="${x === pag}">${PAG[x]}</button>`).join("")}</div>
+      <label class="small pel-cmp">vergelijk met <select id="pelTerug">${[1, 7, 30].map((n) => `<option value="${n}"${n === terug ? " selected" : ""}>${TERUG[n]}</option>`).join("")}</select></label>
+      <button type="button" class="btn ghost pel-play" id="pelPlay" aria-label="Speel de beweging opnieuw af">▶ Afspelen</button>
+    </div>
+    <div id="pelBody">${pelotonBody(p, terug)}</div>
+  </details>`;
+}
+
+function pelotonBody(p, terug) {
+  const rij = (p && p.rijen) || [];
+  if (!rij.length) return `<div class="small" style="padding:20px 0">Nog geen tarieven voor dit scenario op deze datum.</div>`;
+  const lab = rij.filter((r) => r.label).sort((a, b) => (a.label === b.label ? a.rang - b.rang : a.label === "eigen" ? -1 : 1));
+  const regel = (r) => {
+    const naar5 = r.tot5 > 0 ? `${r.tot5} bp naar plek 5` : "in de kopgroep";
+    let beweeg = "";
+    if (r.oud_rang != null) {
+      const d = r.oud_rang - r.rang;
+      beweeg = d > 0 ? `<span class="down">▲ ${d} ${d === 1 ? "plek" : "plekken"}</span>` : d < 0 ? `<span class="up">▼ ${-d} ${d === -1 ? "plek" : "plekken"}</span>` : `<span class="flat">zelfde plek</span>`;
+      const bp = Math.round((r.tarief - r.oud) * 100);
+      if (bp) beweeg += ` <span class="small">(${sg(bp)} bp)</span>`;
+    } else if (r.nieuw) beweeg = `<span class="nieuw">nieuw</span>`;
+    return `<div class="pr ${r.label}"><b>${esc(r.naam)}</b> ${pc(r.tarief)}% · plek <b>${r.rang}</b> van ${r.van}<br><span class="small">${naar5} · ${r.tot1} bp boven #1</span> ${beweeg}</div>`;
+  };
+  const kop = rij.filter((r) => r.rang <= 5).map((r) => `${esc(r.naam)} ${pc(r.tarief)}`).join(" · ");
+  const laatst = p.laatste && p.laatste.fout && p.laatste.at > p.moment
+    ? `<div class="pel-let">Laatste meting (${esc(tijdDag(p.laatste.at))}) mislukte: ${esc(p.laatste.fout)}. Je ziet de meting van ${esc(tijdDag(p.moment))}.</div>` : "";
+  return `${laatst}<div class="pel-svg" id="pelSvg"></div>
+    <div class="pel-info small" id="pelInfo" aria-live="polite">Tik of klik op een stip voor de details.</div>
+    <div class="pel-eigen">${lab.map(regel).join("")}</div>
+    <div class="small pel-noot"><b>Kopgroep:</b> ${kop}<br>
+      Moneywise, ${p.aanbieders} aanbieders · stand ${esc(dm(p.stand))} · gemeten ${esc(tijdDag(p.moment))}${p.vergelijk ? ` · vergeleken met ${esc(tijdDag(p.vergelijk))} (${TERUG[terug] || ""})` : " · nog geen eerdere meting om mee te vergelijken"}.
+      Moneywise toont niet de hele markt; groene en energielabelproducten tellen niet mee.</div>`;
+}
+
+// Stippen zonder overlap: per stip de eerste vrije laag (0, -1, +1, -2, +2 ...) binnen 11 px
+function zwerm(xs, D) {
+  const lagen = [0, -1, 1, -2, 2, -3, 3, -4, 4], gezet = [];
+  return xs.map((x) => {
+    let laag = lagen.find((l) => !gezet.some((g) => g.l === l && Math.abs(g.x - x) < 11)) ?? 0;
+    gezet.push({ x, l: laag });
+    return laag * D;
+  });
+}
+// Labels in één rij uit elkaar schuiven (doel = x van de stip)
+function spreid(items, L, R) {
+  const s = [...items].sort((a, b) => a.x - b.x);
+  for (let i = 0; i < s.length; i++) {
+    s[i].lx = Math.max(s[i].x, L + s[i].w / 2);
+    if (i) s[i].lx = Math.max(s[i].lx, s[i - 1].lx + s[i - 1].w / 2 + s[i].w / 2 + 6);
+  }
+  for (let i = s.length - 1; i >= 0; i--) {
+    const max = i === s.length - 1 ? R - s[i].w / 2 : s[i + 1].lx - s[i + 1].w / 2 - s[i].w / 2 - 6;
+    s[i].lx = Math.min(s[i].lx, max);
+  }
+  return s;
+}
+
+function pelotonTeken(p, animeer) {
+  const box = document.getElementById("pelSvg");
+  if (!box || !p || !p.rijen || !p.rijen.length || !box.offsetParent) return;
+  const rij = p.rijen;
+  const W = Math.max(320, Math.round(box.clientWidth || 640)), mob = W < 560;
+  const H = mob ? 200 : 186, L = 10, R = W - 10, MID = mob ? 108 : 100, D = 11;
+  const waarden = rij.flatMap((r) => [+r.tarief, r.oud != null ? +r.oud : null]).filter((v) => v != null);
+  let lo = Math.min(...waarden), hi = Math.max(...waarden);
+  const pad = Math.max(0.02, (hi - lo) * 0.05); lo -= pad; hi += pad;
+  const X = (v) => L + ((v - lo) / (hi - lo)) * (R - L);
+  const stap = [5, 10, 20, 25, 50].find((x) => ((R - L) * x) / ((hi - lo) * 100) >= 52) || 50; // minstens 52 px per streep
+  let g = "";
+  const [k1, k5] = p.kop || [];
+  if (k1 != null && k5 != null) g += `<rect class="pk" x="${X(k1) - 9}" y="30" width="${X(k5) - X(k1) + 18}" height="${H - 56}" rx="8"/><text class="pkt" x="${X(k1) - 4}" y="43">kopgroep</text>`;
+  for (let b = Math.ceil((lo * 100) / stap) * stap; b <= hi * 100; b += stap) {
+    const x = X(b / 100);
+    g += `<line class="pg" x1="${x}" x2="${x}" y1="30" y2="${H - 24}"/><text class="pt" x="${x}" y="${H - 8}">${pc(b / 100)}%</text>`;
+  }
+  // posities nu en toen (stippen in volgorde van tarief, zodat de zwerm netjes stapelt)
+  const nuX = rij.map((r) => X(+r.tarief));
+  const nuY = zwerm(nuX, D).map((y) => MID + y);
+  const oudIdx = rij.map((r, i) => i).filter((i) => rij[i].oud != null).sort((a, b) => rij[a].oud - rij[b].oud);
+  const oudY = new Array(rij.length).fill(null);
+  zwerm(oudIdx.map((i) => X(+rij[i].oud)), D).forEach((y, k) => (oudY[oudIdx[k]] = MID + y));
+  const cls = (r) => (r.label || "") + (r.nieuw ? " nw" : "");
+  const tip = (r) => `${r.naam}: ${pc(r.tarief)}% · plek ${r.rang} van ${r.van}${r.oud != null ? ` · eerder ${pc(r.oud)}% (plek ${r.oud_rang})` : ""}`;
+  // spookstip en stippellijn voor eigen en gevolgde labels die bewogen
+  let spoor = "";
+  rij.forEach((r, i) => {
+    if (r.label && r.oud != null && Math.abs(r.oud - r.tarief) > 0.001) {
+      spoor += `<line class="psp ${r.label}" x1="${X(+r.oud)}" y1="${oudY[i]}" x2="${nuX[i]}" y2="${nuY[i]}"/><circle class="pgh ${r.label}" cx="${X(+r.oud)}" cy="${oudY[i]}" r="5"/>`;
+    }
+  });
+  const dots = rij.map((r, i) => `<g class="pd ${cls(r)}" data-i="${i}" style="transform:translate(${nuX[i]}px,${nuY[i]}px)"><title>${esc(tip(r))}</title><circle r="${r.label === "eigen" ? 7.5 : r.label === "volgen" ? 6.5 : 5}"/></g>`).join("");
+  // labels: eigen boven, gevolgd onder
+  const lbl = (soort, ly) => spreid(rij.map((r, i) => ({ r, i, x: nuX[i], w: (r.naam.length + 4) * 6.6 })).filter((o) => o.r.label === soort), L, R)
+    .map((o) => `<line x1="${o.x}" y1="${nuY[o.i] + (ly < MID ? -8 : 8)}" x2="${o.lx}" y2="${ly + (ly < MID ? 4 : -12)}"/><text class="${soort}" x="${o.lx}" y="${ly}" text-anchor="middle">${esc(o.r.naam)} <tspan class="prg">${o.r.rang}</tspan></text>`).join("");
+  const labels = `<g class="plbl">${lbl("eigen", 18)}${lbl("volgen", H - 30)}</g>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Peloton: ${rij.length} aanbieders op een tariefas; eigen labels groen, gevolgde blauw">${g}<g class="pspoor">${spoor}</g>${dots}${labels}</svg>`;
+  const pel = document.getElementById("pel");
+  const gs = box.querySelectorAll(".pd");
+  const kanAnimeren = animeer && !rustig() && oudIdx.length;
+  pel.classList.toggle("klaar", !kanAnimeren);
+  if (!kanAnimeren) return;
+  pel.classList.add("stil");
+  gs.forEach((el, i) => {
+    const r = rij[i];
+    el.style.transform = r.oud != null ? `translate(${X(+r.oud)}px,${oudY[i]}px)` : `translate(${nuX[i]}px,${nuY[i]}px) scale(0)`;
+  });
+  box.getBoundingClientRect(); // stand "toen" vastleggen voordat de overgang begint
+  requestAnimationFrame(() => {
+    pel.classList.remove("stil");
+    gs.forEach((el, i) => (el.style.transform = `translate(${nuX[i]}px,${nuY[i]}px)`));
+    setTimeout(() => pel.classList.add("klaar"), 1250);
+  });
+}
+
+function pelotonStart(p, datum, my) {
+  PEL = { p, datum };
+  const pel = document.getElementById("pel");
+  if (!pel) return;
+  let getekend = false;
+  const teken = (anim) => { if (pel.open) { pelotonTeken(PEL.p, anim); getekend = true; } };
+  pel.addEventListener("toggle", () => { if (pel.open && !getekend) teken(true); });
+  teken(true);
+  const laad = async (anim) => {
+    const pag = pref.get("pelPagina", "nhg_10"), terug = pref.get("pelTerug", 7);
+    pel.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pag === pag));
+    $("#pelBody").style.opacity = ".5";
+    const [{ data: np }, { data: ng }] = await Promise.all([
+      safe(sb.rpc("peloton", { p_datum: datum, p_pagina: pag, p_terug: terug })),
+      safe(sb.rpc("tarief_golven", { p_tot: datum, p_dagen: 14, p_pagina: pag })),
+    ]);
+    if (my !== rid) return;
+    PEL = { p: np, datum };
+    $("#pelBody").style.opacity = "";
+    $("#pelBody").innerHTML = pelotonBody(np, terug);
+    pelotonTeken(np, anim);
+    const gd = document.getElementById("golfDag");
+    if (gd) { const h = golvenHtml(ng, { compact: true }); gd.innerHTML = `<div class="gk-t"><b>Wie beweegt eerst</b> · ${esc(PAG[pag])} · laatste 14 dagen</div>${h || `<div class="small">Geen tarieven voor dit scenario.</div>`}`; }
+  };
+  pel.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => { pref.set("pelPagina", b.dataset.pag); laad(true); }));
+  $("#pelTerug").onchange = (e) => { pref.set("pelTerug", +e.target.value); laad(true); };
+  $("#pelPlay").onclick = () => pelotonTeken(PEL.p, true);
+  pel.addEventListener("click", (e) => {
+    const d = e.target.closest && e.target.closest(".pd");
+    if (!d || !PEL.p) return;
+    const r = PEL.p.rijen[+d.dataset.i];
+    pel.querySelectorAll(".pd.sel").forEach((x) => x.classList.remove("sel"));
+    d.classList.add("sel");
+    $("#pelInfo").innerHTML = `<b>${esc(r.naam)}</b> ${pc(r.tarief)}%${r.product ? ` (${esc(r.product)})` : ""} · plek ${r.rang} van ${r.van} · ${r.tot1} bp boven #1`
+      + (r.oud != null ? ` · eerder ${pc(r.oud)}% (plek ${r.oud_rang})` : r.nieuw ? " · nieuw in de lijst" : "")
+      + ` · dit tarief sinds ${esc(tijdDag(r.sinds))}`;
+  });
+}
+let pelResize = null;
+window.addEventListener("resize", () => { clearTimeout(pelResize); pelResize = setTimeout(() => PEL && pelotonTeken(PEL.p, false), 200); });
+
+// ---------- Wie beweegt eerst: tariefstappen per aanbieder per dag (golvenkaart)
+// Data: tarief_golven(tot, dagen, pagina). Een cel is de stap tussen twee metingen, toegekend aan de dag waarop
+// Moneywise hem voor het eerst toonde. Rijen staan op volgorde van de eerste stap: voorlopers boven.
+const niveau = (bp) => { const a = Math.abs(bp); return a <= 3 ? 1 : a <= 6 ? 2 : a <= 10 ? 3 : 4; };
+function golvenHtml(g, opts = {}) {
+  if (!g || !g.rijen || !g.rijen.length || !g.dagen || !g.dagen.length) return "";
+  const dagen = g.dagen;
+  const sw = new Map((g.swap || []).map((s) => [s.datum, s]));
+  const actief = g.rijen.filter((r) => r.stappen.length), stil = g.rijen.filter((r) => !r.stappen.length);
+  const rijen = opts.compact ? actief.concat(stil.filter((r) => r.label)) : g.rijen;
+  const rest = opts.compact ? stil.filter((r) => !r.label) : [];
+  const omschr = (r, s) => `${r.naam}: ${s.soort === "wijziging" ? `${sg(s.bp)} bp naar ${pc(s.tarief)}%${s.product ? " (ander product)" : ""}`
+    : s.soort === "nieuw" ? `nieuw in de lijst, ${pc(s.tarief)}%` : s.soort === "weg" ? "niet meer in de lijst" : `terug in de lijst, ${pc(s.tarief)}%`}`
+    + ` · gezien ${tijdDag(s.om)}${s.van ? `, vorige meting ${tijdDag(s.van)}` : ""}${s.onzeker ? " (de stap kan op elk moment daartussen zijn gezet)" : ""}`;
+  const cel = (r, d) => {
+    const st = r.stappen.filter((s) => s.dag === d);
+    if (!st.length) return `<td></td>`;
+    const bp = st.reduce((t, s) => t + (s.bp || 0), 0);
+    const ander = st.find((s) => s.soort !== "wijziging");
+    const klasse = bp < 0 ? "d" + niveau(bp) : bp > 0 ? "u" + niveau(bp) : "n";
+    const tekst = bp ? sg(bp) : ander ? { nieuw: "nieuw", weg: "weg", terug: "terug" }[ander.soort] : "±0";
+    return `<td class="${klasse}${st.some((s) => s.onzeker) ? " onz" : ""}" tabindex="0" data-tip="${esc(st.map((s) => omschr(r, s)).join(" | "))}">${tekst}${st.some((s) => s.product) ? "<sup>*</sup>" : ""}</td>`;
+  };
+  const dagKop = (d) => {
+    const golf = d.omlaag + d.omhoog >= 4;
+    return `<th scope="col" class="${golf ? "golf" : ""}" title="${d.omlaag} omlaag, ${d.omhoog} omhoog · ${d.metingen} ${d.metingen === 1 ? "meting" : "metingen"}">${DAGK[(dObj(d.dag).getDay() + 6) % 7]}<br>${dm(d.dag)}${golf ? `<i>${d.omlaag ? `<span class="down">${d.omlaag}▼</span>` : ""}${d.omhoog ? `<span class="up">${d.omhoog}▲</span>` : ""}</i>` : ""}</th>`;
+  };
+  const swRij = dagen.map((d) => { const s = sw.get(d.dag); return s && s.stap != null ? `<td class="${s.stap < 0 ? "down" : s.stap > 0 ? "up" : "flat"}" title="Swap 10j slot ${dm(d.dag)}: ${pc(s.swap)}%">${sg(s.stap)}</td>` : `<td></td>`; }).join("");
+  const swAlle = (g.swap || []).filter((s) => s.stap != null && s.datum >= dagen[0].dag && s.datum <= dagen[dagen.length - 1].dag);
+  const swTot = swAlle.length ? swAlle.reduce((t, s) => t + s.stap, 0) : null;
+  const body = rijen.map((r) => `<tr class="${r.label || ""}"><th scope="row">${esc(r.naam)}</th>${dagen.map((d) => cel(r, d.dag)).join("")}<td class="tot">${r.totaal ? sg(r.totaal) : r.stappen.length ? "" : "–"}</td></tr>`).join("");
+  return `<div class="gk-wrap"><table class="gk"><thead><tr><th></th>${dagen.map(dagKop).join("")}<th scope="col">Totaal<br>bp</th></tr>
+      <tr class="gsw"><th scope="row" title="Verandering van de 10-jaars swap (slotkoers van die handelsdag), in bp">Swap 10j</th>${swRij}<td class="tot">${swTot != null ? sg(swTot) : ""}</td></tr></thead>
+      <tbody>${body}</tbody></table></div>
+    <div class="gk-info small" aria-live="polite"></div>
+    ${rest.length ? `<div class="small">Niet bewogen: ${rest.map((r) => esc(r.naam)).join(", ")}.</div>` : ""}
+    <div class="small gk-leg"><span class="gl d2">−5</span> omlaag <span class="gl u2">+5</span> omhoog <span class="gl n">nieuw</span> in of uit de lijst · <span class="gl onz">&nbsp;&nbsp;</span> stap in een langer venster (weekeinde) · <sup>*</sup> ander laagste product.
+      Volgorde: wie het eerst bewoog staat boven. De dag is de dag waarop Moneywise de stap toonde; bij de aanbieder kan hij eerder zijn ingegaan. Tot 7/12 één meting per werkdag, daarna drie per dag.</div>`;
+}
+// Details van een cel bij klikken of tikken (ook op de telefoon, waar geen zweeftekst is)
+document.addEventListener("click", (e) => {
+  const td = e.target.closest && e.target.closest(".gk td[data-tip]");
+  if (!td) return;
+  const info = td.closest(".gk-wrap").nextElementSibling;
+  if (info) info.textContent = td.dataset.tip.replaceAll(" | ", " · ");
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches && e.target.matches(".gk td[data-tip]")) e.target.click(); });
 
 // ---------- LinkedIn-radar
 const LI_TZ = { timeZone: "Europe/Amsterdam" };
@@ -572,7 +802,11 @@ async function grafiekenView() {
   if (!data.length) { main.innerHTML = `<div class="empty">Nog geen kerncijfers in de database.</div>`; return; }
   const pagKeuze = pref.get("grafiekPagina", "nhg_10");
   main.innerHTML = `<div class="bar"><select id="rng" aria-label="Periode"><option value="30">Laatste 30 dagen</option><option value="90" selected>Laatste 90 dagen</option><option value="365">Laatste jaar</option><option value="0">Alles</option></select></div>
-    <div class="wrap"><div class="charts" id="ch"></div>
+    <div class="wrap"><div class="chart wide golfbox" id="golfbox"><h3>Wie beweegt eerst</h3>
+      <div class="tctl"><select id="gpag" aria-label="Scenario">${PAGS.map((p) => `<option value="${p}" ${p === pref.get("pelPagina", "nhg_10") ? "selected" : ""}>${PAG[p]}</option>`).join("")}</select>
+      <select id="gdag" aria-label="Periode"><option value="14">Laatste 14 dagen</option><option value="30" selected>Laatste 30 dagen</option><option value="60">Laatste 60 dagen</option></select>
+      <span class="small">Tariefstap per aanbieder per dag; voorlopers boven, swap erboven.</span></div><div id="golfg"><div class="small">Laden…</div></div></div>
+    <div class="charts" id="ch"></div>
     <div class="chart wide" id="tarbox"><h3>Tarief per aanbieder</h3>
       <div class="tctl"><select id="tpag" aria-label="Scenario">${PAGS.map((p) => `<option value="${p}" ${p === pagKeuze ? "selected" : ""}>${PAG[p]}</option>`).join("")}</select><span class="small" id="tinfo"></span></div>
       <div id="tnames" class="tnames" role="group" aria-label="Aanbieders"></div><div id="tchart"></div></div></div>`;
@@ -651,6 +885,14 @@ async function grafiekenView() {
   wrap.onpointerleave = () => wrap.querySelectorAll(".chart[data-c]").forEach(hide);
   $("#rng").onchange = draw; draw();
   $("#tpag").onchange = () => { tsel = null; tload(); };
+  const gload = async () => {
+    $("#golfg").innerHTML = `<div class="small">Laden…</div>`;
+    const { data: gd } = await safe(sb.rpc("tarief_golven", { p_tot: dagVan(Date.now()), p_dagen: +$("#gdag").value, p_pagina: $("#gpag").value }));
+    if (my !== rid) return;
+    $("#golfg").innerHTML = golvenHtml(gd) || `<div class="small">Nog geen tariefreeks beschikbaar.</div>`;
+  };
+  $("#gpag").onchange = gload; $("#gdag").onchange = gload;
+  gload();
   tload();
 }
 function chart(title, series, dec, ref, note, prefix, breed) {

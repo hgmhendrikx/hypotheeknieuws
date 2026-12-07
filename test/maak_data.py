@@ -11,7 +11,8 @@ random.seed(7)
 UIT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data.json")
 PAGS = ["nhg_5", "nhg_10", "nhg_20", "ltv100_10"]
 NAMEN = ["Centraal Beheer", "Syntrus", "Attens", "Argenta", "Vista", "Aanbieder A", "Aanbieder B", "Aanbieder C",
-         "Aanbieder D", "Aanbieder E", "Aanbieder F", "Aanbieder G"]
+         "Aanbieder D", "Aanbieder E", "Aanbieder F", "Aanbieder G", "Aanbieder H", "Aanbieder I", "Aanbieder J",
+         "Aanbieder K", "Aanbieder L", "Aanbieder M", "Aanbieder N", "Aanbieder O"]
 EIGEN = [("Centraal Beheer", "eigen", 1), ("Syntrus", "eigen", 2), ("Attens", "eigen", 3), ("Argenta", "volgen", 4), ("Vista", "volgen", 5)]
 SOORT = {n: s for n, s, _ in EIGEN}
 LABELS = [["Hypo"], ["Hypo", "Board"], ["Digi"], ["Digi", "Board"], ["Board"], ["Hypo", "Digi"]]
@@ -88,6 +89,62 @@ def matrix(d, soort):
     rijen = [{"naam": n, "pagina": p, "tarief": t, "stap": round((t - stand[(van, p, n)]) * 100) if (van, p, n) in stand else None, "soort": SOORT.get(n)}
              for (dd, p, n), t in sorted(stand.items()) if dd == nu]
     return {"van": van, "tot": nu, "rijen": rijen}
+
+
+def peloton(d, pag, terug):
+    """Zelfde vorm als de database-functie peloton(datum, pagina, terug)."""
+    datums = sorted({r["datum"] for r in tarief_dag if r["datum"] <= d})
+    if not datums:
+        return {"pagina": pag, "rijen": []}
+    nu = datums[-1]
+    oud_d = max([x for x in datums if x <= (date.fromisoformat(nu) - timedelta(days=terug)).isoformat()] or [None], key=lambda x: x or "")
+    lijst = sorted((v, n) for (dd, pp, n), v in stand.items() if dd == nu and pp == pag)
+    oud = sorted((v, n) for (dd, pp, n), v in stand.items() if dd == oud_d and pp == pag) if oud_d else []
+    rang = lambda l, v: 1 + sum(1 for x, _ in l if x < v)
+    oudm = {n: v for v, n in oud}
+    def sinds(n):
+        s_ = nu
+        for x in reversed(datums):
+            if stand.get((x, pag, n)) == stand[(nu, pag, n)]:
+                s_ = x
+            else:
+                break
+        return ts(date.fromisoformat(s_), 7, 30)
+    rijen = [{"naam": n, "label": SOORT.get(n), "tarief": v, "product": "", "rang": rang(lijst, v), "van": len(lijst),
+              "tot1": round((v - lijst[0][0]) * 100), "tot5": round((v - lijst[4][0]) * 100),
+              "oud": oudm.get(n), "oud_rang": rang(oud, oudm[n]) if n in oudm else None, "sinds": sinds(n), "nieuw": False}
+             for v, n in lijst]
+    return {"pagina": pag, "moment": ts(date.fromisoformat(nu), 7, 30), "vergelijk": ts(date.fromisoformat(oud_d), 7, 30) if oud_d else None,
+            "stand": (date.fromisoformat(nu) - timedelta(days=1)).isoformat(), "aanbieders": len(lijst),
+            "kop": [lijst[0][0], lijst[4][0]], "laatste": {"at": ts(date.fromisoformat(nu), 7, 30), "fout": None}, "rijen": rijen}
+
+
+def golven(tot, n_dagen, pag):
+    """Zelfde vorm als de database-functie tarief_golven(tot, dagen, pagina)."""
+    van = (date.fromisoformat(tot) - timedelta(days=n_dagen - 1)).isoformat()
+    alle = sorted({r["datum"] for r in tarief_dag if r["datum"] <= tot})
+    dagen = [x for x in alle if x >= van]
+    per = {}
+    for i, x in enumerate(alle):
+        if i == 0 or x < van:
+            continue
+        vorig = alle[i - 1]
+        for n in NAMEN:
+            a, b = stand.get((vorig, pag, n)), stand.get((x, pag, n))
+            if a is not None and b is not None and a != b:
+                per.setdefault(n, []).append({"dag": x, "bp": round((b - a) * 100), "soort": "wijziging", "product": False,
+                                              "onzeker": (date.fromisoformat(x) - date.fromisoformat(vorig)).days > 1,
+                                              "van": ts(date.fromisoformat(vorig), 7, 30), "om": ts(date.fromisoformat(x), 7, 30), "tarief": b})
+    rijen = [{"naam": n, "label": SOORT.get(n), "nu": stand.get((dagen[-1], pag, n)) if dagen else None,
+              "eerste": per[n][0]["om"] if n in per else None, "totaal": sum(s_["bp"] for s_ in per.get(n, [])), "stappen": per.get(n, [])}
+             for n in NAMEN if dagen and (dagen[-1], pag, n) in stand]
+    rijen.sort(key=lambda r: (r["eerste"] is None, r["eerste"] or "", r["totaal"], r["naam"]))
+    dag_rij = [{"dag": x, "metingen": 1, "omlaag": sum(1 for r in rijen for s_ in r["stappen"] if s_["dag"] == x and s_["bp"] < 0),
+                "omhoog": sum(1 for r in rijen for s_ in r["stappen"] if s_["dag"] == x and s_["bp"] > 0)} for x in dagen]
+    ks = [k for k in kerncijfers if k["datum"] <= tot]
+    sw = [{"datum": k["datum"], "swap": k["swap10"], "stap": round((k["swap10"] - ks[i - 1]["swap10"]) * 100) if i else None}
+          for i, k in enumerate(ks) if k["datum"] >= van]
+    return {"pagina": pag, "van": van, "tot": tot, "dagen": dag_rij, "swap": sw, "rijen": rijen}
 
 
 # ---------- edities en berichten
@@ -167,6 +224,11 @@ data = {
         "verantwoording": {"per": "p_datum", "waarden": {e["datum"]: {"beoordeeld": 24, "bronnen": 8, "opgenomen": 9, "bijgewerkt": e["created_at"]} for e in dag_eds}},
         "eerdere_top": {"per": "p_datum", "waarden": {e["datum"]: eerdere_top(e["datum"]) for e in dag_eds}},
         "linkedin_week": [],
+        "peloton": {"per": ["p_datum", "p_pagina", "p_terug"],
+                    "waarden": {f'{e["datum"]}|{p}|{t}': peloton(e["datum"], p, t) for e in editions for p in PAGS for t in (1, 7, 30)}},
+        "tarief_golven": {"per": ["p_tot", "p_dagen", "p_pagina"],
+                          "waarden": {f'{e["datum"]}|14|{p}': golven(e["datum"], 14, p) for e in editions for p in PAGS},
+                          "standaard": golven("2026-12-04", 30, "nhg_10")},
     },
     "schermen": [["dag", "#dag/2026-12-03"], ["week", "#week/2026-12-04"], ["grafieken", "#grafieken"], ["zoek", "#zoek/NHG"], ["archief", "#archief"]],
 }

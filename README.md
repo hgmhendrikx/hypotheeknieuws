@@ -9,7 +9,7 @@ Geplande taken (Claude)  ──schrijven──▶  Supabase (data)  ◀──lez
 | Onderdeel | Waar | In deze repo |
 |---|---|---|
 | Website | statische bestanden, leest live uit Supabase na inloggen | `index.html`, `app.js`, `style.css`, `config.js`, `vendor/` (supabase-js, zelf gehost), `test/` (visuele test) |
-| Database | Supabase-project `Hypotheeknieuwsdatabase` (`bxxoimlsvkpauatfxuqz`, eu-west-1) | `supabase/schema.sql`, `supabase/functions.sql`, `supabase/ontdubbeling.sql`, `supabase/bronnen_blokkades.sql`, `supabase/feeds.sql`, `supabase/pagina.sql`, `supabase/tarieven.sql`, `supabase/runs.sql`, `supabase/mail.sql`, `supabase/linkedin.sql`, `supabase/vangnet.sql`, `supabase/filter_verdacht.sql`, `supabase/kerncijfers_db.sql`, `supabase/voorkant.sql` |
+| Database | Supabase-project `Hypotheeknieuwsdatabase` (`bxxoimlsvkpauatfxuqz`, eu-west-1) | `supabase/schema.sql`, `supabase/functions.sql`, `supabase/ontdubbeling.sql`, `supabase/bronnen_blokkades.sql`, `supabase/feeds.sql`, `supabase/pagina.sql`, `supabase/tarieven.sql`, `supabase/runs.sql`, `supabase/mail.sql`, `supabase/linkedin.sql`, `supabase/vangnet.sql`, `supabase/filter_verdacht.sql`, `supabase/kerncijfers_db.sql`, `supabase/voorkant.sql`, `supabase/peloton.sql` |
 | Dagelijkse runs | Geplande taken in Claude | `runs/*.md` (kopie van elke prompt) |
 
 ## Geplande taken
@@ -18,6 +18,7 @@ Geplande taken (Claude)  ──schrijven──▶  Supabase (data)  ◀──lez
 |---|---|---|
 | elk uur :50 (UTC) | Database (pg_cron): `feeds_ophalen()` haalt alle RSS-feeds op in `feed_ruw` | `supabase/feeds.sql` |
 | elk uur :53 (UTC) | Database (pg_cron): `artikelen_ophalen()` leest AMweb en Kifid (nieuwe artikelen naar `feed_ruw`) en de artikelpagina's van onbeoordeelde feeditems (naar `pagina_cache`); de runs lezen pagina's met `pagina_lezen()` in plaats van WebFetch | `supabase/pagina.sql` |
+| dagelijks 05:40, 11:40, 16:40 (UTC) | Database (pg_cron): `tarieven_ophalen()` leest de vier Moneywise-pagina's en BlueGamma, legt elke meting vast (`tarief_ophaal`, `tarief_reeks`, `swap_reeks`) en slaat op werkdagen de ochtendmeting op als dagstand in `tarieven` | `supabase/peloton.sql` |
 | ma en do 06:40 | LinkedIn-radar: posts van de volglijst (bedrijven en bestuurders), 14 dagen terug | `runs/linkedinrun.md` |
 | ma–vr 06:55 | Feedrun: beoordeelt de onverwerkte feeditems uit `feed_ruw` en leest de nieuwspagina's | `runs/feedrun.md` |
 | ma–vr 07:10 | Dagrun: onderzoek door 6 subagents, kerncijfers, tarieven, top 3 | `runs/dagrun-onderzoek.md` |
@@ -99,3 +100,18 @@ Vijftien verbeteringen vanuit vijf perspectieven (directeur hypotheekbank, finte
 - **Grafieken.** Rente, swap, marge en top 5 NHG elk op een eigen as. Dagen met een verouderde bronpagina staan in `kerncijfers.verouderd` en worden overgeslagen (12-11 en 18-11; 23-11 is herrekend uit de tarieven). Nieuw: tarief per aanbieder over tijd, met eigen labels standaard aan.
 - **Beveiliging.** supabase-js staat vast op 2.120.0 in `vendor/` (zie `vendor/README.md`); een Content-Security-Policy in `index.html` staat alleen scripts van de eigen site en verbindingen met het eigen Supabase-project toe. Pas de URL in de CSP aan als `config.js` verandert.
 - **Visuele test.** `python3 test/voorkant.py` draait de echte site tegen een nagebootste Supabase met verzonnen data (`test/data.json`, gemaakt door `test/maak_data.py`), maakt schermafdrukken op desktop en telefoon in `test/uit/` en faalt bij fouten in de console. Gebruik nooit een echte datadump in de repo: de repo is openbaar.
+
+## Peloton en golvenkaart (sinds 7-12-2026)
+
+Twee weergaven op basis van de tarieven per aanbieder op Moneywise (laagste reguliere tarief, zonder groene producten). Database: `supabase/peloton.sql`.
+
+- **Peloton** (bovenaan de dag- en weekweergave): alle aanbieders van één scenario als stippen op een tariefas, de kopgroep (top 5) gearceerd, eigen labels groen en gevolgde blauw. Bij het openen schuiven de stippen van de stand van een week eerder (of de vorige dag, of 30 dagen eerder) naar nu; ▶ Afspelen herhaalt dat. Onder de as per eigen en gevolgd label: plek, afstand tot plek 5 en tot #1, verschuiving in plekken. Op de telefoon ingeklapt tot één regel. Met het Peloton vervalt de top 5-lijst in de zijbalk (vóór 23-11, zonder tarieven, blijft die staan). Functie: `peloton(datum, pagina, terug)`.
+- **Wie beweegt eerst** (in het renteblok van de dagweergave, 14 dagen, en op Grafieken, 14/30/60 dagen): een rij per aanbieder, een kolom per meetdag, elke cel de tariefstap in bp (groen omlaag, rood omhoog), de swapstap erboven. Rijen op volgorde van de eerste stap: voorlopers boven. Gestippeld = de stap viel in een venster van meer dan 30 uur (weekeinde); * = ander laagste product; nieuw/weg = in of uit de lijst. Klik of tik op een cel voor het exacte venster. Functie: `tarief_golven(tot, dagen, pagina)`.
+
+**Aanvoer zonder AI.** `tarieven_ophalen()` (pg_cron, elke dag 3 keer) leest de pagina's met `pagina_lezen` en `moneywise_lezen`. Een pagina telt alleen als de standdatum gelezen is, het aantal regels gelijk is aan wat Moneywise zelf noemt (minstens 15), alle tarieven tussen 1 en 9% liggen en de stand niet ouder is dan al bekend. Elke meting staat in `tarief_ophaal` (met fout); `tarief_reeks` bewaart per aanbieder alleen de veranderingen, met het venster waarin die vielen (`vorige` → `vanaf`). De ochtendmeting op werkdagen gaat ook als dagstand naar `tarieven` (via `tarieven_opslaan`), zodat kerncijfers, positie en rentematrix niet meer van de dagrun afhangen; de dagrun mag dezelfde dag opnieuw opslaan. `swap_reeks` krijgt de 10 laatste slotkoersen van BlueGamma bij elke meting (weekeinddatums worden overgeslagen) en is aangevuld uit de kerncijfers.
+
+**Bekende beperkingen.** Moneywise toont ongeveer 23 aanbieders, niet de hele markt. Het tijdstip is wanneer Moneywise de wijziging toonde, niet de ingangsdatum bij de aanbieder. De standdatum van Moneywise is geen betrouwbaar tijdstip (op 27-11 veranderden tarieven bij een ongewijzigde datum). Tot 7-12-2026 is de reeks opgebouwd uit één dagstand per werkdag (07:30); maandag bevat dan ook het weekeinde.
+
+**Hersteld.** `tarief_wijzigingen()` en `rente_matrix()` vergeleken alleen met een stand met een oudere standdatum; daardoor ontbraken op 27-11 de verlagingen van ING, Tulp, Vista en Florius in het renteblok. Ze vergelijken nu met de vorige opgeslagen dag.
+
+**Controle.** `run_signalen()` (nu in `peloton.sql`) meldt ook een ontbrekende of mislukte meting door de database en een swap ouder dan 4 dagen.
