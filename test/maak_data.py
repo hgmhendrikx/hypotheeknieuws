@@ -246,10 +246,12 @@ for k, (slug, titel, kern, labels, status) in enumerate(DOSSIERS):
     detail[slug] = {"dossier": dos, "items": sorted(its, key=lambda x: (x["nieuws_datum"], x["id"])), "momenten": mom, "linkedin": [],
                     "verwant": [{"slug": DOSSIERS[(k + 1) % 4][0], "titel": DOSSIERS[(k + 1) % 4][1], "n": 2}]}
     weken = [0, 0, 0, 0, 0, 0, 1, 2, k, 3, 1, 2]
-    lijst.append({**{x: dos[x] for x in ("slug", "titel", "kern", "labels", "status", "spelers", "stand_bijgewerkt")}, "n": len(its),
+    lijst.append({**{x: dos[x] for x in ("slug", "titel", "kern", "labels", "status", "spelers", "stand_bijgewerkt")}, "n": len(its), "n7": [3, 0, 2, 1][k], "score": len(its) + 3 * [3, 0, 2, 1][k],
                   "eerste": its[0]["nieuws_datum"], "laatste": its[-1]["nieuws_datum"], "nieuw_na_stand": 1, "weken": weken,
                   "recent": [{"id": i["id"], "datum": i["nieuws_datum"], "kop": i["kop"] or i["zin"][:90]} for i in its[-2:]],
                   "volgende": {"datum": f"2027-0{k + 1}-15", "label": None, "titel": f"Voorbeeld: regel gaat in ({k + 1})", "soort": "ingang", "zeker": True}})
+
+lijst.sort(key=lambda d: (-d["score"], d["titel"]))
 
 data = {
     "tables": {"editions": editions, "items": items, "kerncijfers": kerncijfers, "tarief_dag": tarief_dag,

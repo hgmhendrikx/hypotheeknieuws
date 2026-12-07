@@ -86,7 +86,7 @@ async function boot() {
 function showLogin() {
   signedIn = false;
   rid++;
-  Object.keys(lists).forEach((k) => delete lists[k]); catCache = null; liCache = null; labelCache = null;
+  Object.keys(lists).forEach((k) => delete lists[k]); catCache = null; liCache = null; labelCache = null; dosLijstCache = null;
   $("#main").innerHTML = ""; $("#sub").innerHTML = ""; $("#password").value = "";
   $("#app").hidden = true; $("#login").hidden = false;
 }
@@ -643,12 +643,25 @@ function wisselVolg(slug) {
 }
 const ster = (slug) => { const on = volgt(slug); return `<button type="button" class="ster" data-slug="${esc(slug)}" aria-pressed="${on}" title="${on ? "Je volgt dit dossier" : "Volg dit dossier"}" aria-label="${on ? "Niet meer volgen" : "Volg dit dossier"}">${on ? "★" : "☆"}</button>`; };
 
+// Lijst van dossiers in volgorde van de score (database): aantal berichten + 3 per bericht van de afgelopen 7 dagen
+let dosLijstCache = null;
+function dossierLijst() {
+  if (dosLijstCache && Date.now() - dosLijstCache.t < CACHE_MS) return dosLijstCache.p;
+  const p = (async () => { const r = await sb.rpc("dossiers_lijst"); if (r.error) dosLijstCache = null; return r; })();
+  dosLijstCache = { t: Date.now(), p };
+  return p;
+}
+const dosOptie = (d, sel) => `<option value="${esc(d.slug)}"${sel ? " selected" : ""}>${esc(d.titel)} (${d.n}${d.n7 ? ` · ${d.n7} deze week` : ""})</option>`;
+function dosKeuze(lijst, slug) {
+  return `<select id="dKies" class="dkies" aria-label="Kies een dossier">${slug ? "" : `<option value="">Bekijk een dossier…</option>`}${lijst.map((d) => dosOptie(d, d.slug === slug)).join("")}</select>`;
+}
+
 async function dossiersView(slug) {
   if (slug) return dossierView(decodeURIComponent(slug));
   const my = rid;
   $("#kicker").textContent = "Dossiers"; $("#sub").innerHTML = ""; loading();
   const [{ data: lijst, error }, { data: kom }] = await Promise.all([
-    sb.rpc("dossiers_lijst"),
+    dossierLijst(),
     safe(sb.from("dossier_momenten").select("datum,datum_label,titel,soort,zeker,dossiers(slug,titel)").gt("datum", vandaag()).order("datum").limit(80)),
   ]);
   if (my !== rid) return;
@@ -659,20 +672,19 @@ async function dossiersView(slug) {
   main.innerHTML = `<div class="bar">
       <div class="lf" role="group" aria-label="Toon dossiers voor"><span class="small">Voor:</span>${LABELS.map((l) => `<button type="button" class="pill-btn ${l}" data-l="${l}" aria-pressed="${f.includes(l)}">${l}</button>`).join("")}</div>
       <label class="small dvolg"><input type="checkbox" id="dvolg"${pref.get("dosAlleenVolg", false) ? " checked" : ""}> alleen gevolgd</label>
-      <input type="search" id="dq" class="fill" placeholder="Zoek een dossier…" aria-label="Zoek een dossier">
+      <span class="grow"></span>${dosKeuze(lijst, null)}
     </div>
     <div class="wrap">
       <section class="komt" aria-label="Wat komt eraan"><div class="dsec-t">Wat komt eraan <span class="small">besluiten, deadlines en data uit alle dossiers</span></div><div id="komtSvg"></div><div id="komtLater" class="small"></div></section>
       <div class="dgrid" id="dgrid"></div>
-      <div class="foot">Een dossier bundelt alle berichten over één onderwerp, ook als ze weken uit elkaar liggen. Nieuwe berichten worden direct gekoppeld via een zoekregel per dossier; het weekoverzicht van vrijdag werkt de stand van zaken, de duiding en de open vragen bij. Met ☆ volg je een dossier: het staat dan bovenaan en berichten ervan krijgen in de dagweergave een label.</div>
+      <div class="foot">Een dossier bundelt alle berichten over één onderwerp, ook als ze weken uit elkaar liggen. Nieuwe berichten worden direct gekoppeld via een zoekregel per dossier; het weekoverzicht van vrijdag werkt de stand van zaken, de duiding en de open vragen bij. <b>Volgorde:</b> aantal berichten plus 3 voor elk bericht van de afgelopen 7 dagen; zo staan de grootste dossiers vooraan en schuift een dossier met nieuws deze week naar voren. Met ☆ volg je een dossier: berichten ervan krijgen in de dagweergave een gemarkeerd label, en met "alleen gevolgd" zie je alleen die dossiers.</div>
     </div>`;
   const teken = () => {
-    const fl = pref.get("dosLabels", []), alleen = $("#dvolg").checked, q = $("#dq").value.trim().toLowerCase();
+    const fl = pref.get("dosLabels", []), alleen = $("#dvolg").checked;
     const vs = pref.get("dosVolg", []);
-    const zicht = lijst.filter((d) => (!fl.length || (d.labels || []).some((l) => fl.includes(l)))
-      && (!alleen || vs.includes(d.slug))
-      && (!q || (d.titel + " " + d.kern + " " + (d.spelers || []).join(" ")).toLowerCase().includes(q)))
-      .sort((a, b) => (vs.includes(b.slug) ? 1 : 0) - (vs.includes(a.slug) ? 1 : 0) || String(b.laatste || "").localeCompare(String(a.laatste || "")));
+    // volgorde komt uit de database (score); filters halen alleen dossiers weg
+    const zicht = lijst.map((d, k) => ({ ...d, plek: k + 1 })).filter((d) => (!fl.length || (d.labels || []).some((l) => fl.includes(l)))
+      && (!alleen || vs.includes(d.slug)));
     $("#dgrid").innerHTML = zicht.map((d) => dossierKaart(d, vs.includes(d.slug))).join("") || `<div class="empty">Geen dossiers in deze selectie.</div>`;
   };
   main.querySelectorAll(".lf .pill-btn").forEach((b) => (b.onclick = () => {
@@ -681,7 +693,7 @@ async function dossiersView(slug) {
     teken();
   }));
   $("#dvolg").onchange = (e) => { pref.set("dosAlleenVolg", e.target.checked); teken(); };
-  $("#dq").oninput = teken;
+  $("#dKies").onchange = (e) => { if (e.target.value) location.hash = "#dossiers/" + e.target.value; };
   $("#dgrid").onclick = (e) => {
     const s = e.target.closest(".ster");
     if (s) { wisselVolg(s.dataset.slug); teken(); return; }
@@ -701,10 +713,10 @@ function dossierKaart(d, volg) {
   const spark = `<svg class="dspark" viewBox="0 0 120 30" aria-hidden="true">${w.map((n, i) => { const h = n ? Math.max(3, (n / max) * 28) : 1.5; return `<rect x="${i * 10 + 1}" y="${30 - h}" width="8" height="${h}" rx="1.5" class="${n ? "on" : ""}${i === w.length - 1 ? " nu" : ""}"/>`; }).join("")}</svg>`;
   const v = d.volgende;
   return `<article class="dkaart${volg ? " volg" : ""}" data-slug="${esc(d.slug)}">
-    <div class="dk-top"><span class="dstat ${esc(d.status)}">${STATUS[d.status] || ""}</span>${pills(d.labels)}${nieuw ? `<span class="nieuw">nieuw</span>` : ""}<span class="grow"></span>${ster(d.slug)}</div>
+    <div class="dk-top">${d.plek ? `<span class="dplek" title="Plek in de volgorde (score ${d.score})">${d.plek}</span>` : ""}<span class="dstat ${esc(d.status)}">${STATUS[d.status] || ""}</span>${pills(d.labels)}${nieuw ? `<span class="nieuw">nieuw</span>` : ""}<span class="grow"></span>${ster(d.slug)}</div>
     <h3><a href="#dossiers/${esc(d.slug)}">${esc(d.titel)}</a></h3>
     <p class="dk-kern">${esc(d.kern)}</p>
-    <div class="dk-mid">${spark}<div class="small"><b>${d.n}</b> berichten${d.laatste ? `<br>laatst ${esc(kort(d.laatste))}` : ""}</div></div>
+    <div class="dk-mid">${spark}<div class="small"><b>${d.n}</b> berichten${d.n7 ? ` · <b class="dweek">${d.n7} deze week</b>` : ""}${d.laatste ? `<br>laatst ${esc(kort(d.laatste))}` : ""}</div></div>
     ${(d.recent || []).length ? `<ul class="dk-recent">${d.recent.map((r) => `<li><span class="small">${esc(dm(r.datum))}</span> ${esc(r.kop)}</li>`).join("")}</ul>` : ""}
     ${v ? `<div class="dk-volg${v.zeker ? "" : " onzeker"}"><span class="dia ${esc(v.soort)}" aria-hidden="true"></span><b>${esc(v.label || dm(v.datum))}</b> ${esc(v.titel)}${v.label ? "" : ` <span class="small">· ${esc(overTxt(v.datum))}</span>`}</div>` : ""}
   </article>`;
@@ -760,7 +772,7 @@ let DOS = null;
 async function dossierView(slug) {
   const my = rid;
   $("#kicker").textContent = "Dossier"; $("#sub").innerHTML = ""; loading();
-  const { data, error } = await sb.rpc("dossier_detail", { p_slug: slug });
+  const [{ data, error }, { data: lijst }] = await Promise.all([sb.rpc("dossier_detail", { p_slug: slug }), safe(dossierLijst())]);
   if (my !== rid) return;
   if (error) return fail(error);
   if (!data) { main.innerHTML = `<div class="empty">Dit dossier bestaat niet (meer). <a href="#dossiers">Naar alle dossiers</a></div>`; return; }
@@ -776,7 +788,13 @@ async function dossierView(slug) {
   const naStand = d.stand_bijgewerkt ? items.filter((i) => i.created_at > d.stand_bijgewerkt).length : 0;
   const nieuwSinds = vorig ? items.filter((i) => i.created_at > vorig).length : 0;
   const tegel = (t1, v, s) => `<div class="dtegel"><div class="small">${t1}</div><div class="dv">${v}</div><div class="small">${s}</div></div>`;
-  main.innerHTML = `<div class="bar"><a href="#dossiers" class="btn ghost nav">← <span class="lt">Alle dossiers</span></a><span class="grow"></span>${ster(slug)}<button type="button" class="btn ghost" id="dDeel">Deel</button></div>
+  const L = lijst || [], k = L.findIndex((x) => x.slug === slug);
+  const vorigD = k > 0 ? L[k - 1] : null, volgD = k >= 0 && k < L.length - 1 ? L[k + 1] : null;
+  main.innerHTML = `<div class="bar dbar"><a href="#dossiers" class="btn ghost nav" title="Alle dossiers"><span aria-hidden="true">▦</span><span class="lt"> Overzicht</span></a>
+      <button type="button" class="btn ghost nav" id="dVorig" ${vorigD ? "" : "disabled"} aria-label="Vorig dossier${vorigD ? ": " + esc(vorigD.titel) : ""}"><span aria-hidden="true">←</span></button>
+      ${L.length ? dosKeuze(L, slug) : ""}
+      <button type="button" class="btn ghost nav" id="dVolg" ${volgD ? "" : "disabled"} aria-label="Volgend dossier${volgD ? ": " + esc(volgD.titel) : ""}"><span aria-hidden="true">→</span></button>
+      <span class="grow"></span>${ster(slug)}<button type="button" class="btn ghost" id="dDeel">Deel</button></div>
     <header class="dhero">
       <div class="dh-k"><span class="dstat ${esc(d.status)}">${STATUS[d.status] || ""}</span>${pills(d.labels)}${nieuwSinds ? `<span class="nieuw">${nieuwSinds} nieuw sinds je vorige bezoek</span>` : ""}</div>
       <h2>${esc(d.titel)}</h2>
@@ -814,6 +832,10 @@ async function dossierView(slug) {
     </div>`;
   verhaalTeken();
   tijdlijnTeken();
+  const kies = document.getElementById("dKies");
+  if (kies) kies.onchange = (e) => (location.hash = "#dossiers/" + e.target.value);
+  $("#dVorig").onclick = () => vorigD && (location.hash = "#dossiers/" + vorigD.slug);
+  $("#dVolg").onclick = () => volgD && (location.hash = "#dossiers/" + volgD.slug);
   const sterKlik = () => { wisselVolg(slug); main.querySelector(".bar .ster").outerHTML = ster(slug); main.querySelector(".bar .ster").onclick = sterKlik; };
   main.querySelector(".bar .ster").onclick = sterKlik;
   $("#dDeel").onclick = async (e) => {
