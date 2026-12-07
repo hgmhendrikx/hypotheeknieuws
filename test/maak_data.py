@@ -213,10 +213,49 @@ def eerdere_top(d):
             for e in eds for i in items if i["edition_id"] == e["id"] and i["sectie"] == "top"]
 
 
+# ---------- dossiers (verzonnen)
+DOSSIERS = [
+    ("test-normen", "Testdossier normen", "Verzonnen dossier over nieuwe normen voor het volgende jaar.", ["Hypo", "Board"], "besloten"),
+    ("test-ai", "Testdossier AI", "Verzonnen dossier over AI in acceptatie en advies.", ["Digi", "Board"], "loopt"),
+    ("test-keten", "Testdossier keten", "Verzonnen dossier over overnames in de keten.", ["Board"], "loopt"),
+    ("test-advies", "Testdossier advies", "Verzonnen dossier over het adviesvak.", ["Hypo"], "rustig"),
+]
+ROLLEN = ["besluit", "standpunt", "cijfers", "aankondiging", "ontwikkeling"]
+dag_items = [i for i in items if i["edition_id"].startswith("dag-")]
+dossier_items, dossier_momenten, detail, lijst = [], [], {}, []
+for k, (slug, titel, kern, labels, status) in enumerate(DOSSIERS):
+    mijn = [i for n, i in enumerate(dag_items) if n % 4 == k or n % 7 == k]
+    for n, i in enumerate(mijn):
+        dossier_items.append({"item_id": i["id"], "uitgesloten": False, "dossiers": {"slug": slug, "titel": titel}})
+    eds = {e["id"]: e for e in editions}
+    its = [{**i, "rol": ROLLEN[n % 5], "koppeling": "regel", "ed_datum": eds[i["edition_id"]]["datum"], "ed_soort": "dag"} for n, i in enumerate(mijn)]
+    mom = [{"datum": "2026-11-20", "label": None, "titel": f"Voorbeeldbesluit {titel.lower()}", "soort": "besluit", "zeker": True, "item_id": None, "bron_url": None},
+           {"datum": its[0]["nieuws_datum"], "label": None, "titel": "Voorbeeldmoment bij een bericht", "soort": "publicatie", "zeker": True, "item_id": its[0]["id"], "bron_url": None},
+           {"datum": f"2027-0{k + 1}-15", "label": None, "titel": f"Voorbeeld: regel gaat in ({k + 1})", "soort": "ingang", "zeker": True, "item_id": None, "bron_url": None},
+           {"datum": "2027-03-01", "label": "maart 2027", "titel": "Voorbeeld: datum nog onzeker", "soort": "deadline", "zeker": False, "item_id": None, "bron_url": None},
+           {"datum": "2028-12-31", "label": "eind 2028", "titel": "Voorbeeld: horizon ver weg", "soort": "horizon", "zeker": False, "item_id": None, "bron_url": None}]
+    for m in mom:
+        if m["datum"] > "2026-12-07":
+            dossier_momenten.append({"datum": m["datum"], "datum_label": m["label"], "titel": m["titel"], "soort": m["soort"], "zeker": m["zeker"], "dossiers": {"slug": slug, "titel": titel}})
+    stand_t = ts(date(2026, 12, 3), 12)
+    dos = {"slug": slug, "titel": titel, "kern": kern, "labels": labels, "status": status,
+           "stand": "Verzonnen stand van zaken voor de visuele test. Er gebeurde het een en ander; de tekst loopt over een paar regels zodat de opmaak zichtbaar wordt. Daarna volgde nog een voorbeeldbesluit.",
+           "betekenis": "Verzonnen duiding: wat dit voor de eigen labels zou kunnen betekenen.",
+           "open_vragen": ["Verzonnen open vraag één?", "Verzonnen open vraag twee?"], "spelers": ["Voorbeeldbank", "Toezichthouder", "Testbranche"],
+           "volgorde": k + 1, "actief": True, "stand_bijgewerkt": stand_t, "stand_door": "testdata", "created_at": stand_t}
+    detail[slug] = {"dossier": dos, "items": sorted(its, key=lambda x: (x["nieuws_datum"], x["id"])), "momenten": mom, "linkedin": [],
+                    "verwant": [{"slug": DOSSIERS[(k + 1) % 4][0], "titel": DOSSIERS[(k + 1) % 4][1], "n": 2}]}
+    weken = [0, 0, 0, 0, 0, 0, 1, 2, k, 3, 1, 2]
+    lijst.append({**{x: dos[x] for x in ("slug", "titel", "kern", "labels", "status", "spelers", "stand_bijgewerkt")}, "n": len(its),
+                  "eerste": its[0]["nieuws_datum"], "laatste": its[-1]["nieuws_datum"], "nieuw_na_stand": 1, "weken": weken,
+                  "recent": [{"id": i["id"], "datum": i["nieuws_datum"], "kop": i["kop"] or i["zin"][:90]} for i in its[-2:]],
+                  "volgende": {"datum": f"2027-0{k + 1}-15", "label": None, "titel": f"Voorbeeld: regel gaat in ({k + 1})", "soort": "ingang", "zeker": True}})
+
 data = {
     "tables": {"editions": editions, "items": items, "kerncijfers": kerncijfers, "tarief_dag": tarief_dag,
                "eigen_labels": [{"naam": n, "soort": s, "volgorde": v} for n, s, v in EIGEN],
-               "linkedin_posts": [], "linkedin_accounts": [], "linkedin_runs": []},
+               "linkedin_posts": [], "linkedin_accounts": [], "linkedin_runs": [],
+               "dossier_items": dossier_items, "dossier_momenten": sorted(dossier_momenten, key=lambda m: m["datum"])},
     "rpc": {
         "onze_positie": {"per": "p_datum", "waarden": {e["datum"]: positie(date.fromisoformat(e["datum"])) for e in editions}},
         "rente_matrix": {"per": ["p_datum", "p_soort"], "waarden": {f'{e["datum"]}|{e["soort"]}': matrix(date.fromisoformat(e["datum"]), e["soort"]) for e in editions}},
@@ -224,13 +263,16 @@ data = {
         "verantwoording": {"per": "p_datum", "waarden": {e["datum"]: {"beoordeeld": 24, "bronnen": 8, "opgenomen": 9, "bijgewerkt": e["created_at"]} for e in dag_eds}},
         "eerdere_top": {"per": "p_datum", "waarden": {e["datum"]: eerdere_top(e["datum"]) for e in dag_eds}},
         "linkedin_week": [],
+        "dossiers_lijst": lijst,
+        "dossier_detail": {"per": "p_slug", "waarden": detail},
         "peloton": {"per": ["p_datum", "p_pagina", "p_terug"],
                     "waarden": {f'{e["datum"]}|{p}|{t}': peloton(e["datum"], p, t) for e in editions for p in PAGS for t in (1, 7, 30)}},
         "tarief_golven": {"per": ["p_tot", "p_dagen", "p_pagina"],
                           "waarden": {f'{e["datum"]}|14|{p}': golven(e["datum"], 14, p) for e in editions for p in PAGS},
                           "standaard": golven("2026-12-04", 30, "nhg_10")},
     },
-    "schermen": [["dag", "#dag/2026-12-03"], ["week", "#week/2026-12-04"], ["grafieken", "#grafieken"], ["zoek", "#zoek/NHG"], ["archief", "#archief"]],
+    "schermen": [["dag", "#dag/2026-12-03"], ["week", "#week/2026-12-04"], ["grafieken", "#grafieken"], ["zoek", "#zoek/NHG"], ["archief", "#archief"],
+                 ["dossiers", "#dossiers"], ["dossier", "#dossiers/test-ai"]],
 }
 json.dump(data, open(UIT, "w"), ensure_ascii=False, indent=1)
 print(f"{UIT}: {len(editions)} edities, {len(items)} berichten, {len(kerncijfers)} kerncijfers, {len(tarief_dag)} tarieven")
