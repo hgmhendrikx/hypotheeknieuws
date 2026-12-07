@@ -128,6 +128,7 @@ function route() {
   const [v = "dag", arg, arg2] = (location.hash.slice(1) || "dag").split("/");
   document.querySelectorAll(".tabs a").forEach((a) => { const on = a.dataset.v === v; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const on = document.querySelector(".tabs a.on");
+  $("#ptitel").textContent = v === "zoek" ? "Zoeken" : on ? on.textContent.trim() : "";
   if (on && on.scrollIntoView && mobiel()) on.scrollIntoView({ block: "nearest", inline: "nearest" });
   if (v !== "zoek") { document.body.classList.remove("zoek-open"); }
   if (v === "dag" || v === "week") return editionView(v, arg, arg2);
