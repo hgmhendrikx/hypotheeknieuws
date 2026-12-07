@@ -444,18 +444,26 @@ mark{background:#FEF08A;color:inherit;padding:0 1px;border-radius:2px}
 @media (max-width:760px){.dbar #dPdfDl{display:none}}
 @media (max-width:760px){.dbar .grow{flex-basis:100%;height:0}.dbar .dkies{flex:1 1 0}}
 
-/* ---------- Indeling desktop (sinds 7-12-2026): tabbladen links, rente rechts */
+/* ---------- Indeling desktop (sinds 7-12-2026): tabbladen links in een donkere kolom, rente rechts.
+   Het actieve tabblad is wit en loopt door in de pagina (map-tab); de naam staat als kop boven de pagina. */
+.ptitel{display:none}
 @media (min-width:761px){
   #app{overflow:clip;display:grid;grid-template-columns:184px minmax(0,1fr);grid-template-areas:"top top" "nav main"}
   .top{grid-area:top}
-  .tabs{grid-area:nav;background:var(--side);border-right:1px solid var(--ru)}
-  .tabs-in{position:sticky;top:0;flex-direction:column;align-items:stretch;gap:2px;padding:18px 12px;border-bottom:0}
-  .tabs a{padding:9px 14px;font-size:15px}
-  .tabs a:hover:not(.on){background:#E8ECF4;color:var(--tx)}
-  .tabs a.on{box-shadow:inset 3px 0 0 var(--ac)}
-  .tabs-in .grow{flex:none;height:14px;border-bottom:1px solid var(--ru);margin:0 6px 10px}
-  .tabs #logout{text-align:left;padding:6px 14px;font-size:13px}
-  #main{grid-area:main;min-width:0}
+  .top .kicker{display:none}
+  .tabs{grid-area:nav;background:#272463}
+  .tabs-in{position:sticky;top:0;flex-direction:column;align-items:stretch;gap:2px;padding:18px 0 18px 12px;border-bottom:0}
+  .tabs a{padding:9px 14px;font-size:15px;border-radius:10px 0 0 10px;color:#C7D2FE}
+  .tabs a:hover:not(.on){background:#38348A;color:#fff}
+  .tabs a.on{background:var(--card);color:var(--tx);font-weight:700;box-shadow:inset 4px 0 0 var(--ac);position:relative;margin-right:-1px}
+  /* afgeronde binnenhoeken boven en onder het actieve tabblad */
+  .tabs a.on::before,.tabs a.on::after{content:"";position:absolute;right:0;width:12px;height:12px;pointer-events:none}
+  .tabs a.on::before{top:-12px;border-bottom-right-radius:12px;box-shadow:5px 5px 0 5px var(--card)}
+  .tabs a.on::after{bottom:-12px;border-top-right-radius:12px;box-shadow:5px -5px 0 5px var(--card)}
+  .tabs-in .grow{flex:none;height:14px;border-bottom:1px solid #4B4699;margin:0 18px 10px 6px}
+  .tabs #logout{text-align:left;padding:6px 14px;font-size:13px;color:#A5B4FC}
+  .pagina{grid-area:main;min-width:0}
+  .ptitel{display:block;margin:0;font-size:26px;line-height:32px;font-weight:700;padding:22px 30px 2px;color:var(--tx)}
 }
 /* Smaller scherm (tablet, klein venster): rentepaneel boven het nieuws */
 @media (max-width:1099px){
