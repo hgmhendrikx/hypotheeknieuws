@@ -9,7 +9,7 @@ Geplande taken (Claude)  ──schrijven──▶  Supabase (data)  ◀──lez
 | Onderdeel | Waar | In deze repo |
 |---|---|---|
 | Website | statische bestanden, leest live uit Supabase na inloggen | `index.html`, `app.js`, `style.css`, `config.js`, `vendor/` (supabase-js, zelf gehost), `test/` (visuele test) |
-| Database | Supabase-project `Hypotheeknieuwsdatabase` (`bxxoimlsvkpauatfxuqz`, eu-west-1) | `supabase/schema.sql`, `supabase/functions.sql`, `supabase/ontdubbeling.sql`, `supabase/bronnen_blokkades.sql`, `supabase/feeds.sql`, `supabase/pagina.sql`, `supabase/tarieven.sql`, `supabase/runs.sql`, `supabase/mail.sql`, `supabase/linkedin.sql`, `supabase/vangnet.sql`, `supabase/filter_verdacht.sql`, `supabase/kerncijfers_db.sql`, `supabase/voorkant.sql`, `supabase/peloton.sql` |
+| Database | Supabase-project `Hypotheeknieuwsdatabase` (`bxxoimlsvkpauatfxuqz`, eu-west-1) | `supabase/schema.sql`, `supabase/functions.sql`, `supabase/ontdubbeling.sql`, `supabase/bronnen_blokkades.sql`, `supabase/feeds.sql`, `supabase/pagina.sql`, `supabase/tarieven.sql`, `supabase/runs.sql`, `supabase/mail.sql`, `supabase/linkedin.sql`, `supabase/vangnet.sql`, `supabase/filter_verdacht.sql`, `supabase/kerncijfers_db.sql`, `supabase/voorkant.sql`, `supabase/peloton.sql`, `supabase/rechten.sql` |
 | Dagelijkse runs | Geplande taken in Claude | `runs/*.md` (kopie van elke prompt) |
 
 ## Geplande taken
@@ -33,6 +33,7 @@ De prompts in `runs/` zijn kopieën. De geplande taak zelf in Claude is de bron 
 - De publishable key in `config.js` is bedoeld voor de browser.
 - Alle tabellen hebben row level security. Alleen ingelogde gebruikers mogen lezen, schrijven kan niet via de browser.
 - Nieuwe aanmeldingen staan uit in Supabase Auth (controleer dit na wijzigingen aan Auth-instellingen).
+- Functies (sinds 7-12-2026, `supabase/rechten.sql`): `public` en `anon` mogen geen enkele functie uitvoeren; `authenticated` alleen de lezende. Functies die schrijven of pagina's ophalen zijn alleen voor de runs en pg_cron (die als eigenaar draaien). Nieuwe functies krijgen standaard geen uitvoerrecht voor `public` en `anon`; zet een nieuwe functie die alleen voor de runs is in de lijst in `rechten.sql` en draai dat bestand opnieuw.
 
 ## Werkwijze
 
