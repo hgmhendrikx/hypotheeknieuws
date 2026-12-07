@@ -262,7 +262,7 @@ data = {
                "dossier_items": dossier_items, "dossier_momenten": sorted(dossier_momenten, key=lambda m: m["datum"])},
     "rpc": {
         "onze_positie": {"per": "p_datum", "waarden": {e["datum"]: positie(date.fromisoformat(e["datum"])) for e in editions}},
-        "rente_matrix": {"per": ["p_datum", "p_soort"], "waarden": {f'{e["datum"]}|{e["soort"]}': matrix(date.fromisoformat(e["datum"]), e["soort"]) for e in editions}},
+        "rente_matrix": {"per": ["p_datum", "p_soort"], "waarden": {f'{e["datum"]}|{s}': matrix(date.fromisoformat(e["datum"]), s) for e in editions for s in ("dag", "week")}},
         "binnenkort": {"per": "p_datum", "waarden": {e["datum"]: binnenkort(e["datum"]) for e in editions}},
         "verantwoording": {"per": "p_datum", "waarden": {e["datum"]: {"beoordeeld": 24, "bronnen": 8, "opgenomen": 9, "bijgewerkt": e["created_at"]} for e in dag_eds}},
         "eerdere_top": {"per": "p_datum", "waarden": {e["datum"]: eerdere_top(e["datum"]) for e in dag_eds}},
@@ -275,7 +275,7 @@ data = {
                           "waarden": {f'{e["datum"]}|14|{p}': golven(e["datum"], 14, p) for e in editions for p in PAGS},
                           "standaard": golven("2026-12-04", 30, "nhg_10")},
     },
-    "schermen": [["dag", "#dag/2026-12-03"], ["week", "#week/2026-12-04"], ["grafieken", "#grafieken"], ["zoek", "#zoek/NHG"], ["archief", "#archief"],
+    "schermen": [["dag", "#dag/2026-12-03"], ["week", "#week/2026-12-04"], ["rentes", "#rentes/2026-12-04"], ["zoek", "#zoek/NHG"], ["archief", "#archief"],
                  ["dossiers", "#dossiers"], ["dossier", "#dossiers/test-ai"]],
 }
 json.dump(data, open(UIT, "w"), ensure_ascii=False, indent=1)

@@ -8,7 +8,7 @@
 <!-- Alleen scripts van deze site; verbindingen alleen naar het eigen Supabase-project. Houd de URL gelijk aan config.js. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://bxxoimlsvkpauatfxuqz.supabase.co wss://bxxoimlsvkpauatfxuqz.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'">
 <title>Hypotheekmarkt</title>
-<link rel="stylesheet" href="style.css?v=2026-12-07c">
+<link rel="stylesheet" href="style.css?v=2026-12-07d">
 </head>
 <body>
 <div id="login" class="login" hidden>
@@ -36,14 +36,16 @@
     </form>
   </header>
   <nav class="tabs" aria-label="Hoofdmenu">
-    <a href="#dag" data-v="dag">Dag</a>
-    <a href="#week" data-v="week">Week</a>
-    <a href="#dossiers" data-v="dossiers">Dossiers</a>
-    <a href="#linkedin" data-v="linkedin">LinkedIn</a>
-    <a href="#archief" data-v="archief">Archief</a>
-    <a href="#grafieken" data-v="grafieken">Grafieken</a>
-    <span class="grow"></span>
-    <button id="logout" class="link">Uitloggen</button>
+    <div class="tabs-in">
+      <a href="#dag" data-v="dag">Dag</a>
+      <a href="#week" data-v="week">Week</a>
+      <a href="#dossiers" data-v="dossiers">Dossiers</a>
+      <a href="#rentes" data-v="rentes">Rentes</a>
+      <a href="#linkedin" data-v="linkedin">LinkedIn</a>
+      <a href="#archief" data-v="archief">Archief</a>
+      <span class="grow"></span>
+      <button id="logout" class="link">Uitloggen</button>
+    </div>
   </nav>
   <main id="main"></main>
 </div>
@@ -51,6 +53,6 @@
 <!-- supabase-js 2.120.0, zelf gehost (geen externe CDN); zie vendor/README.md -->
 <script src="vendor/supabase-2.120.0.js"></script>
 <script src="config.js"></script>
-<script src="app.js?v=2026-12-07c"></script>
+<script src="app.js?v=2026-12-07d"></script>
 </body>
 </html>

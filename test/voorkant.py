@@ -136,7 +136,7 @@ jwt = b64({"alg": "HS256", "typ": "JWT"}) + "." + b64({"sub": "u1", "exp": exp, 
 session = {"access_token": jwt, "refresh_token": "r", "token_type": "bearer", "expires_in": 86400 * 30, "expires_at": exp,
            "user": {"id": "u1", "email": "test@hypotheekmarkt.nl", "aud": "authenticated", "role": "authenticated"}}
 
-schermen = D.get("schermen") or [["dag", "#dag"], ["week", "#week"], ["grafieken", "#grafieken"], ["archief", "#archief"]]
+schermen = D.get("schermen") or [["dag", "#dag"], ["week", "#week"], ["rentes", "#rentes"], ["archief", "#archief"]]
 formaten = [("desktop", 1280, 900), ("mobiel", 390, 844)]
 fouten = []
 with sync_playwright() as pw:
