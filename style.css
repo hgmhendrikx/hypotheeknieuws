@@ -12,7 +12,7 @@ h1 a{color:inherit;text-decoration:none}
 .kicker{font-size:12px;font-weight:bold;color:var(--ac);letter-spacing:1px;text-transform:uppercase}
 .grow{flex:1}
 
-#app{max-width:1000px;margin:20px auto;background:var(--card);border-radius:16px;overflow:hidden}
+#app{max-width:1360px;margin:20px auto;background:var(--card);border-radius:16px;overflow:hidden}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px 16px;padding:24px 28px 18px;border-bottom:1px solid var(--ru);flex-wrap:wrap}
 .brand{margin-right:auto}
 .sub{font-size:13px;color:var(--mu);text-align:right;order:3}
@@ -20,7 +20,7 @@ h1 a{color:inherit;text-decoration:none}
 .zoek{order:2;flex:0 1 300px}
 .zoek input{width:100%}
 .zknop{display:none}
-.tabs{display:flex;gap:4px;padding:8px 20px;border-bottom:1px solid var(--ru);align-items:center}
+.tabs-in{display:flex;gap:4px;padding:8px 20px;border-bottom:1px solid var(--ru);align-items:center}
 .tabs a{padding:6px 14px;border-radius:8px;text-decoration:none;color:var(--mu);font-weight:600;white-space:nowrap}
 .tabs a.on{background:var(--head);color:var(--headtx)}
 .link,.btn{font:inherit;cursor:pointer}
@@ -29,9 +29,9 @@ h1 a{color:inherit;text-decoration:none}
 .btn.ghost{background:var(--head);color:var(--headtx)}
 .btn:disabled{opacity:.4;cursor:default}
 
-.layout{display:grid;grid-template-columns:268px 1fr}
-.side{background:var(--side);border-right:1px solid var(--ru);padding:4px 18px 24px;min-width:0}
-.mainp{padding:22px 30px 26px;min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 288px;grid-template-areas:"main side"}
+.side{grid-area:side;background:var(--side);border-left:1px solid var(--ru);padding:4px 18px 24px;min-width:0}
+.mainp{grid-area:main;padding:22px 30px 26px;min-width:0}
 .sh{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;color:var(--mu);padding:20px 0 6px}
 .kpi{background:#fff;border:1px solid var(--ru);border-radius:10px;padding:10px 12px;margin-bottom:8px;cursor:help}
 .kpi .t{font-size:12px;color:var(--mu)}
@@ -73,10 +73,6 @@ h1 a{color:inherit;text-decoration:none}
 
 .block{border:1px solid #CBD5E1;border-radius:12px;margin-bottom:18px;overflow:hidden}
 .block>.bh{background:var(--head);border-left:4px solid var(--ac);padding:10px 14px;font-size:13px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:var(--headtx)}
-details.block>summary.bh{cursor:pointer;list-style:none}
-details.block>summary.bh::-webkit-details-marker{display:none}
-details.block>summary.bh::after{content:"▾";float:right;letter-spacing:0}
-details.block:not([open])>summary.bh::after{content:"▸"}
 .badge{background:var(--ac);color:#fff;padding:1px 7px;border-radius:9px;font-size:11px;letter-spacing:0;margin-left:4px}
 .item{border-top:1px solid var(--ru);padding:10px 14px;position:relative;scroll-margin-top:80px}
 .block>.bh+.item,.flat-first>.item:first-child{border-top:0}
@@ -123,7 +119,7 @@ details.block:not([open])>summary.bh::after{content:"▸"}
 .gemist{background:#FEF9C3;border:1px solid #FDE68A;border-radius:10px;padding:8px 12px;margin-bottom:14px;font-size:13px}
 
 /* Rentematrix */
-.mx>summary{cursor:pointer;line-height:22px}
+.mx-kop{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between;line-height:22px}
 .mtx{border-collapse:collapse;width:100%;margin:8px 0 6px;font-size:13px}
 .mtx th{font-size:11px;line-height:13px;color:var(--mu);font-weight:normal;text-align:right;padding:4px 6px}
 .mtx th[scope=row]{text-align:left;font-size:13px;color:var(--tx);white-space:nowrap}
@@ -183,7 +179,7 @@ mark{background:#FEF08A;color:inherit;padding:0 1px;border-radius:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .more>summary{cursor:pointer;font-weight:600;color:var(--ac);padding:10px 0}
-@media (min-width:761px){.more>summary{display:none}}
+@media (min-width:1100px){.more>summary{display:none}}
 
 @media (max-width:760px){
   #app{margin:0;border-radius:0;overflow:visible}
@@ -199,11 +195,10 @@ mark{background:#FEF08A;color:inherit;padding:0 1px;border-radius:2px}
   body.zoek-open .top{flex-wrap:wrap}
   body.zoek-open .zoek{display:block;order:5;flex:1 1 100%}
   /* Tabs op één regel, horizontaal scrollen */
-  .tabs{overflow-x:auto;scrollbar-width:none;padding:6px 12px;-webkit-overflow-scrolling:touch}
-  .tabs::-webkit-scrollbar{display:none}
+  .tabs-in{overflow-x:auto;scrollbar-width:none;padding:6px 12px;-webkit-overflow-scrolling:touch}
+  .tabs-in::-webkit-scrollbar{display:none}
   .tabs a{padding:6px 12px}
-  .layout{grid-template-columns:1fr}
-  .side{border-right:0;border-bottom:1px solid var(--ru);padding:6px 16px 4px}
+  .side{border-left:0;padding:6px 16px 4px}
   .hide-m{display:none}
   .duid{margin:4px 0}
   .more>summary{padding:6px 0;font-weight:normal}
@@ -230,11 +225,6 @@ mark{background:#FEF08A;color:inherit;padding:0 1px;border-radius:2px}
 
 /* Peloton (sinds 7-12-2026): alle aanbieders van één scenario als stippen op een tariefas */
 .pel{padding:14px 30px 12px;border-bottom:1px solid var(--ru);background:#FBFCFE}
-.pel>summary{cursor:pointer;list-style:none;font-size:13px;line-height:22px}
-.pel>summary::-webkit-details-marker{display:none}
-.pel>summary::after{content:" ▸";color:var(--ac)}
-.pel[open]>summary::after{content:" ▾"}
-@media (min-width:761px){.pel>summary{display:none}}
 .pel-kop{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:4px}
 .pel-t{margin-right:auto;font-size:15px}
 .seg{display:inline-flex;border:1px solid #CBD5E1;border-radius:8px;overflow:hidden;background:#fff}
@@ -453,3 +443,55 @@ mark{background:#FEF08A;color:inherit;padding:0 1px;border-radius:2px}
 #dPdfDl{font-size:12px}
 @media (max-width:760px){.dbar #dPdfDl{display:none}}
 @media (max-width:760px){.dbar .grow{flex-basis:100%;height:0}.dbar .dkies{flex:1 1 0}}
+
+/* ---------- Indeling desktop (sinds 7-12-2026): tabbladen links, rente rechts */
+@media (min-width:761px){
+  #app{overflow:clip;display:grid;grid-template-columns:184px minmax(0,1fr);grid-template-areas:"top top" "nav main"}
+  .top{grid-area:top}
+  .tabs{grid-area:nav;background:var(--side);border-right:1px solid var(--ru)}
+  .tabs-in{position:sticky;top:0;flex-direction:column;align-items:stretch;gap:2px;padding:18px 12px;border-bottom:0}
+  .tabs a{padding:9px 14px;font-size:15px}
+  .tabs a:hover:not(.on){background:#E8ECF4;color:var(--tx)}
+  .tabs a.on{box-shadow:inset 3px 0 0 var(--ac)}
+  .tabs-in .grow{flex:none;height:14px;border-bottom:1px solid var(--ru);margin:0 6px 10px}
+  .tabs #logout{text-align:left;padding:6px 14px;font-size:13px}
+  #main{grid-area:main;min-width:0}
+}
+/* Smaller scherm (tablet, klein venster): rentepaneel boven het nieuws */
+@media (max-width:1099px){
+  .layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"side" "main"}
+  .side{border-left:0;border-bottom:1px solid var(--ru)}
+}
+
+/* Samenvatting rentewijzigingen in het rentepaneel, met link naar het tabblad Rentes */
+.rlink{display:block;margin:8px 0 4px;padding:9px 12px;border:1px solid #C7D2FE;border-radius:10px;background:#fff;text-decoration:none;color:var(--tx);font-size:13px;line-height:19px}
+.rlink:hover{border-color:var(--ac);background:#F5F7FF}
+.rl-t{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;color:var(--mu)}
+.rl-n{display:block;color:var(--ac);font-weight:600;font-size:12px;padding-top:2px}
+
+/* Tabblad Rentes */
+.rkop{display:flex;align-items:center;gap:12px;margin:4px 0 10px}
+.rkop h3{margin:0;font-size:15px}
+.golfbox{margin-bottom:18px}
+.mx-cmp{white-space:nowrap}
+.pel-kop .small{white-space:nowrap}
+
+/* ---------- Inklapbaar: overal hetzelfde teken, een rond knopje met een pijl die naar beneden draait als het open is */
+details>summary{cursor:pointer;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";display:inline-block;width:18px;height:18px;margin-right:7px;vertical-align:-4px;border-radius:50%;
+  background:#E0E7FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='%234F46E5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat;
+  transition:transform .15s ease,background-color .15s ease}
+details[open]>summary::before{transform:rotate(90deg)}
+details>summary:hover::before,details>summary:focus-visible::before{background-color:#C7D2FE}
+details>summary:hover{color:var(--ac)}
+details.block>summary.bh::before{vertical-align:-4px}
+/* Berichten die het labelfilter inklapt krijgen hetzelfde teken */
+.item.dim{padding-left:40px}
+.item.dim::before{content:"";position:absolute;left:13px;top:10px;width:18px;height:18px;border-radius:50%;
+  background:#E0E7FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M4.5 2.5 8 6l-3.5 3.5' fill='none' stroke='%234F46E5' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/11px no-repeat}
+@media (prefers-reduced-motion:reduce){details>summary::before{transition:none}}
+.rente .mtx{max-width:760px}
+@media (min-width:761px){#app{width:calc(100% - 32px)}}
+.rbar-s{display:inline-flex;align-items:center;gap:8px}
+@media (max-width:760px){.rbar .rbar-l{display:none}.rbar .rbar-s{order:5;flex:1 1 100%}.rbar .seg{flex:1}.rbar .seg button{flex:1}.rbar #rDat{flex:1;min-width:0}}

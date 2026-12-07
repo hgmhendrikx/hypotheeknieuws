@@ -30,6 +30,7 @@ const sg = (n) => (n > 0 ? "+" : n < 0 ? "−" : "±") + Math.abs(n);
 const stapHtml = (n) => (n == null ? "" : n === 0 ? `<span class="flat">0</span>` : `<span class="${n < 0 ? "down" : "up"}">${sg(n)}</span>`);
 const dl = (n) => n == null ? "vorige week n.b." : (n === 0 ? `<span aria-hidden="true">▬</span> gelijk` : `<span aria-hidden="true">${n > 0 ? "▲" : "▼"}</span> ${Math.abs(n)} bp<span class="sr"> ${n > 0 ? "hoger" : "lager"}</span>`) + " t.o.v. vorige week";
 const mobiel = () => window.matchMedia("(max-width:760px)").matches;
+const smal = () => window.matchMedia("(max-width:1099px)").matches; // rentepaneel staat boven het nieuws
 // Voorkeuren per browser; kan ontbreken (privémodus), dan zonder geheugen verder
 const pref = {
   get(k, d) { try { const v = localStorage.getItem("hm." + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -40,7 +41,7 @@ const safe = (p) => Promise.resolve(p).then((r) => (r && r.error ? { data: null,
 // Eén bericht. id maakt een eigen link en een deelknop mogelijk; labels maken filteren mogelijk.
 const SHARE = new Map();
 let DOSK = new Map(); // bericht-id -> [{slug, titel}] (dossierlabels in de dag- en weekweergave)
-const dosChips = (id) => { const l = id && DOSK.get(Number(id)); return l ? `<div class="dchips">${l.map((d) => `<a class="dchip${volgt(d.slug) ? " volg" : ""}" href="#dossiers/${esc(d.slug)}" title="Open het dossier">${volgt(d.slug) ? "★" : "▸"} ${esc(d.titel)}</a>`).join("")}</div>` : ""; };
+const dosChips = (id) => { const l = id && DOSK.get(Number(id)); return l ? `<div class="dchips">${l.map((d) => `<a class="dchip${volgt(d.slug) ? " volg" : ""}" href="#dossiers/${esc(d.slug)}" title="Open het dossier">${volgt(d.slug) ? "★ " : ""}${esc(d.titel)}</a>`).join("")}</div>` : ""; };
 function item({ head, lead, text, sub, m, id, labels, extra, cls }) {
   const attrs = (id ? ` id="i${esc(id)}"` : "") + (labels && labels.length ? ` data-l="${esc(labels.join(" "))}"` : "");
   const share = id ? `<button type="button" class="share" data-id="${esc(id)}" aria-label="Kopieer link en tekst van dit bericht">Deel</button>` : "";
@@ -133,7 +134,8 @@ function route() {
   if (v === "dossiers") return dossiersView(arg);
   if (v === "linkedin") return linkedinView();
   if (v === "archief") return archiefView();
-  if (v === "grafieken") return grafiekenView();
+  if (v === "rentes") return rentesView(arg);
+  if (v === "grafieken") { location.replace("#rentes"); return; } // oude links
   if (v === "zoek") return zoekView(decodeURIComponent(arg || ""));
   location.hash = "#dag";
 }
@@ -182,8 +184,7 @@ async function editionView(soort, datum, focus) {
   const liQ = soort === "week"
     ? sb.rpc("linkedin_week", { p_datum: cur.datum })
     : sb.from("linkedin_posts").select("*").eq("gevonden_op", cur.datum).order("relevantie", { ascending: false }).order("post_datum", { ascending: false }).limit(12);
-  const pelPag = pref.get("pelPagina", "nhg_10"), pelTerug = pref.get("pelTerug", 7);
-  const [{ data: ed, error: e1 }, { data: items, error: e2 }, { data: hist, error: e3 }, { data: li }, { data: pos }, { data: mx }, { data: bk }, { data: ver }, { data: eerder }, { data: pel }, { data: golf }] = await Promise.all([
+  const [{ data: ed, error: e1 }, { data: items, error: e2 }, { data: hist, error: e3 }, { data: li }, { data: pos }, { data: mx }, { data: bk }, { data: ver }, { data: eerder }] = await Promise.all([
     sb.from("editions").select("*").eq("id", cur.id).single(),
     sb.from("items").select("*").eq("edition_id", cur.id).order("positie"),
     sb.from("kerncijfers").select("*").lte("datum", cur.datum).order("datum", { ascending: false }).limit(31),
@@ -193,8 +194,6 @@ async function editionView(soort, datum, focus) {
     safe(sb.rpc("binnenkort", { p_datum: cur.datum })),
     soort === "dag" ? safe(sb.rpc("verantwoording", { p_datum: cur.datum })) : { data: null },
     soort === "dag" ? safe(sb.rpc("eerdere_top", { p_datum: cur.datum, p_n: Math.min(Math.max(3, gemist), 5) })) : { data: null },
-    safe(sb.rpc("peloton", { p_datum: cur.datum, p_pagina: pelPag, p_terug: pelTerug })),
-    safe(sb.rpc("tarief_golven", { p_tot: cur.datum, p_dagen: 14, p_pagina: pelPag })),
     eigenLabels(),
   ]);
   if (my !== rid) return;
@@ -215,14 +214,12 @@ async function editionView(soort, datum, focus) {
     <span class="grow"></span>
     <div class="lf" role="group" aria-label="Toon vooral berichten voor"><span class="small">Voor jou:</span>${LABELS.map((l) => `<button type="button" class="pill-btn ${l}" data-l="${l}" aria-pressed="${filt.includes(l)}">${l}</button>`).join("")}</div>
   </div>`;
-  const heeftPel = !!(pel && pel.rijen && pel.rijen.length);
   const { data: dk } = items.length ? await safe(sb.from("dossier_items").select("item_id,dossiers(slug,titel)").eq("uitgesloten", false).in("item_id", items.map((i) => i.id))) : { data: null };
   if (my !== rid) return;
   DOSK = new Map();
   (dk || []).forEach((r) => { if (!r.dossiers) return; if (!DOSK.has(r.item_id)) DOSK.set(r.item_id, []); DOSK.get(r.item_id).push(r.dossiers); });
-  main.innerHTML = sel + (heeftPel ? pelotonKader(pel, pelPag, pelTerug) : "")
-    + `<div class="layout"><aside class="side" aria-label="Kerncijfers">${sidebar(k, hist || [], pos, heeftPel)}</aside><section class="mainp">${mainPanel(soort, ed, items, li || [], { mx, bk, ver, eerder, gemist, gezien, nieuw, golf, pelPag })}</section></div>`;
-  if (heeftPel) pelotonStart(pel, cur.datum, my);
+  main.innerHTML = sel
+    + `<div class="layout"><aside class="side" aria-label="Rente">${sidebar(k, hist || [], pos, mx, cur.datum, soort)}</aside><section class="mainp">${mainPanel(soort, ed, items, li || [], { bk, ver, eerder, gemist, gezien, nieuw })}</section></div>`;
   $("#pick").onchange = (e) => (location.hash = `#${soort}/${e.target.value}`);
   $("#nw").onclick = () => (location.hash = `#${soort}/${list[idx + 1].datum}`);
   $("#nx").onclick = () => (location.hash = `#${soort}/${list[idx - 1].datum}`);
@@ -249,8 +246,16 @@ function filterLabels() {
   });
 }
 
-function sidebar(k, hist, pos, heeftPel) {
-  if (!k) return `<div class="sh">Rente</div><div class="small">Geen kerncijfers voor deze dag.</div>`;
+// Rentewijzigingen in één regel; het hele stuk staat op het tabblad Rentes
+function renteLink(mx, datum, soort) {
+  const m = matrix(mx);
+  const wat = m ? `<b>${m.n} verstrekker${m.n === 1 ? "" : "s"}</b>${m.n ? `: ${m.samen}` : " gewijzigd"}<span class="small"> · t.o.v. ${esc(dm(mx.van))}</span>` : `<span class="small">Nog geen tariefmetingen voor deze datum.</span>`;
+  return `<a class="rlink" href="#rentes/${esc(datum)}"><span class="rl-t">${soort === "week" ? "Rente deze week" : "Rentewijzigingen"}</span><span class="rl-w">${wat}</span><span class="rl-n">Peloton, wijzigingen en grafieken →</span></a>`;
+}
+
+function sidebar(k, hist, pos, mx, datum, soort) {
+  const rl = renteLink(mx, datum, soort);
+  if (!k) return `<div class="sh">Rente</div>${rl}<div class="small">Geen kerncijfers voor deze dag.</div>`;
   const p = hist.find((r) => r.datum <= iso(new Date(dObj(k.datum).getTime() - 7 * 864e5)));
   const rD = p && p.rente10_ltv100 != null && k.rente10_ltv100 != null ? bp(k.rente10_ltv100 - p.rente10_ltv100) : null;
   const sD = p && p.swap10 != null && k.swap10 != null ? bp(k.swap10 - p.swap10) : null;
@@ -279,13 +284,12 @@ function sidebar(k, hist, pos, heeftPel) {
     duid = `<div class="duid${mD <= -5 ? " neg" : mD >= 5 ? " pos" : ""}"><b>Week:</b> swap ${sg(sD)}, rente ${sg(rD)} bp → <b>${oordeel}</b> (${sg(mD)} bp)</div>`;
   }
   const kline = `Rente ${pc(k.rente10_ltv100)}%${rD ? ` <span class="${rD < 0 ? "down" : "up"}">${rD < 0 ? "▼" : "▲"}${Math.abs(rD)}</span>` : ""} · Swap ${pc(k.swap10)}%${sD ? ` <span class="${sD < 0 ? "down" : "up"}">${sD < 0 ? "▼" : "▲"}${Math.abs(sD)}</span>` : ""} · Marge ${marge ?? "n.b."} bp`;
-  let h = `<div class="sh hide-m">Rente</div>${duid}<details class="more"${mobiel() ? "" : " open"}><summary><span class="kline">${kline}</span><span class="sr"> Toon kerncijfers, positie en top 5</span></summary><div class="kpis">`
+  let h = `<div class="sh hide-m">Rente</div>${duid}${rl}<details class="more"${smal() ? "" : " open"}><summary><span class="kline">${kline}</span><span class="sr"> Toon kerncijfers, positie en top 5</span></summary><div class="kpis">`
     + kpi("Hypotheekrente 10j (100% LTV)", pc(k.rente10_ltv100) + "%", dl(rD), "gem. 5 laagste tarieven", false, `Gemiddelde van de 5 laagste tarieven 10 jaar vast bij 100% LTV (Moneywise, stand ${dm(k.rente_peil)}).`)
     + kpi("Swaprente 10j", pc(k.swap10) + "%", dl(sD), "", false, `10-jaars euroswap, slot ${dm(k.swap_slot)} (BlueGamma).`)
     + kpi("Rentemarge", marge != null ? marge + " bp" : "n.b.", dl(mD), mX, mWarn, "Hypotheekrente min swaprente. De band is het laagste en hoogste niveau van de laatste 30 noteringen.")
     + `</div>` + positie(pos)
-    // Met het Peloton bovenaan is de top 5 daar te zien; zonder tarieven (vóór 23-11) blijft de lijst van de run staan
-    + (heeftPel ? "" : `<div class="sh">Top 5 laagste tarieven · 10j</div><div class="t5">${t5("Met NHG", k.top5_nhg)}${t5("100% LTV", k.top5_ltv)}</div>`);
+    + `<div class="sh">Top 5 laagste tarieven · 10j</div><div class="t5">${t5("Met NHG", k.top5_nhg)}${t5("100% LTV", k.top5_ltv)}</div>`;
   const c = k.curve;
   if (c && c.nu) {
     const cell = (a, i) => (a ? pc(a[i]) : "n.b.");
@@ -325,7 +329,7 @@ function groupBy(arr, key) {
 }
 
 // Rentewijzigingen als matrix: verstrekker × scenario, stap in bp
-function matrix(mx, open = !mobiel()) {
+function matrix(mx) {
   const rows = (mx && mx.rijen) || [];
   if (!rows.length) return null;
   const by = new Map();
@@ -345,9 +349,8 @@ function matrix(mx, open = !mobiel()) {
   const cell = (x, p) => { const r = x.c[p]; if (!r) return `<td class="na">–</td>`; return `<td title="${esc(`${x.naam} ${PAG[p]}: ${pc(r.tarief)}%`)}">${r.stap ? stapHtml(r.stap) : `<span class="flat">·</span>`}</td>`; };
   const tr = (x, cls) => `<tr class="${x.soort || ""}${cls ? " " + cls : ""}"><th scope="row" class="${nameCls(x.naam)}">${esc(x.naam)}</th>${PAGS.map((p) => cell(x, p)).join("")}</tr>`;
   const body = moved.map((x) => tr(x)).join("") + (still.length ? `<tr class="kop"><td colspan="5">Eigen en gevolgde labels zonder wijziging</td></tr>` + still.map((x) => tr(x, "still")).join("") : "");
-  return { n: moved.length, html: `<details class="mx"${open ? " open" : ""}><summary><b>${moved.length} verstrekker${moved.length === 1 ? "" : "s"}</b>: ${samen}<span class="small"> · t.o.v. ${dm(mx.van)}</span></summary>
-    <table class="mtx"><tr><th></th>${PAGS.map((p) => `<th>${PAG[p].replace(" ", "<br>")}</th>`).join("")}</tr>${body}</table>
-    <div class="small">Stap in basispunten in het laagste reguliere tarief per verstrekker (Moneywise), stand ${dm(mx.tot)} tegen ${dm(mx.van)}.</div></details>` };
+  return { n: moved.length, samen, kop: `<b>${moved.length} verstrekker${moved.length === 1 ? "" : "s"}</b>: ${samen}<span class="small"> · t.o.v. ${dm(mx.van)}</span>`, tabel: `<table class="mtx"><tr><th></th>${PAGS.map((p) => `<th>${PAG[p].replace(" ", "<br>")}</th>`).join("")}</tr>${body}</table>
+    <div class="small">Stap in basispunten in het laagste reguliere tarief per verstrekker (Moneywise), stand ${dm(mx.tot)} tegen ${dm(mx.van)}.</div>` };
 }
 
 function mainPanel(soort, ed, items, li, x) {
@@ -377,15 +380,6 @@ function mainPanel(soort, ed, items, li, x) {
   if (ag.length) tr += `<div class="sg">Komende data</div>` + ag.map((a) => item({ lead: `${esc(a.datum)} · ${esc(a.instantie)}`, text: a.tekst, m: meta(pills(a.labels)), labels: a.labels })).join("");
   if (!tr && soort === "week") tr = item({ text: "Geen relevante toezicht- of beleidsberichten in deze periode." });
   out.push(block("Toezicht &amp; beleid", tr, toez.length || null));
-  // Rente: matrix uit de tarieven; zonder tarieven (vóór 23-11) de tekstlijst van de run
-  const rw = ed.rente_wijzigingen || [];
-  const gk = golvenHtml(x.golf, { compact: true });
-  const m = matrix(x.mx, !gk && !mobiel());
-  let rr = (gk ? `<div class="item" id="golfDag"><div class="gk-t"><b>Wie beweegt eerst</b> · ${esc(PAG[x.pelPag] || "")} · laatste 14 dagen</div>${gk}</div>` : "")
-    + (m ? `<div class="item">${m.html}</div>` : (rw.map((r) => item({ lead: `<span class="${nameCls(r.verstrekker)}">${esc(r.verstrekker)}</span>` + arrow(r.richting), text: r.tekst, m: meta(esc(r.datum)) })).join("") || item({ text: "Geen rentewijzigingen gevonden." })));
-  const vz = ed.vooruitzicht;
-  if (vz && vz.tekst) rr += item({ text: vz.tekst, m: meta(vz.bron ? src(vz.bron[0], vz.bron[1]) : "") });
-  out.push(block(soort === "week" ? "Rente deze week" : "Rentewijzigingen", rr, m ? m.n : rw.length, "rente"));
   const vb = ed.vooruitblik || [];
   out.push(block("Vooruitblik volgende week", vb.map((v) => item({ lead: esc(v.datum), text: v.tekst, m: meta(pills(v.labels)), labels: v.labels })).join(""), vb.length));
   // Eerder: topberichten van de vorige dagedities
@@ -413,19 +407,15 @@ const TERUG = { 1: "de vorige dag", 7: "een week eerder", 30: "30 dagen eerder" 
 const rustig = () => window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let PEL = null; // { p, datum } van het getoonde peloton, voor opnieuw tekenen bij een andere breedte
 
-function pelotonKader(p, pag, terug) {
-  const lab = (p.rijen || []).filter((r) => r.label === "eigen");
-  const samen = lab.map((r) => `${esc(r.naam)} <b>${r.rang}</b>`).join(" · ");
-  return `<details class="pel" id="pel"${mobiel() ? "" : " open"}>
-    <summary><b>Peloton ${esc(PAG[pag])}</b><span class="small"> plek van de eigen labels: </span>${samen}</summary>
+function pelotonKader(p, terug) {
+  return `<section class="pel" id="pel" aria-label="Peloton">
     <div class="pel-kop">
       <div class="pel-t"><b>Peloton</b> <span class="small">laagste reguliere tarief per aanbieder op Moneywise</span></div>
-      <div class="seg" role="group" aria-label="Scenario">${PAGS.map((x) => `<button type="button" data-pag="${x}" aria-pressed="${x === pag}">${PAG[x]}</button>`).join("")}</div>
       <label class="small pel-cmp">vergelijk met <select id="pelTerug">${[1, 7, 30].map((n) => `<option value="${n}"${n === terug ? " selected" : ""}>${TERUG[n]}</option>`).join("")}</select></label>
       <button type="button" class="btn ghost pel-play" id="pelPlay" aria-label="Speel de beweging opnieuw af">▶ Afspelen</button>
     </div>
     <div id="pelBody">${pelotonBody(p, terug)}</div>
-  </details>`;
+  </section>`;
 }
 
 function pelotonBody(p, terug) {
@@ -534,31 +524,25 @@ function pelotonTeken(p, animeer) {
   });
 }
 
-function pelotonStart(p, datum, my) {
+// onPag wordt aangeroepen als het scenario verandert (de rest van het tabblad Rentes volgt)
+function pelotonStart(p, datum, my, onPag) {
   PEL = { p, datum };
   const pel = document.getElementById("pel");
   if (!pel) return;
-  let getekend = false;
-  const teken = (anim) => { if (pel.open) { pelotonTeken(PEL.p, anim); getekend = true; } };
-  pel.addEventListener("toggle", () => { if (pel.open && !getekend) teken(true); });
-  teken(true);
+  pelotonTeken(PEL.p, true);
+  const knoppen = main.querySelectorAll(".seg [data-pag]");
   const laad = async (anim) => {
     const pag = pref.get("pelPagina", "nhg_10"), terug = pref.get("pelTerug", 7);
-    pel.querySelectorAll(".seg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pag === pag));
+    knoppen.forEach((b) => b.setAttribute("aria-pressed", b.dataset.pag === pag));
     $("#pelBody").style.opacity = ".5";
-    const [{ data: np }, { data: ng }] = await Promise.all([
-      safe(sb.rpc("peloton", { p_datum: datum, p_pagina: pag, p_terug: terug })),
-      safe(sb.rpc("tarief_golven", { p_tot: datum, p_dagen: 14, p_pagina: pag })),
-    ]);
+    const { data: np } = await safe(sb.rpc("peloton", { p_datum: datum, p_pagina: pag, p_terug: terug }));
     if (my !== rid) return;
     PEL = { p: np, datum };
     $("#pelBody").style.opacity = "";
     $("#pelBody").innerHTML = pelotonBody(np, terug);
     pelotonTeken(np, anim);
-    const gd = document.getElementById("golfDag");
-    if (gd) { const h = golvenHtml(ng, { compact: true }); gd.innerHTML = `<div class="gk-t"><b>Wie beweegt eerst</b> · ${esc(PAG[pag])} · laatste 14 dagen</div>${h || `<div class="small">Geen tarieven voor dit scenario.</div>`}`; }
   };
-  pel.querySelectorAll(".seg button").forEach((b) => (b.onclick = () => { pref.set("pelPagina", b.dataset.pag); laad(true); }));
+  knoppen.forEach((b) => (b.onclick = () => { pref.set("pelPagina", b.dataset.pag); laad(true); if (onPag) onPag(b.dataset.pag); }));
   $("#pelTerug").onchange = (e) => { pref.set("pelTerug", +e.target.value); laad(true); };
   $("#pelPlay").onclick = () => pelotonTeken(PEL.p, true);
   pel.addEventListener("click", (e) => {
@@ -1262,7 +1246,7 @@ function liSide(groups, posts, n, last) {
     return `<div class="la${a.soort === "bedrijf" ? " co" : ""}">${nm}${warn}${a.functie ? `<div class="small">${esc(a.functie)}</div>` : ""}${note}${a.laatste_post ? `<div class="small">laatste post ${esc(dm(a.laatste_post))}</div>` : ""}</div>`;
   }).join("") + `</div>`).join("");
   return `<div class="sh">Activiteit ${n ? `${n} dagen` : "totaal"}</div>${bars || `<div class="small">Geen posts in deze periode.</div>`}`
-    + `<details class="more"${mobiel() ? "" : " open"}><summary>Volglijst (${groups.reduce((t, [, a]) => t + a.length, 0)} accounts)</summary>`
+    + `<details class="more"${smal() ? "" : " open"}><summary>Volglijst (${groups.reduce((t, [, a]) => t + a.length, 0)} accounts)</summary>`
     + `<div class="sh">Volglijst</div><div class="small" style="margin-bottom:6px">${groups.reduce((t, [, a]) => t + a.length, 0)} accounts. Een <span class="warn">!</span> is een signaal om te controleren (bijv. een mogelijke functiewissel); beweeg erover voor uitleg.</div>${vl}`
     + (last ? `<div class="sh">Laatste run</div><div class="small">${esc(dmy(last.datum))}: ${last.toegevoegd} nieuw, ${last.overgeslagen} overgeslagen.</div>` : "")
     + `</details>`;
@@ -1343,31 +1327,86 @@ async function archiefView() {
   run();
 }
 
-// ---------- grafieken
+// ---------- Rentes: peloton, rentewijzigingen, wie beweegt eerst en de grafieken (sinds 7-12-2026 één tabblad)
 const CH = {}; let chSeq = 0; // per grafiek: schaalfuncties en data voor de hover
 const KLEUR = ["#4F46E5", "#16A34A", "#D97706", "#0EA5E9", "#DB2777", "#64748B", "#7C3AED", "#B45309"];
-async function grafiekenView() {
+
+// Rentewijzigingen: matrix uit de tarieven; zonder tarieven (vóór 23-11) de tekstlijst van de run. Plus het laatste vooruitzicht.
+function renteBlok(mx, soort, eds, datum) {
+  const m = matrix(mx);
+  const keuze = `<label class="small mx-cmp">vergelijk met <select id="mxSoort">${[["dag", "de vorige stand"], ["week", "een week eerder"]].map(([v, t]) => `<option value="${v}"${v === soort ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
+  let body;
+  if (m) body = `<div class="item"><div class="mx-kop"><span>${m.kop}</span>${keuze}</div>${m.tabel}</div>`;
+  else {
+    const dagEd = (eds || []).find((e) => e.soort === "dag" && e.datum === datum);
+    const rw = (dagEd && dagEd.rente_wijzigingen) || [];
+    body = `<div class="item"><div class="mx-kop"><span class="small">Geen tariefmetingen om mee te vergelijken${rw.length ? "; hieronder de wijzigingen uit het dagoverzicht" : ""}.</span>${keuze}</div></div>`
+      + rw.map((r) => item({ lead: `<span class="${nameCls(r.verstrekker)}">${esc(r.verstrekker)}</span>` + arrow(r.richting), text: r.tekst, m: meta(esc(r.datum)) })).join("")
+      || "";
+  }
+  const vzEd = (eds || []).find((e) => e.vooruitzicht && e.vooruitzicht.tekst);
+  if (vzEd) {
+    const vz = vzEd.vooruitzicht;
+    body += item({ text: vz.tekst, m: meta(vz.bron ? src(vz.bron[0], vz.bron[1]) : "", vzEd.datum !== datum ? `uit het ${vzEd.soort === "week" ? "weekoverzicht" : "dagoverzicht"} van ${esc(kort(vzEd.datum))}` : "") });
+  }
+  return `<div class="bh">Rentewijzigingen${m ? `<span class="badge">${m.n}</span>` : ""}</div>${body}`;
+}
+
+async function rentesView(arg) {
   const my = rid;
-  $("#kicker").textContent = "Grafieken"; $("#sub").innerHTML = ""; loading();
-  const [{ data, error }] = await Promise.all([
+  $("#kicker").textContent = "Rentes"; loading();
+  const vandaag = dagVan(Date.now());
+  const datum = /^\d{4}-\d{2}-\d{2}$/.test(arg || "") ? arg : vandaag;
+  const pag = pref.get("pelPagina", "nhg_10"), terug = pref.get("pelTerug", 7), mxS = pref.get("mxSoort", "dag");
+  const [{ data: list }, { data: pel }, { data: mx }, { data: eds }, { data, error }] = await Promise.all([
+    safe(editionList("dag")),
+    safe(sb.rpc("peloton", { p_datum: datum, p_pagina: pag, p_terug: terug })),
+    safe(sb.rpc("rente_matrix", { p_datum: datum, p_soort: mxS })),
+    safe(sb.from("editions").select("datum,soort,vooruitzicht,rente_wijzigingen").lte("datum", datum).order("datum", { ascending: false }).limit(10)),
     sb.from("kerncijfers").select("datum,rente10_ltv100,swap10,marge_bp,top5_nhg,verouderd").order("datum"),
     eigenLabels(),
   ]);
   if (my !== rid) return;
   if (error) return fail(error);
-  if (!data.length) { main.innerHTML = `<div class="empty">Nog geen kerncijfers in de database.</div>`; return; }
-  const pagKeuze = pref.get("grafiekPagina", "nhg_10");
-  main.innerHTML = `<div class="bar"><select id="rng" aria-label="Periode"><option value="30">Laatste 30 dagen</option><option value="90" selected>Laatste 90 dagen</option><option value="365">Laatste jaar</option><option value="0">Alles</option></select></div>
-    <div class="wrap"><div class="chart wide golfbox" id="golfbox"><h3>Wie beweegt eerst</h3>
-      <div class="tctl"><select id="gpag" aria-label="Scenario">${PAGS.map((p) => `<option value="${p}" ${p === pref.get("pelPagina", "nhg_10") ? "selected" : ""}>${PAG[p]}</option>`).join("")}</select>
-      <select id="gdag" aria-label="Periode"><option value="14">Laatste 14 dagen</option><option value="30" selected>Laatste 30 dagen</option><option value="60">Laatste 60 dagen</option></select>
-      <span class="small">Tariefstap per aanbieder per dag; voorlopers boven, swap erboven.</span></div><div id="golfg"><div class="small">Laden…</div></div></div>
-    <div class="charts" id="ch"></div>
-    <div class="chart wide" id="tarbox"><h3>Tarief per aanbieder</h3>
-      <div class="tctl"><select id="tpag" aria-label="Scenario">${PAGS.map((p) => `<option value="${p}" ${p === pagKeuze ? "selected" : ""}>${PAG[p]}</option>`).join("")}</select><span class="small" id="tinfo"></span></div>
-      <div id="tnames" class="tnames" role="group" aria-label="Aanbieders"></div><div id="tchart"></div></div></div>`;
+  $("#sub").innerHTML = `<span class="kort">${esc(kort(datum))}</span><span class="lang">stand ${esc(lang(datum))}</span>`;
+  // Datumkeuze: vandaag plus de datums van de dagoverzichten (tarieven worden ook in het weekend gemeten)
+  const datums = [...new Set([vandaag, datum, ...(list || []).map((x) => x.datum)])].sort().reverse();
+  const idx = datums.indexOf(datum);
+  main.innerHTML = `<div class="bar rbar">
+      <button class="btn ghost nav" id="nw" ${idx + 1 >= datums.length ? "disabled" : ""} aria-label="Eerdere datum"><span aria-hidden="true">←</span><span class="lt"> Eerder</span></button>
+      <select id="rDat" aria-label="Kies datum">${datums.map((d) => `<option value="${d}"${d === datum ? " selected" : ""}>${esc(d === vandaag ? `vandaag, ${lang(d)}` : lang(d))}</option>`).join("")}</select>
+      <button class="btn ghost nav" id="nx" ${idx <= 0 ? "disabled" : ""} aria-label="Latere datum"><span class="lt">Later </span><span aria-hidden="true">→</span></button>
+      <span class="grow"></span>
+      <span class="rbar-s"><span class="small rbar-l">Scenario</span><div class="seg" role="group" aria-label="Scenario voor peloton, wie beweegt eerst en tarief per aanbieder">${PAGS.map((x) => `<button type="button" data-pag="${x}" aria-pressed="${x === pag}">${PAG[x]}</button>`).join("")}</div></span>
+    </div>
+    ${pelotonKader(pel, terug)}
+    <div class="wrap">
+      <div class="block rente" id="rwBlok">${renteBlok(mx, mxS, eds, datum)}</div>
+      <div class="chart wide golfbox" id="golfbox"><h3>Wie beweegt eerst</h3>
+        <div class="tctl"><select id="gdag" aria-label="Periode">${[14, 30, 60].map((n) => `<option value="${n}"${n === pref.get("golfDagen", 30) ? " selected" : ""}>Laatste ${n} dagen</option>`).join("")}</select>
+        <span class="small">Tariefstap per aanbieder per dag in het gekozen scenario; voorlopers boven, swap erboven.</span></div><div id="golfg"><div class="small">Laden…</div></div></div>
+      <div class="rkop"><h3>Kerncijfers</h3><select id="rng" aria-label="Periode"><option value="30">Laatste 30 dagen</option><option value="90" selected>Laatste 90 dagen</option><option value="365">Laatste jaar</option><option value="0">Alles</option></select></div>
+      <div class="charts" id="ch">${data.length ? "" : `<div class="small">Nog geen kerncijfers in de database.</div>`}</div>
+      <div class="chart wide" id="tarbox"><h3>Tarief per aanbieder</h3>
+        <div class="tctl"><span class="small" id="tinfo"></span></div>
+        <div id="tnames" class="tnames" role="group" aria-label="Aanbieders"></div><div id="tchart"></div></div>
+    </div>`;
+  $("#rDat").onchange = (e) => (location.hash = `#rentes/${e.target.value}`);
+  $("#nw").onclick = () => (location.hash = `#rentes/${datums[idx + 1]}`);
+  $("#nx").onclick = () => (location.hash = `#rentes/${datums[idx - 1]}`);
+  const mxSel = () => {
+    const s = $("#mxSoort"); if (!s) return;
+    s.onchange = async () => {
+      pref.set("mxSoort", s.value);
+      const { data: nm } = await safe(sb.rpc("rente_matrix", { p_datum: datum, p_soort: s.value }));
+      if (my !== rid) return;
+      $("#rwBlok").innerHTML = renteBlok(nm, s.value, eds, datum); mxSel();
+    };
+  };
+  mxSel();
   const ch = $("#ch");
   const draw = () => {
+    if (!data.length) return;
     for (const k in CH) if (!k.startsWith("t")) delete CH[k];
     const n = +$("#rng").value;
     const cut = n ? iso(new Date(Date.now() - n * 864e5)) : "";
@@ -1403,7 +1442,7 @@ async function grafiekenView() {
     $("#tinfo").textContent = tdata.length ? `Laagste reguliere tarief per aanbieder (Moneywise), ${dm(tdata[0].datum)} t/m ${dm(tdata[tdata.length - 1].datum)}.` : "";
   };
   const tload = async () => {
-    const p = $("#tpag").value; pref.set("grafiekPagina", p);
+    const p = pref.get("pelPagina", "nhg_10");
     $("#tchart").innerHTML = `<div class="small">Laden…</div>`;
     const { data: td, error: te } = await safe(sb.from("tarief_dag").select("datum,naam,tarief").eq("pagina", p).order("datum").limit(2000));
     if (my !== rid) return;
@@ -1440,14 +1479,15 @@ async function grafiekenView() {
   wrap.onpointermove = move; wrap.onpointerdown = move;
   wrap.onpointerleave = () => wrap.querySelectorAll(".chart[data-c]").forEach(hide);
   $("#rng").onchange = draw; draw();
-  $("#tpag").onchange = () => { tsel = null; tload(); };
   const gload = async () => {
     $("#golfg").innerHTML = `<div class="small">Laden…</div>`;
-    const { data: gd } = await safe(sb.rpc("tarief_golven", { p_tot: dagVan(Date.now()), p_dagen: +$("#gdag").value, p_pagina: $("#gpag").value }));
+    const { data: gd } = await safe(sb.rpc("tarief_golven", { p_tot: datum, p_dagen: +$("#gdag").value, p_pagina: pref.get("pelPagina", "nhg_10") }));
     if (my !== rid) return;
-    $("#golfg").innerHTML = golvenHtml(gd) || `<div class="small">Nog geen tariefreeks beschikbaar.</div>`;
+    $("#golfg").innerHTML = golvenHtml(gd) || `<div class="small">Nog geen tariefreeks voor dit scenario.</div>`;
   };
-  $("#gpag").onchange = gload; $("#gdag").onchange = gload;
+  $("#gdag").onchange = () => { pref.set("golfDagen", +$("#gdag").value); gload(); };
+  // Eén scenariokeuze voor het hele tabblad
+  pelotonStart(pel, datum, my, () => { gload(); tsel = null; tload(); });
   gload();
   tload();
 }

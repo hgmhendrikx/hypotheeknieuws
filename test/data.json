@@ -11308,6 +11308,565 @@
       }
      ]
     },
+    "2026-12-01|week": {
+     "van": "2026-11-24",
+     "tot": "2026-12-01",
+     "rijen": [
+      {
+       "naam": "Aanbieder A",
+       "pagina": "ltv100_10",
+       "tarief": 4.53,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "ltv100_10",
+       "tarief": 4.3,
+       "stap": -14,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "ltv100_10",
+       "tarief": 4.42,
+       "stap": -9,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "ltv100_10",
+       "tarief": 4.34,
+       "stap": -9,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "ltv100_10",
+       "tarief": 4.52,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "ltv100_10",
+       "tarief": 4.39,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "ltv100_10",
+       "tarief": 4.33,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "ltv100_10",
+       "tarief": 4.48,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "ltv100_10",
+       "tarief": 4.66,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "ltv100_10",
+       "tarief": 4.39,
+       "stap": -5,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "ltv100_10",
+       "tarief": 4.44,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "ltv100_10",
+       "tarief": 4.56,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "ltv100_10",
+       "tarief": 4.75,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "ltv100_10",
+       "tarief": 4.56,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "ltv100_10",
+       "tarief": 4.54,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "ltv100_10",
+       "tarief": 4.38,
+       "stap": 0,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "ltv100_10",
+       "tarief": 4.63,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "ltv100_10",
+       "tarief": 4.45,
+       "stap": -3,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "ltv100_10",
+       "tarief": 4.32,
+       "stap": -9,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "ltv100_10",
+       "tarief": 4.57,
+       "stap": -2,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_10",
+       "tarief": 4.23,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_10",
+       "tarief": 4.0,
+       "stap": -14,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_10",
+       "tarief": 4.12,
+       "stap": -9,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_10",
+       "tarief": 4.04,
+       "stap": -9,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_10",
+       "tarief": 4.22,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_10",
+       "tarief": 4.09,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_10",
+       "tarief": 4.03,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_10",
+       "tarief": 4.18,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_10",
+       "tarief": 4.36,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_10",
+       "tarief": 4.09,
+       "stap": -5,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_10",
+       "tarief": 4.14,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_10",
+       "tarief": 4.26,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_10",
+       "tarief": 4.45,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_10",
+       "tarief": 4.26,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_10",
+       "tarief": 4.24,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_10",
+       "tarief": 4.08,
+       "stap": 0,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_10",
+       "tarief": 4.33,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "nhg_10",
+       "tarief": 4.15,
+       "stap": -3,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_10",
+       "tarief": 4.02,
+       "stap": -9,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_10",
+       "tarief": 4.27,
+       "stap": -2,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_20",
+       "tarief": 4.41,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_20",
+       "tarief": 4.18,
+       "stap": -14,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_20",
+       "tarief": 4.3,
+       "stap": -9,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_20",
+       "tarief": 4.22,
+       "stap": -9,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_20",
+       "tarief": 4.4,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_20",
+       "tarief": 4.27,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_20",
+       "tarief": 4.21,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_20",
+       "tarief": 4.36,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_20",
+       "tarief": 4.54,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_20",
+       "tarief": 4.27,
+       "stap": -5,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_20",
+       "tarief": 4.32,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_20",
+       "tarief": 4.44,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_20",
+       "tarief": 4.63,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_20",
+       "tarief": 4.44,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_20",
+       "tarief": 4.42,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_20",
+       "tarief": 4.26,
+       "stap": 0,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_20",
+       "tarief": 4.51,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_20",
+       "tarief": 4.2,
+       "stap": -9,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_20",
+       "tarief": 4.45,
+       "stap": -2,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_5",
+       "tarief": 4.18,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_5",
+       "tarief": 3.95,
+       "stap": -14,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_5",
+       "tarief": 4.07,
+       "stap": -9,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_5",
+       "tarief": 3.99,
+       "stap": -9,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_5",
+       "tarief": 4.17,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_5",
+       "tarief": 4.04,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_5",
+       "tarief": 3.98,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_5",
+       "tarief": 4.13,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_5",
+       "tarief": 4.31,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_5",
+       "tarief": 4.04,
+       "stap": -5,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_5",
+       "tarief": 4.09,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_5",
+       "tarief": 4.21,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_5",
+       "tarief": 4.4,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_5",
+       "tarief": 4.21,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_5",
+       "tarief": 4.19,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_5",
+       "tarief": 4.03,
+       "stap": 0,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_5",
+       "tarief": 4.28,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "nhg_5",
+       "tarief": 4.1,
+       "stap": -3,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_5",
+       "tarief": 3.97,
+       "stap": -9,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_5",
+       "tarief": 4.22,
+       "stap": -2,
+       "soort": "volgen"
+      }
+     ]
+    },
     "2026-12-02|dag": {
      "van": "2026-12-01",
      "tot": "2026-12-02",
@@ -11863,6 +12422,565 @@
        "pagina": "nhg_5",
        "tarief": 4.22,
        "stap": 0,
+       "soort": "volgen"
+      }
+     ]
+    },
+    "2026-12-02|week": {
+     "van": "2026-11-25",
+     "tot": "2026-12-02",
+     "rijen": [
+      {
+       "naam": "Aanbieder A",
+       "pagina": "ltv100_10",
+       "tarief": 4.53,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "ltv100_10",
+       "tarief": 4.3,
+       "stap": -14,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "ltv100_10",
+       "tarief": 4.42,
+       "stap": -11,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "ltv100_10",
+       "tarief": 4.31,
+       "stap": -12,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "ltv100_10",
+       "tarief": 4.54,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "ltv100_10",
+       "tarief": 4.39,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "ltv100_10",
+       "tarief": 4.33,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "ltv100_10",
+       "tarief": 4.44,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "ltv100_10",
+       "tarief": 4.62,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "ltv100_10",
+       "tarief": 4.41,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "ltv100_10",
+       "tarief": 4.44,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "ltv100_10",
+       "tarief": 4.58,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "ltv100_10",
+       "tarief": 4.75,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "ltv100_10",
+       "tarief": 4.56,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "ltv100_10",
+       "tarief": 4.54,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "ltv100_10",
+       "tarief": 4.33,
+       "stap": -5,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "ltv100_10",
+       "tarief": 4.63,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "ltv100_10",
+       "tarief": 4.45,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "ltv100_10",
+       "tarief": 4.29,
+       "stap": -12,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "ltv100_10",
+       "tarief": 4.57,
+       "stap": -2,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_10",
+       "tarief": 4.23,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_10",
+       "tarief": 4.0,
+       "stap": -14,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_10",
+       "tarief": 4.12,
+       "stap": -11,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_10",
+       "tarief": 4.01,
+       "stap": -12,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_10",
+       "tarief": 4.24,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_10",
+       "tarief": 4.09,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_10",
+       "tarief": 4.03,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_10",
+       "tarief": 4.14,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_10",
+       "tarief": 4.32,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_10",
+       "tarief": 4.11,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_10",
+       "tarief": 4.14,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_10",
+       "tarief": 4.28,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_10",
+       "tarief": 4.45,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_10",
+       "tarief": 4.26,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_10",
+       "tarief": 4.24,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_10",
+       "tarief": 4.03,
+       "stap": -5,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_10",
+       "tarief": 4.33,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "nhg_10",
+       "tarief": 4.15,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_10",
+       "tarief": 3.99,
+       "stap": -12,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_10",
+       "tarief": 4.27,
+       "stap": -2,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_20",
+       "tarief": 4.41,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_20",
+       "tarief": 4.18,
+       "stap": -14,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_20",
+       "tarief": 4.3,
+       "stap": -11,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_20",
+       "tarief": 4.19,
+       "stap": -12,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_20",
+       "tarief": 4.42,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_20",
+       "tarief": 4.27,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_20",
+       "tarief": 4.21,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_20",
+       "tarief": 4.32,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_20",
+       "tarief": 4.5,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_20",
+       "tarief": 4.29,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_20",
+       "tarief": 4.32,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_20",
+       "tarief": 4.46,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_20",
+       "tarief": 4.63,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_20",
+       "tarief": 4.44,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_20",
+       "tarief": 4.42,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_20",
+       "tarief": 4.21,
+       "stap": -5,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_20",
+       "tarief": 4.51,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_20",
+       "tarief": 4.17,
+       "stap": -12,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_20",
+       "tarief": 4.45,
+       "stap": -2,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_5",
+       "tarief": 4.18,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_5",
+       "tarief": 3.95,
+       "stap": -14,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_5",
+       "tarief": 4.07,
+       "stap": -11,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_5",
+       "tarief": 3.96,
+       "stap": -12,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_5",
+       "tarief": 4.19,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_5",
+       "tarief": 4.04,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_5",
+       "tarief": 3.98,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_5",
+       "tarief": 4.09,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_5",
+       "tarief": 4.27,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_5",
+       "tarief": 4.06,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_5",
+       "tarief": 4.09,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_5",
+       "tarief": 4.23,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_5",
+       "tarief": 4.4,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_5",
+       "tarief": 4.21,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_5",
+       "tarief": 4.19,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_5",
+       "tarief": 3.98,
+       "stap": -5,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_5",
+       "tarief": 4.28,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "nhg_5",
+       "tarief": 4.1,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_5",
+       "tarief": 3.94,
+       "stap": -12,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_5",
+       "tarief": 4.22,
+       "stap": -2,
        "soort": "volgen"
       }
      ]
@@ -12426,6 +13544,565 @@
       }
      ]
     },
+    "2026-12-03|week": {
+     "van": "2026-11-26",
+     "tot": "2026-12-03",
+     "rijen": [
+      {
+       "naam": "Aanbieder A",
+       "pagina": "ltv100_10",
+       "tarief": 4.53,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "ltv100_10",
+       "tarief": 4.3,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "ltv100_10",
+       "tarief": 4.39,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "ltv100_10",
+       "tarief": 4.27,
+       "stap": -12,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "ltv100_10",
+       "tarief": 4.54,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "ltv100_10",
+       "tarief": 4.39,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "ltv100_10",
+       "tarief": 4.33,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "ltv100_10",
+       "tarief": 4.44,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "ltv100_10",
+       "tarief": 4.59,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "ltv100_10",
+       "tarief": 4.41,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "ltv100_10",
+       "tarief": 4.44,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "ltv100_10",
+       "tarief": 4.58,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "ltv100_10",
+       "tarief": 4.75,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "ltv100_10",
+       "tarief": 4.56,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "ltv100_10",
+       "tarief": 4.54,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "ltv100_10",
+       "tarief": 4.29,
+       "stap": -9,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "ltv100_10",
+       "tarief": 4.63,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "ltv100_10",
+       "tarief": 4.4,
+       "stap": -5,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "ltv100_10",
+       "tarief": 4.29,
+       "stap": -12,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "ltv100_10",
+       "tarief": 4.57,
+       "stap": -2,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_10",
+       "tarief": 4.23,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_10",
+       "tarief": 4.0,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_10",
+       "tarief": 4.09,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_10",
+       "tarief": 3.97,
+       "stap": -12,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_10",
+       "tarief": 4.24,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_10",
+       "tarief": 4.09,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_10",
+       "tarief": 4.03,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_10",
+       "tarief": 4.14,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_10",
+       "tarief": 4.29,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_10",
+       "tarief": 4.11,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_10",
+       "tarief": 4.14,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_10",
+       "tarief": 4.28,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_10",
+       "tarief": 4.45,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_10",
+       "tarief": 4.26,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_10",
+       "tarief": 4.24,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_10",
+       "tarief": 3.99,
+       "stap": -9,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_10",
+       "tarief": 4.33,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "nhg_10",
+       "tarief": 4.1,
+       "stap": -5,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_10",
+       "tarief": 3.99,
+       "stap": -12,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_10",
+       "tarief": 4.27,
+       "stap": -2,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_20",
+       "tarief": 4.41,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_20",
+       "tarief": 4.18,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_20",
+       "tarief": 4.27,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_20",
+       "tarief": 4.15,
+       "stap": -12,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_20",
+       "tarief": 4.42,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_20",
+       "tarief": 4.27,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_20",
+       "tarief": 4.21,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_20",
+       "tarief": 4.32,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_20",
+       "tarief": 4.47,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_20",
+       "tarief": 4.29,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_20",
+       "tarief": 4.32,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_20",
+       "tarief": 4.46,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_20",
+       "tarief": 4.63,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_20",
+       "tarief": 4.44,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_20",
+       "tarief": 4.42,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_20",
+       "tarief": 4.17,
+       "stap": -9,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_20",
+       "tarief": 4.51,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_20",
+       "tarief": 4.17,
+       "stap": -12,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_20",
+       "tarief": 4.45,
+       "stap": -2,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_5",
+       "tarief": 4.18,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_5",
+       "tarief": 3.95,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_5",
+       "tarief": 4.04,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_5",
+       "tarief": 3.92,
+       "stap": -12,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_5",
+       "tarief": 4.19,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_5",
+       "tarief": 4.04,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_5",
+       "tarief": 3.98,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_5",
+       "tarief": 4.09,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_5",
+       "tarief": 4.24,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_5",
+       "tarief": 4.06,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_5",
+       "tarief": 4.09,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_5",
+       "tarief": 4.23,
+       "stap": -1,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_5",
+       "tarief": 4.4,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_5",
+       "tarief": 4.21,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_5",
+       "tarief": 4.19,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_5",
+       "tarief": 3.94,
+       "stap": -9,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_5",
+       "tarief": 4.28,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "nhg_5",
+       "tarief": 4.05,
+       "stap": -5,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_5",
+       "tarief": 3.94,
+       "stap": -12,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_5",
+       "tarief": 4.22,
+       "stap": -2,
+       "soort": "volgen"
+      }
+     ]
+    },
     "2026-12-04|dag": {
      "van": "2026-12-03",
      "tot": "2026-12-04",
@@ -12985,565 +14662,6 @@
       }
      ]
     },
-    "2026-11-27|week": {
-     "van": "2026-11-23",
-     "tot": "2026-11-27",
-     "rijen": [
-      {
-       "naam": "Aanbieder A",
-       "pagina": "ltv100_10",
-       "tarief": 4.53,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder B",
-       "pagina": "ltv100_10",
-       "tarief": 4.35,
-       "stap": -7,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder C",
-       "pagina": "ltv100_10",
-       "tarief": 4.45,
-       "stap": -9,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder D",
-       "pagina": "ltv100_10",
-       "tarief": 4.39,
-       "stap": -2,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder E",
-       "pagina": "ltv100_10",
-       "tarief": 4.55,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder F",
-       "pagina": "ltv100_10",
-       "tarief": 4.39,
-       "stap": 2,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder G",
-       "pagina": "ltv100_10",
-       "tarief": 4.33,
-       "stap": -10,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder H",
-       "pagina": "ltv100_10",
-       "tarief": 4.51,
-       "stap": -4,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder I",
-       "pagina": "ltv100_10",
-       "tarief": 4.66,
-       "stap": -3,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder J",
-       "pagina": "ltv100_10",
-       "tarief": 4.39,
-       "stap": -5,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder K",
-       "pagina": "ltv100_10",
-       "tarief": 4.48,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder L",
-       "pagina": "ltv100_10",
-       "tarief": 4.59,
-       "stap": -3,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder M",
-       "pagina": "ltv100_10",
-       "tarief": 4.75,
-       "stap": 2,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder N",
-       "pagina": "ltv100_10",
-       "tarief": 4.56,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder O",
-       "pagina": "ltv100_10",
-       "tarief": 4.54,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Argenta",
-       "pagina": "ltv100_10",
-       "tarief": 4.38,
-       "stap": 0,
-       "soort": "volgen"
-      },
-      {
-       "naam": "Attens",
-       "pagina": "ltv100_10",
-       "tarief": 4.63,
-       "stap": 0,
-       "soort": "eigen"
-      },
-      {
-       "naam": "Centraal Beheer",
-       "pagina": "ltv100_10",
-       "tarief": 4.45,
-       "stap": -6,
-       "soort": "eigen"
-      },
-      {
-       "naam": "Syntrus",
-       "pagina": "ltv100_10",
-       "tarief": 4.41,
-       "stap": 0,
-       "soort": "eigen"
-      },
-      {
-       "naam": "Vista",
-       "pagina": "ltv100_10",
-       "tarief": 4.55,
-       "stap": -4,
-       "soort": "volgen"
-      },
-      {
-       "naam": "Aanbieder A",
-       "pagina": "nhg_10",
-       "tarief": 4.23,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder B",
-       "pagina": "nhg_10",
-       "tarief": 4.05,
-       "stap": -7,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder C",
-       "pagina": "nhg_10",
-       "tarief": 4.15,
-       "stap": -9,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder D",
-       "pagina": "nhg_10",
-       "tarief": 4.09,
-       "stap": -2,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder E",
-       "pagina": "nhg_10",
-       "tarief": 4.25,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder F",
-       "pagina": "nhg_10",
-       "tarief": 4.09,
-       "stap": 2,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder G",
-       "pagina": "nhg_10",
-       "tarief": 4.03,
-       "stap": -10,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder H",
-       "pagina": "nhg_10",
-       "tarief": 4.21,
-       "stap": -4,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder I",
-       "pagina": "nhg_10",
-       "tarief": 4.36,
-       "stap": -3,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder J",
-       "pagina": "nhg_10",
-       "tarief": 4.09,
-       "stap": -5,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder K",
-       "pagina": "nhg_10",
-       "tarief": 4.18,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder L",
-       "pagina": "nhg_10",
-       "tarief": 4.29,
-       "stap": -3,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder M",
-       "pagina": "nhg_10",
-       "tarief": 4.45,
-       "stap": 2,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder N",
-       "pagina": "nhg_10",
-       "tarief": 4.26,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder O",
-       "pagina": "nhg_10",
-       "tarief": 4.24,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Argenta",
-       "pagina": "nhg_10",
-       "tarief": 4.08,
-       "stap": 0,
-       "soort": "volgen"
-      },
-      {
-       "naam": "Attens",
-       "pagina": "nhg_10",
-       "tarief": 4.33,
-       "stap": 0,
-       "soort": "eigen"
-      },
-      {
-       "naam": "Centraal Beheer",
-       "pagina": "nhg_10",
-       "tarief": 4.15,
-       "stap": -6,
-       "soort": "eigen"
-      },
-      {
-       "naam": "Syntrus",
-       "pagina": "nhg_10",
-       "tarief": 4.11,
-       "stap": 0,
-       "soort": "eigen"
-      },
-      {
-       "naam": "Vista",
-       "pagina": "nhg_10",
-       "tarief": 4.25,
-       "stap": -4,
-       "soort": "volgen"
-      },
-      {
-       "naam": "Aanbieder A",
-       "pagina": "nhg_20",
-       "tarief": 4.41,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder B",
-       "pagina": "nhg_20",
-       "tarief": 4.23,
-       "stap": -7,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder C",
-       "pagina": "nhg_20",
-       "tarief": 4.33,
-       "stap": -9,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder D",
-       "pagina": "nhg_20",
-       "tarief": 4.27,
-       "stap": -2,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder E",
-       "pagina": "nhg_20",
-       "tarief": 4.43,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder F",
-       "pagina": "nhg_20",
-       "tarief": 4.27,
-       "stap": 2,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder G",
-       "pagina": "nhg_20",
-       "tarief": 4.21,
-       "stap": -10,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder H",
-       "pagina": "nhg_20",
-       "tarief": 4.39,
-       "stap": -4,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder I",
-       "pagina": "nhg_20",
-       "tarief": 4.54,
-       "stap": -3,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder J",
-       "pagina": "nhg_20",
-       "tarief": 4.27,
-       "stap": -5,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder K",
-       "pagina": "nhg_20",
-       "tarief": 4.36,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder L",
-       "pagina": "nhg_20",
-       "tarief": 4.47,
-       "stap": -3,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder M",
-       "pagina": "nhg_20",
-       "tarief": 4.63,
-       "stap": 2,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder N",
-       "pagina": "nhg_20",
-       "tarief": 4.44,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder O",
-       "pagina": "nhg_20",
-       "tarief": 4.42,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Argenta",
-       "pagina": "nhg_20",
-       "tarief": 4.26,
-       "stap": 0,
-       "soort": "volgen"
-      },
-      {
-       "naam": "Attens",
-       "pagina": "nhg_20",
-       "tarief": 4.51,
-       "stap": 0,
-       "soort": "eigen"
-      },
-      {
-       "naam": "Syntrus",
-       "pagina": "nhg_20",
-       "tarief": 4.29,
-       "stap": 0,
-       "soort": "eigen"
-      },
-      {
-       "naam": "Vista",
-       "pagina": "nhg_20",
-       "tarief": 4.43,
-       "stap": -4,
-       "soort": "volgen"
-      },
-      {
-       "naam": "Aanbieder A",
-       "pagina": "nhg_5",
-       "tarief": 4.18,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder B",
-       "pagina": "nhg_5",
-       "tarief": 4.0,
-       "stap": -7,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder C",
-       "pagina": "nhg_5",
-       "tarief": 4.1,
-       "stap": -9,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder D",
-       "pagina": "nhg_5",
-       "tarief": 4.04,
-       "stap": -2,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder E",
-       "pagina": "nhg_5",
-       "tarief": 4.2,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder F",
-       "pagina": "nhg_5",
-       "tarief": 4.04,
-       "stap": 2,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder G",
-       "pagina": "nhg_5",
-       "tarief": 3.98,
-       "stap": -10,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder H",
-       "pagina": "nhg_5",
-       "tarief": 4.16,
-       "stap": -4,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder I",
-       "pagina": "nhg_5",
-       "tarief": 4.31,
-       "stap": -3,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder J",
-       "pagina": "nhg_5",
-       "tarief": 4.04,
-       "stap": -5,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder K",
-       "pagina": "nhg_5",
-       "tarief": 4.13,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder L",
-       "pagina": "nhg_5",
-       "tarief": 4.24,
-       "stap": -3,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder M",
-       "pagina": "nhg_5",
-       "tarief": 4.4,
-       "stap": 2,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder N",
-       "pagina": "nhg_5",
-       "tarief": 4.21,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Aanbieder O",
-       "pagina": "nhg_5",
-       "tarief": 4.19,
-       "stap": 0,
-       "soort": null
-      },
-      {
-       "naam": "Argenta",
-       "pagina": "nhg_5",
-       "tarief": 4.03,
-       "stap": 0,
-       "soort": "volgen"
-      },
-      {
-       "naam": "Attens",
-       "pagina": "nhg_5",
-       "tarief": 4.28,
-       "stap": 0,
-       "soort": "eigen"
-      },
-      {
-       "naam": "Centraal Beheer",
-       "pagina": "nhg_5",
-       "tarief": 4.1,
-       "stap": -6,
-       "soort": "eigen"
-      },
-      {
-       "naam": "Syntrus",
-       "pagina": "nhg_5",
-       "tarief": 4.06,
-       "stap": 0,
-       "soort": "eigen"
-      },
-      {
-       "naam": "Vista",
-       "pagina": "nhg_5",
-       "tarief": 4.2,
-       "stap": -4,
-       "soort": "volgen"
-      }
-     ]
-    },
     "2026-12-04|week": {
      "van": "2026-11-27",
      "tot": "2026-12-04",
@@ -14099,6 +15217,1124 @@
        "pagina": "nhg_5",
        "tarief": 4.22,
        "stap": 2,
+       "soort": "volgen"
+      }
+     ]
+    },
+    "2026-11-27|dag": {
+     "van": "2026-11-26",
+     "tot": "2026-11-27",
+     "rijen": [
+      {
+       "naam": "Aanbieder A",
+       "pagina": "ltv100_10",
+       "tarief": 4.53,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "ltv100_10",
+       "tarief": 4.35,
+       "stap": -5,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "ltv100_10",
+       "tarief": 4.45,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "ltv100_10",
+       "tarief": 4.39,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "ltv100_10",
+       "tarief": 4.55,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "ltv100_10",
+       "tarief": 4.39,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "ltv100_10",
+       "tarief": 4.33,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "ltv100_10",
+       "tarief": 4.51,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "ltv100_10",
+       "tarief": 4.66,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "ltv100_10",
+       "tarief": 4.39,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "ltv100_10",
+       "tarief": 4.48,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "ltv100_10",
+       "tarief": 4.59,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "ltv100_10",
+       "tarief": 4.75,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "ltv100_10",
+       "tarief": 4.56,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "ltv100_10",
+       "tarief": 4.54,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "ltv100_10",
+       "tarief": 4.38,
+       "stap": 0,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "ltv100_10",
+       "tarief": 4.63,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "ltv100_10",
+       "tarief": 4.45,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "ltv100_10",
+       "tarief": 4.41,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "ltv100_10",
+       "tarief": 4.55,
+       "stap": -4,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_10",
+       "tarief": 4.23,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_10",
+       "tarief": 4.05,
+       "stap": -5,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_10",
+       "tarief": 4.15,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_10",
+       "tarief": 4.09,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_10",
+       "tarief": 4.25,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_10",
+       "tarief": 4.09,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_10",
+       "tarief": 4.03,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_10",
+       "tarief": 4.21,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_10",
+       "tarief": 4.36,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_10",
+       "tarief": 4.09,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_10",
+       "tarief": 4.18,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_10",
+       "tarief": 4.29,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_10",
+       "tarief": 4.45,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_10",
+       "tarief": 4.26,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_10",
+       "tarief": 4.24,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_10",
+       "tarief": 4.08,
+       "stap": 0,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_10",
+       "tarief": 4.33,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "nhg_10",
+       "tarief": 4.15,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_10",
+       "tarief": 4.11,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_10",
+       "tarief": 4.25,
+       "stap": -4,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_20",
+       "tarief": 4.41,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_20",
+       "tarief": 4.23,
+       "stap": -5,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_20",
+       "tarief": 4.33,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_20",
+       "tarief": 4.27,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_20",
+       "tarief": 4.43,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_20",
+       "tarief": 4.27,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_20",
+       "tarief": 4.21,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_20",
+       "tarief": 4.39,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_20",
+       "tarief": 4.54,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_20",
+       "tarief": 4.27,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_20",
+       "tarief": 4.36,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_20",
+       "tarief": 4.47,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_20",
+       "tarief": 4.63,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_20",
+       "tarief": 4.44,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_20",
+       "tarief": 4.42,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_20",
+       "tarief": 4.26,
+       "stap": 0,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_20",
+       "tarief": 4.51,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_20",
+       "tarief": 4.29,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_20",
+       "tarief": 4.43,
+       "stap": -4,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_5",
+       "tarief": 4.18,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_5",
+       "tarief": 4.0,
+       "stap": -5,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_5",
+       "tarief": 4.1,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_5",
+       "tarief": 4.04,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_5",
+       "tarief": 4.2,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_5",
+       "tarief": 4.04,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_5",
+       "tarief": 3.98,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_5",
+       "tarief": 4.16,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_5",
+       "tarief": 4.31,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_5",
+       "tarief": 4.04,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_5",
+       "tarief": 4.13,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_5",
+       "tarief": 4.24,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_5",
+       "tarief": 4.4,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_5",
+       "tarief": 4.21,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_5",
+       "tarief": 4.19,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_5",
+       "tarief": 4.03,
+       "stap": 0,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_5",
+       "tarief": 4.28,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "nhg_5",
+       "tarief": 4.1,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_5",
+       "tarief": 4.06,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_5",
+       "tarief": 4.2,
+       "stap": -4,
+       "soort": "volgen"
+      }
+     ]
+    },
+    "2026-11-27|week": {
+     "van": "2026-11-23",
+     "tot": "2026-11-27",
+     "rijen": [
+      {
+       "naam": "Aanbieder A",
+       "pagina": "ltv100_10",
+       "tarief": 4.53,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "ltv100_10",
+       "tarief": 4.35,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "ltv100_10",
+       "tarief": 4.45,
+       "stap": -9,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "ltv100_10",
+       "tarief": 4.39,
+       "stap": -2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "ltv100_10",
+       "tarief": 4.55,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "ltv100_10",
+       "tarief": 4.39,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "ltv100_10",
+       "tarief": 4.33,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "ltv100_10",
+       "tarief": 4.51,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "ltv100_10",
+       "tarief": 4.66,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "ltv100_10",
+       "tarief": 4.39,
+       "stap": -5,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "ltv100_10",
+       "tarief": 4.48,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "ltv100_10",
+       "tarief": 4.59,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "ltv100_10",
+       "tarief": 4.75,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "ltv100_10",
+       "tarief": 4.56,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "ltv100_10",
+       "tarief": 4.54,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "ltv100_10",
+       "tarief": 4.38,
+       "stap": 0,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "ltv100_10",
+       "tarief": 4.63,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "ltv100_10",
+       "tarief": 4.45,
+       "stap": -6,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "ltv100_10",
+       "tarief": 4.41,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "ltv100_10",
+       "tarief": 4.55,
+       "stap": -4,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_10",
+       "tarief": 4.23,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_10",
+       "tarief": 4.05,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_10",
+       "tarief": 4.15,
+       "stap": -9,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_10",
+       "tarief": 4.09,
+       "stap": -2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_10",
+       "tarief": 4.25,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_10",
+       "tarief": 4.09,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_10",
+       "tarief": 4.03,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_10",
+       "tarief": 4.21,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_10",
+       "tarief": 4.36,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_10",
+       "tarief": 4.09,
+       "stap": -5,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_10",
+       "tarief": 4.18,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_10",
+       "tarief": 4.29,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_10",
+       "tarief": 4.45,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_10",
+       "tarief": 4.26,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_10",
+       "tarief": 4.24,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_10",
+       "tarief": 4.08,
+       "stap": 0,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_10",
+       "tarief": 4.33,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "nhg_10",
+       "tarief": 4.15,
+       "stap": -6,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_10",
+       "tarief": 4.11,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_10",
+       "tarief": 4.25,
+       "stap": -4,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_20",
+       "tarief": 4.41,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_20",
+       "tarief": 4.23,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_20",
+       "tarief": 4.33,
+       "stap": -9,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_20",
+       "tarief": 4.27,
+       "stap": -2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_20",
+       "tarief": 4.43,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_20",
+       "tarief": 4.27,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_20",
+       "tarief": 4.21,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_20",
+       "tarief": 4.39,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_20",
+       "tarief": 4.54,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_20",
+       "tarief": 4.27,
+       "stap": -5,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_20",
+       "tarief": 4.36,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_20",
+       "tarief": 4.47,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_20",
+       "tarief": 4.63,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_20",
+       "tarief": 4.44,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_20",
+       "tarief": 4.42,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_20",
+       "tarief": 4.26,
+       "stap": 0,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_20",
+       "tarief": 4.51,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_20",
+       "tarief": 4.29,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_20",
+       "tarief": 4.43,
+       "stap": -4,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Aanbieder A",
+       "pagina": "nhg_5",
+       "tarief": 4.18,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder B",
+       "pagina": "nhg_5",
+       "tarief": 4.0,
+       "stap": -7,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder C",
+       "pagina": "nhg_5",
+       "tarief": 4.1,
+       "stap": -9,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder D",
+       "pagina": "nhg_5",
+       "tarief": 4.04,
+       "stap": -2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder E",
+       "pagina": "nhg_5",
+       "tarief": 4.2,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder F",
+       "pagina": "nhg_5",
+       "tarief": 4.04,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder G",
+       "pagina": "nhg_5",
+       "tarief": 3.98,
+       "stap": -10,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder H",
+       "pagina": "nhg_5",
+       "tarief": 4.16,
+       "stap": -4,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder I",
+       "pagina": "nhg_5",
+       "tarief": 4.31,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder J",
+       "pagina": "nhg_5",
+       "tarief": 4.04,
+       "stap": -5,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder K",
+       "pagina": "nhg_5",
+       "tarief": 4.13,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder L",
+       "pagina": "nhg_5",
+       "tarief": 4.24,
+       "stap": -3,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder M",
+       "pagina": "nhg_5",
+       "tarief": 4.4,
+       "stap": 2,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder N",
+       "pagina": "nhg_5",
+       "tarief": 4.21,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Aanbieder O",
+       "pagina": "nhg_5",
+       "tarief": 4.19,
+       "stap": 0,
+       "soort": null
+      },
+      {
+       "naam": "Argenta",
+       "pagina": "nhg_5",
+       "tarief": 4.03,
+       "stap": 0,
+       "soort": "volgen"
+      },
+      {
+       "naam": "Attens",
+       "pagina": "nhg_5",
+       "tarief": 4.28,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Centraal Beheer",
+       "pagina": "nhg_5",
+       "tarief": 4.1,
+       "stap": -6,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Syntrus",
+       "pagina": "nhg_5",
+       "tarief": 4.06,
+       "stap": 0,
+       "soort": "eigen"
+      },
+      {
+       "naam": "Vista",
+       "pagina": "nhg_5",
+       "tarief": 4.2,
+       "stap": -4,
        "soort": "volgen"
       }
      ]
@@ -47763,8 +49999,8 @@
    "#week/2026-12-04"
   ],
   [
-   "grafieken",
-   "#grafieken"
+   "rentes",
+   "#rentes/2026-12-04"
   ],
   [
    "zoek",
