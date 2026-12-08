@@ -308,17 +308,34 @@ mark{background:#FEF08A;color:inherit;padding:0 1px;border-radius:2px}
 .dsec-t .small{text-transform:none;letter-spacing:0;font-weight:normal;margin-left:6px}
 .dvolg{display:flex;align-items:center;gap:4px;white-space:nowrap}
 .komt{border:1px solid var(--ru);border-radius:12px;padding:0 14px 10px;margin-bottom:18px;background:#FBFCFE}
-.komt svg{width:100%;height:auto;display:block;overflow:visible}
-.komt .kg{stroke:#E2E8F0}.komt .kas{stroke:#94A3B8;stroke-width:1.5}
-.komt .kt{font-size:11px;fill:#64748B}.komt .kt.nu{fill:var(--ac);font-weight:bold}
-.komt .kl{stroke:#CBD5E1}
-.komt .kd{fill:#0F172A}.komt .kd.ingang,.komt .kd.deadline{fill:var(--up)}.komt .kd.stemming,.komt .kd.besluit{fill:var(--ac)}
-.komt .kd.onz{fill:#fff;stroke:#64748B;stroke-dasharray:2 2}
-.komt .kdt{font-size:10.5px;fill:#64748B}.komt .kti{font-size:12px;font-weight:bold;fill:var(--tx)}
-.komt a:hover .kti{fill:var(--ac);text-decoration:underline}
-#komtLater{padding-top:4px}
+/* Wat komt eraan: agenda per maand (8-12-2026) */
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 18px}
+.ag-mk{font-weight:bold;font-size:14px;color:var(--headtx);text-transform:capitalize;padding:4px 0 6px;border-bottom:2px solid var(--head)}
+.ag-mk .small{font-weight:normal;margin-left:4px}
+.ag ul{list-style:none;margin:0;padding:0}
+.ag li+li{border-top:1px solid var(--ru)}
+.ag-r{display:flex;gap:10px;align-items:flex-start;padding:8px 2px;color:var(--tx);text-decoration:none;border-radius:8px}
+.ag-r:hover{background:#F1F5F9}.ag-r:hover .ag-t{color:var(--ac);text-decoration:underline}
+.ag-r:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+.ag-d{flex:none;width:46px;text-align:center;border:1px solid var(--ru);border-radius:8px;background:#fff;padding:3px 0 2px;line-height:1}
+.ag-d b{display:block;font-size:19px;line-height:21px}
+.ag-d span{display:block;font-size:10.5px;color:var(--mu);margin-top:2px}
+.ag-d.onz{border-style:dashed;color:var(--mu)}
+.ag-d b.m{font-size:15px}
+.ag-b{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ag-t{font-weight:600;font-size:14px;line-height:19px}
+.ag-s{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:12px;line-height:16px;color:var(--mu)}
+.ag-so{display:inline-flex;align-items:center;color:var(--tx)}
+.ag-so .dia{margin:0 5px 0 1px}
+.ag-dos{color:var(--headtx)}
+.onzeker .ag-t{font-weight:normal}
+.ag-later{margin-top:10px;padding-top:8px;border-top:1px solid var(--ru)}
+.ag-later>summary{cursor:pointer;font-weight:bold;padding:4px 0 8px}
+.ag-later>summary .small{font-weight:normal;margin-left:6px}
+.ag-leg{display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:10px;margin-top:8px;border-top:1px solid var(--ru)}
+.ag-leg span{display:inline-flex;align-items:center}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px;margin-bottom:18px}
-.dkaart{border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.dkaart{min-width:0;border:1px solid #CBD5E1;border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;background:#fff;transition:border-color .15s,box-shadow .15s}
 .dkaart:hover{border-color:var(--ac);box-shadow:0 2px 10px rgba(79,70,229,.10)}
 .dkaart.volg{border-color:#A5B4FC;background:#FAFAFF}
 .dkaart h3{margin:0;font-size:17px;line-height:22px}
@@ -429,7 +446,7 @@ mark{background:#FEF08A;color:inherit;padding:0 1px;border-radius:2px}
   .dlayout{grid-template-columns:1fr;grid-template-areas:"stand" "side" "verhaal";padding:0 12px 20px}
   .vmaand{padding-left:0}
   .komt{padding:0 8px 8px}
-  .dgrid{grid-template-columns:1fr}
+  .dgrid{grid-template-columns:minmax(0,1fr)}
 }
 .bar a.btn{text-decoration:none;display:inline-flex;align-items:center;gap:4px}
 /* Dossiers: keuzelijst en volgorde (7-12-2026, middag) */
