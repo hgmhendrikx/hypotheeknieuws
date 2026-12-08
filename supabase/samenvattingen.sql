@@ -74,7 +74,7 @@ $$;
 -- p = {"door": "dagrun|feedrun|weekrun|inhaal", "overschrijf": false,
 --      "samenvattingen": [{"url": "...", "tekst": "...", "feiten": ["..."], "partijen": [{"naam": "...", "standpunt": "..."}],
 --                          "vervolg": [{"datum": "JJJJ-MM-DD" of null, "tekst": "..."}], "basis": "artikel|intro"}]}
--- Controles: de url moet bij een bericht horen; basis artikel 120-320 woorden, intro 25-200;
+-- Controles: de url moet bij een bericht horen; basis artikel 50-320 woorden (kort artikel = korte samenvatting), intro 25-200;
 -- hooguit 8 feiten, 6 partijen en 5 vervolgstappen; een bestaande samenvatting blijft staan tenzij overschrijf.
 -- Een geweigerde samenvatting raakt het bericht niet. Uitkomst: opgeslagen, bestond_al, geweigerd [{url, reden}].
 create or replace function public.samenvattingen_opslaan(p jsonb)
@@ -98,7 +98,7 @@ begin
       when un is null then 'geen url'
       when not exists (select 1 from items i where public.norm_url(i.bron_url) = un) then 'url hoort bij geen bericht'
       when b is null or b not in ('artikel', 'intro') then 'basis moet artikel of intro zijn'
-      when b = 'artikel' and (w < 120 or w > 320) then format('lengte %s woorden (artikel: 120-320)', w)
+      when b = 'artikel' and (w < 50 or w > 320) then format('lengte %s woorden (artikel: 50-320)', w)
       when b = 'intro' and (w < 25 or w > 200) then format('lengte %s woorden (intro: 25-200)', w)
       when jsonb_typeof(coalesce(s->'feiten', '[]')) <> 'array' or jsonb_array_length(coalesce(s->'feiten', '[]')) > 8 then 'feiten: lijst van hooguit 8'
       when jsonb_typeof(coalesce(s->'partijen', '[]')) <> 'array' or jsonb_array_length(coalesce(s->'partijen', '[]')) > 6 then 'partijen: lijst van hooguit 6'
