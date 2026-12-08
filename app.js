@@ -306,11 +306,11 @@ function filterLabels() {
   });
 }
 
-// Rentewijzigingen in één regel; het hele stuk staat op het tabblad Rentes
+// Rentewijzigingen in één regel; linkt naar het tabblad Rentes (peloton en grafieken)
 function renteLink(mx, datum, soort) {
   const m = matrix(mx);
   const wat = m ? `<b>${m.n} verstrekker${m.n === 1 ? "" : "s"}</b>${m.n ? `: ${m.samen}` : " gewijzigd"}<span class="small"> · t.o.v. ${esc(dm(mx.van))}</span>` : `<span class="small">Nog geen tariefmetingen voor deze datum.</span>`;
-  return `<a class="rlink" href="#rentes/${esc(datum)}"><span class="rl-t">${soort === "week" ? "Rente deze week" : "Rentewijzigingen"}</span><span class="rl-w">${wat}</span><span class="rl-n">Peloton, wijzigingen en grafieken →</span></a>`;
+  return `<a class="rlink" href="#rentes/${esc(datum)}"><span class="rl-t">${soort === "week" ? "Rente deze week" : "Rentewijzigingen"}</span><span class="rl-w">${wat}</span><span class="rl-n">Peloton en grafieken →</span></a>`;
 }
 
 function sidebar(k, hist, pos, mx, datum, soort) {
@@ -719,7 +719,7 @@ async function dossiersView(slug) {
       <span class="grow"></span>${dosKeuze(lijst, null)}${pdfKnoppen()}
     </div>
     <div class="wrap">
-      <section class="komt" aria-label="Wat komt eraan"><div class="dsec-t">Wat komt eraan <span class="small">besluiten, deadlines en data uit alle dossiers</span></div><div id="komtSvg"></div><div id="komtLater" class="small"></div></section>
+      <section class="komt" aria-label="Wat komt eraan"><div class="dsec-t">Wat komt eraan <span class="small">besluiten, deadlines en data uit alle dossiers</span></div><div id="komtLijst"></div></section>
       <div class="dgrid" id="dgrid"></div>
       <div class="foot">Een dossier bundelt alle berichten over één onderwerp, ook als ze weken uit elkaar liggen. Nieuwe berichten worden direct gekoppeld via een zoekregel per dossier; het weekoverzicht van vrijdag werkt de stand van zaken, de duiding en de open vragen bij. <b>Volgorde:</b> aantal berichten plus 3 voor elk bericht van de afgelopen 7 dagen; zo staan de grootste dossiers vooraan en schuift een dossier met nieuws deze week naar voren. Met ☆ volg je een dossier: berichten ervan krijgen in de dagweergave een gemarkeerd label, en met "alleen gevolgd" zie je alleen die dossiers.</div>
     </div>`;
@@ -772,49 +772,34 @@ function dossierKaart(d, volg) {
   </article>`;
 }
 
-// Strook "Wat komt eraan": alle komende momenten op één as (tot ±7 maanden; later als lijst)
+// "Wat komt eraan": agenda per maand (sinds 8-12-2026; was een tijdas met afgekapte labels).
+// De komende ~3 maanden staan open, de rest zit onder een inklapbaar "Verder weg".
+function komtRij(m) {
+  const d = dObj(m.datum), zeker = m.zeker !== false;
+  const blok = zeker
+    ? `<span class="ag-d"><b>${d.getDate()}</b><span>${DAGK[(d.getDay() + 6) % 7]} ${MNDK[d.getMonth()]}</span></span>`
+    : `<span class="ag-d onz" title="datum onzeker"><b class="m">${MNDK[d.getMonth()]}</b><span>ca.</span></span>`;
+  const wanneer = zeker ? overTxt(m.datum) : `datum onzeker: ${m.label || dm(m.datum)}`;
+  return `<li><a class="ag-r${zeker ? "" : " onzeker"}" href="#dossiers/${esc(m.dossiers.slug)}">${blok}
+    <span class="ag-b"><span class="ag-t">${esc(m.titel)}</span>
+    <span class="ag-s"><span class="ag-so ${esc(m.soort)}"><span class="dia ${esc(m.soort)}" aria-hidden="true"></span>${esc(SOORT_M[m.soort] || m.soort || "")}</span><span class="ag-dos">${esc(m.dossiers.titel)}</span><span class="ag-w">${esc(wanneer)}</span></span></span></a></li>`;
+}
+function komtMaanden(lijst) {
+  const per = new Map();
+  lijst.forEach((m) => { const k = m.datum.slice(0, 7); if (!per.has(k)) per.set(k, []); per.get(k).push(m); });
+  return [...per].map(([k, ms]) => `<div class="ag-m"><div class="ag-mk">${MND[+k.slice(5, 7) - 1]} ${k.slice(0, 4)} <span class="small">${ms.length}</span></div><ul>${ms.map(komtRij).join("")}</ul></div>`).join("");
+}
 function komendTeken() {
-  const box = document.getElementById("komtSvg");
+  const box = document.getElementById("komtLijst");
   if (!box || !KOMT) return;
   const kom = KOMT.filter((m) => m.dossiers).map((m) => ({ ...m, label: m.label || m.datum_label }));
   if (!kom.length) { box.innerHTML = `<div class="small">Geen komende momenten bekend.</div>`; return; }
-  const W = Math.max(320, Math.round(box.clientWidth || 900)), mob = W < 560;
-  const t0 = dObj(vandaag()).getTime(), grens = t0 + 213 * 864e5;
-  const binnen = kom.filter((m) => dObj(m.datum).getTime() <= grens), later = kom.filter((m) => dObj(m.datum).getTime() > grens);
-  const t1 = Math.max(t0 + 45 * 864e5, ...binnen.map((m) => dObj(m.datum).getTime())) + 6 * 864e5;
-  const L = 8, R = W - 8, X = (t) => L + ((t - t0) / (t1 - t0)) * (R - L);
-  const rijH = mob ? 30 : 32, maxRij = mob ? 5 : 4;
-  const rijen = []; const lab = [];
-  binnen.forEach((m) => {
-    const x = X(dObj(m.datum).getTime());
-    const tekst = m.titel.length > (mob ? 34 : 46) ? m.titel.slice(0, mob ? 32 : 44) + "…" : m.titel;
-    const w = Math.max(tekst.length * 6.1, m.dossiers.titel.length * 5.6) + 10;
-    const links = x + w > R;
-    const a = links ? x - w : x, b = links ? x : x + w;
-    let r = rijen.findIndex((eind) => eind < a - 4);
-    if (r < 0 && rijen.length < maxRij) { r = rijen.length; rijen.push(-1e9); }
-    if (r >= 0) rijen[r] = b;
-    lab.push({ m, x, r, links, tekst });
-  });
-  const AX = 14 + rijen.length * rijH + 14, H = AX + 26;
-  let g = "";
-  for (let d = new Date(t0); d.getTime() <= t1; d.setDate(d.getDate() + 1)) {
-    if (d.getDate() !== 1) continue;
-    const x = X(d.getTime());
-    g += `<line class="kg" x1="${x}" x2="${x}" y1="8" y2="${AX}"/><text class="kt" x="${x + 3}" y="${AX + 16}">${MNDK[d.getMonth()]}${d.getMonth() === 0 ? " " + d.getFullYear() : ""}</text>`;
-  }
-  g += `<line class="kas" x1="${L}" x2="${R}" y1="${AX}" y2="${AX}"/><text class="kt nu" x="${L}" y="${AX + 16}">vandaag</text>`;
-  const items = lab.map((o) => {
-    const y = 14 + o.r * rijH;
-    const href = `#dossiers/${esc(o.m.dossiers.slug)}`;
-    const tip = `${mDatum(o.m)} · ${o.m.dossiers.titel}: ${o.m.titel}`;
-    const mk = `<a href="${href}"><title>${esc(tip)}</title><rect class="kd ${esc(o.m.soort)}${o.m.zeker ? "" : " onz"}" x="${o.x - 5}" y="${AX - 5}" width="10" height="10" transform="rotate(45 ${o.x} ${AX})"/></a>`;
-    if (o.r < 0) return mk;
-    const anker = o.links ? "end" : "start", tx = o.links ? o.x - 4 : o.x + 4;
-    return `<line class="kl" x1="${o.x}" x2="${o.x}" y1="${y + 4}" y2="${AX - 6}"/>${mk}<a href="${href}" class="ka"><title>${esc(tip)}</title><text x="${tx}" y="${y}" text-anchor="${anker}" class="kdt">${esc(o.m.label || dm(o.m.datum))} · ${esc(o.m.dossiers.titel)}</text><text x="${tx}" y="${y + 13}" text-anchor="${anker}" class="kti">${esc(o.tekst)}</text></a>`;
-  }).join("");
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Komende momenten uit alle dossiers op een tijdas">${g}${items}</svg>`;
-  $("#komtLater").innerHTML = later.length ? `<b>Verder weg:</b> ${later.map((m) => `<a href="#dossiers/${esc(m.dossiers.slug)}">${esc(mDatum(m))}: ${esc(m.titel)}</a>`).join(" · ")}` : "";
+  const grens = iso(new Date(dObj(vandaag()).getTime() + 92 * 864e5));
+  let nu = kom.filter((m) => m.datum <= grens), later = kom.filter((m) => m.datum > grens);
+  if (nu.length < 4) { nu = kom.slice(0, Math.min(6, kom.length)); later = kom.slice(nu.length); }
+  box.innerHTML = `<div class="ag">${komtMaanden(nu)}</div>`
+    + (later.length ? `<details class="ag-later"><summary>Verder weg <span class="small">${later.length} moment${later.length === 1 ? "" : "en"}, tot ${esc(mDatum(later[later.length - 1]))}</span></summary><div class="ag">${komtMaanden(later)}</div></details>` : "")
+    + `<div class="ag-leg small"><span><span class="dia besluit"></span>besluit, stemming</span><span><span class="dia ingang"></span>gaat in, deadline</span><span><span class="dia"></span>overig</span><span class="onzeker"><span class="dia"></span>datum onzeker</span></div>`;
 }
 
 // ---------- Eén dossier
@@ -1010,7 +995,7 @@ function tijdlijnTeken() {
   };
 }
 let dosResize = null;
-window.addEventListener("resize", () => { clearTimeout(dosResize); dosResize = setTimeout(() => { if (location.hash.startsWith("#dossiers/")) tijdlijnTeken(); else if (location.hash.startsWith("#dossiers")) komendTeken(); }, 220); });
+window.addEventListener("resize", () => { clearTimeout(dosResize); dosResize = setTimeout(() => { if (location.hash.startsWith("#dossiers/")) tijdlijnTeken(); }, 220); });
 
 // ---------- PDF van het dossieroverzicht of van één dossier, en mailen (sinds 7-12-2026)
 // De PDF wordt in de browser gemaakt met jsPDF (zelf gehost, pas geladen bij gebruik). Mailen: waar het systeem
@@ -1388,42 +1373,19 @@ async function archiefView() {
   run();
 }
 
-// ---------- Rentes: peloton, rentewijzigingen, wie beweegt eerst en de grafieken (sinds 7-12-2026 één tabblad)
+// ---------- Rentes: peloton, wie beweegt eerst en de grafieken (sinds 7-12-2026 één tabblad; blok rentewijzigingen weg sinds 8-12)
 const CH = {}; let chSeq = 0; // per grafiek: schaalfuncties en data voor de hover
 const KLEUR = ["#4F46E5", "#16A34A", "#D97706", "#0EA5E9", "#DB2777", "#64748B", "#7C3AED", "#B45309"];
-
-// Rentewijzigingen: matrix uit de tarieven; zonder tarieven (vóór 23-11) de tekstlijst van de run. Plus het laatste vooruitzicht.
-function renteBlok(mx, soort, eds, datum) {
-  const m = matrix(mx);
-  const keuze = `<label class="small mx-cmp">vergelijk met <select id="mxSoort">${[["dag", "de vorige stand"], ["week", "een week eerder"]].map(([v, t]) => `<option value="${v}"${v === soort ? " selected" : ""}>${t}</option>`).join("")}</select></label>`;
-  let body;
-  if (m) body = `<div class="item"><div class="mx-kop"><span>${m.kop}</span>${keuze}</div>${m.tabel}</div>`;
-  else {
-    const dagEd = (eds || []).find((e) => e.soort === "dag" && e.datum === datum);
-    const rw = (dagEd && dagEd.rente_wijzigingen) || [];
-    body = `<div class="item"><div class="mx-kop"><span class="small">Geen tariefmetingen om mee te vergelijken${rw.length ? "; hieronder de wijzigingen uit het dagoverzicht" : ""}.</span>${keuze}</div></div>`
-      + rw.map((r) => item({ lead: `<span class="${nameCls(r.verstrekker)}">${esc(r.verstrekker)}</span>` + arrow(r.richting), text: r.tekst, m: meta(esc(r.datum)) })).join("")
-      || "";
-  }
-  const vzEd = (eds || []).find((e) => e.vooruitzicht && e.vooruitzicht.tekst);
-  if (vzEd) {
-    const vz = vzEd.vooruitzicht;
-    body += item({ text: vz.tekst, m: meta(vz.bron ? src(vz.bron[0], vz.bron[1]) : "", vzEd.datum !== datum ? `uit het ${vzEd.soort === "week" ? "weekoverzicht" : "dagoverzicht"} van ${esc(kort(vzEd.datum))}` : "") });
-  }
-  return `<div class="bh">Rentewijzigingen${m ? `<span class="badge">${m.n}</span>` : ""}</div>${body}`;
-}
 
 async function rentesView(arg) {
   const my = rid;
   $("#kicker").textContent = "Rentes"; loading();
   const vandaag = dagVan(Date.now());
   const datum = /^\d{4}-\d{2}-\d{2}$/.test(arg || "") ? arg : vandaag;
-  const pag = pref.get("pelPagina", "nhg_10"), terug = pref.get("pelTerug", 7), mxS = pref.get("mxSoort", "dag");
-  const [{ data: list }, { data: pel }, { data: mx }, { data: eds }, { data, error }] = await Promise.all([
+  const pag = pref.get("pelPagina", "nhg_10"), terug = pref.get("pelTerug", 7);
+  const [{ data: list }, { data: pel }, { data, error }] = await Promise.all([
     safe(editionList("dag")),
     safe(sb.rpc("peloton", { p_datum: datum, p_pagina: pag, p_terug: terug })),
-    safe(sb.rpc("rente_matrix", { p_datum: datum, p_soort: mxS })),
-    safe(sb.from("editions").select("datum,soort,vooruitzicht,rente_wijzigingen").lte("datum", datum).order("datum", { ascending: false }).limit(10)),
     sb.from("kerncijfers").select("datum,rente10_ltv100,swap10,marge_bp,top5_nhg,verouderd").order("datum"),
     eigenLabels(),
   ]);
@@ -1442,7 +1404,6 @@ async function rentesView(arg) {
     </div>
     ${pelotonKader(pel, terug)}
     <div class="wrap">
-      <div class="block rente" id="rwBlok">${renteBlok(mx, mxS, eds, datum)}</div>
       <div class="chart wide golfbox" id="golfbox"><h3>Wie beweegt eerst</h3>
         <div class="tctl"><select id="gdag" aria-label="Periode">${[14, 30, 60].map((n) => `<option value="${n}"${n === pref.get("golfDagen", 30) ? " selected" : ""}>Laatste ${n} dagen</option>`).join("")}</select>
         <span class="small">Tariefstap per aanbieder per dag in het gekozen scenario; voorlopers boven, swap erboven.</span></div><div id="golfg"><div class="small">Laden…</div></div></div>
@@ -1455,16 +1416,6 @@ async function rentesView(arg) {
   $("#rDat").onchange = (e) => (location.hash = `#rentes/${e.target.value}`);
   $("#nw").onclick = () => (location.hash = `#rentes/${datums[idx + 1]}`);
   $("#nx").onclick = () => (location.hash = `#rentes/${datums[idx - 1]}`);
-  const mxSel = () => {
-    const s = $("#mxSoort"); if (!s) return;
-    s.onchange = async () => {
-      pref.set("mxSoort", s.value);
-      const { data: nm } = await safe(sb.rpc("rente_matrix", { p_datum: datum, p_soort: s.value }));
-      if (my !== rid) return;
-      $("#rwBlok").innerHTML = renteBlok(nm, s.value, eds, datum); mxSel();
-    };
-  };
-  mxSel();
   const ch = $("#ch");
   const draw = () => {
     if (!data.length) return;
