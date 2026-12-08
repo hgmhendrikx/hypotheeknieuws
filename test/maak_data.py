@@ -165,7 +165,7 @@ def bericht(ed, sectie, pos, kop=True, cat=None):
                f"en adviseurs krijgen meer ruimte bij NHG-aanvragen. De tekst is lang genoeg om over twee regels te lopen.",
         "waarom": "Voorbeeld van een toelichting waarom dit bericht relevant is." if sectie == "top" else None,
         "impact": "Voorbeeld van de impact op acceptatie en advies." if sectie == "toezicht" else None,
-        "labels": LABELS[pos % len(LABELS)], "bron_naam": "Voorbeeldbron", "bron_url": "https://example.org/bericht",
+        "labels": LABELS[pos % len(LABELS)], "bron_naam": "Voorbeeldbron", "bron_url": f"https://example.org/bericht/{nr}",
         "created_at": ed["created_at"], "item_key": f"k{nr}", "nieuws_datum": nd.isoformat(), "herkomst": "feed"})
 
 

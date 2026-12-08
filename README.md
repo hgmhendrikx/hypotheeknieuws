@@ -105,6 +105,16 @@ Vijftien verbeteringen vanuit vijf perspectieven (directeur hypotheekbank, finte
 - **Beveiliging.** supabase-js staat vast op 2.120.0 in `vendor/` (zie `vendor/README.md`); een Content-Security-Policy in `index.html` staat alleen scripts van de eigen site en verbindingen met het eigen Supabase-project toe. Pas de URL in de CSP aan als `config.js` verandert.
 - **Visuele test.** `python3 test/voorkant.py` draait de echte site tegen een nagebootste Supabase met verzonnen data (`test/data.json`, gemaakt door `test/maak_data.py`), maakt schermafdrukken op desktop en telefoon in `test/uit/` en faalt bij fouten in de console. Gebruik nooit een echte datadump in de repo: de repo is openbaar.
 
+## Lange samenvattingen (sinds 8-12-2026)
+
+Naast de korte zin heeft elk artikel een lange samenvatting van ongeveer 200 woorden, zodat de context bewaard blijft, ook nadat de opgehaalde artikeltekst na 30 dagen uit `pagina_cache` verdwijnt. Database: `supabase/samenvattingen.sql`.
+
+- **Per artikel, niet per bericht.** Tabel `artikel_samenvatting`, sleutel `norm_url(bron_url)`. Een artikel in dag-, week- en toplijst deelt één samenvatting. Velden: `tekst` (2 tot 4 alinea's), `feiten`, `partijen` (naam en standpunt), `vervolg` (datum en stap), `basis` (`artikel` = hele artikel, `intro` = alleen titel en intro, bij betaalmuur of blokkade), `door` en tijdstempels.
+- **Schrijven.** Alleen de runs: dagrun en feedrun halen met `samenvatting_werk(datum, max)` de artikelen zonder samenvatting op (met de artikeltekst uit `pagina_cache`) en slaan op met `samenvattingen_opslaan(jsonb)`. De functie controleert lengte (artikel 120-320 woorden, intro 25-200), lijstgroottes, datums en of de link bij een bericht hoort; een geweigerde samenvatting raakt het bericht niet. De feedrun pakt daarbij ook achterstand op (bijvoorbeeld artikelen die het weekoverzicht toevoegde).
+- **Op de site.** Onder elk bericht met een samenvatting een inklapbaar stuk **Meer context**: alinea's, feiten en cijfers, wie zegt wat, wat volgt, en waarop de samenvatting is gebaseerd. De site haalt alle samenvattingen van een scherm in één aanroep op (`samenvattingen(urls)`).
+- **Zoeken** doorzoekt ook de samenvattingen (treffers in kop en zin wegen zwaarder). Staat de treffer alleen in de samenvatting, dan klapt Meer context op het zoekscherm open, met de treffer gemarkeerd.
+- De samenvattingen zelf staan alleen in de database, niet in deze repo.
+
 ## Peloton en golvenkaart (sinds 7-12-2026)
 
 Twee weergaven op basis van de tarieven per aanbieder op Moneywise (laagste reguliere tarief, zonder groene producten). Database: `supabase/peloton.sql`.

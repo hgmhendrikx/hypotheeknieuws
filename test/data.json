@@ -305,7 +305,7 @@
      "Hypo"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1001",
     "created_at": "2026-12-01T05:56:00+00:00",
     "item_key": "k1001",
     "nieuws_datum": "2026-11-30",
@@ -326,7 +326,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1002",
     "created_at": "2026-12-01T05:56:00+00:00",
     "item_key": "k1002",
     "nieuws_datum": "2026-12-01",
@@ -346,7 +346,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1003",
     "created_at": "2026-12-01T05:56:00+00:00",
     "item_key": "k1003",
     "nieuws_datum": "2026-12-01",
@@ -367,7 +367,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1004",
     "created_at": "2026-12-01T05:56:00+00:00",
     "item_key": "k1004",
     "nieuws_datum": "2026-11-30",
@@ -387,7 +387,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1005",
     "created_at": "2026-12-01T05:56:00+00:00",
     "item_key": "k1005",
     "nieuws_datum": "2026-12-01",
@@ -408,7 +408,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1006",
     "created_at": "2026-12-01T05:56:00+00:00",
     "item_key": "k1006",
     "nieuws_datum": "2026-12-01",
@@ -428,7 +428,7 @@
      "Hypo"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1007",
     "created_at": "2026-12-01T05:56:00+00:00",
     "item_key": "k1007",
     "nieuws_datum": "2026-11-30",
@@ -449,7 +449,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1008",
     "created_at": "2026-12-01T05:56:00+00:00",
     "item_key": "k1008",
     "nieuws_datum": "2026-12-01",
@@ -469,7 +469,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1009",
     "created_at": "2026-12-01T05:56:00+00:00",
     "item_key": "k1009",
     "nieuws_datum": "2026-12-01",
@@ -489,7 +489,7 @@
      "Hypo"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1010",
     "created_at": "2026-12-02T05:56:00+00:00",
     "item_key": "k1010",
     "nieuws_datum": "2026-12-01",
@@ -510,7 +510,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1011",
     "created_at": "2026-12-02T05:56:00+00:00",
     "item_key": "k1011",
     "nieuws_datum": "2026-12-02",
@@ -530,7 +530,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1012",
     "created_at": "2026-12-02T05:56:00+00:00",
     "item_key": "k1012",
     "nieuws_datum": "2026-12-02",
@@ -551,7 +551,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1013",
     "created_at": "2026-12-02T05:56:00+00:00",
     "item_key": "k1013",
     "nieuws_datum": "2026-12-01",
@@ -571,7 +571,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1014",
     "created_at": "2026-12-02T05:56:00+00:00",
     "item_key": "k1014",
     "nieuws_datum": "2026-12-02",
@@ -592,7 +592,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1015",
     "created_at": "2026-12-02T05:56:00+00:00",
     "item_key": "k1015",
     "nieuws_datum": "2026-12-02",
@@ -612,7 +612,7 @@
      "Hypo"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1016",
     "created_at": "2026-12-02T05:56:00+00:00",
     "item_key": "k1016",
     "nieuws_datum": "2026-12-01",
@@ -633,7 +633,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1017",
     "created_at": "2026-12-02T05:56:00+00:00",
     "item_key": "k1017",
     "nieuws_datum": "2026-12-02",
@@ -653,7 +653,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1018",
     "created_at": "2026-12-02T05:56:00+00:00",
     "item_key": "k1018",
     "nieuws_datum": "2026-12-02",
@@ -673,7 +673,7 @@
      "Hypo"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1019",
     "created_at": "2026-12-03T05:56:00+00:00",
     "item_key": "k1019",
     "nieuws_datum": "2026-12-02",
@@ -694,7 +694,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1020",
     "created_at": "2026-12-03T05:56:00+00:00",
     "item_key": "k1020",
     "nieuws_datum": "2026-12-03",
@@ -714,7 +714,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1021",
     "created_at": "2026-12-03T05:56:00+00:00",
     "item_key": "k1021",
     "nieuws_datum": "2026-12-03",
@@ -735,7 +735,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1022",
     "created_at": "2026-12-03T05:56:00+00:00",
     "item_key": "k1022",
     "nieuws_datum": "2026-12-02",
@@ -755,7 +755,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1023",
     "created_at": "2026-12-03T05:56:00+00:00",
     "item_key": "k1023",
     "nieuws_datum": "2026-12-03",
@@ -776,7 +776,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1024",
     "created_at": "2026-12-03T05:56:00+00:00",
     "item_key": "k1024",
     "nieuws_datum": "2026-12-03",
@@ -796,7 +796,7 @@
      "Hypo"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1025",
     "created_at": "2026-12-03T05:56:00+00:00",
     "item_key": "k1025",
     "nieuws_datum": "2026-12-02",
@@ -817,7 +817,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1026",
     "created_at": "2026-12-03T05:56:00+00:00",
     "item_key": "k1026",
     "nieuws_datum": "2026-12-03",
@@ -837,7 +837,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1027",
     "created_at": "2026-12-03T05:56:00+00:00",
     "item_key": "k1027",
     "nieuws_datum": "2026-12-03",
@@ -857,7 +857,7 @@
      "Hypo"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1028",
     "created_at": "2026-12-04T05:56:00+00:00",
     "item_key": "k1028",
     "nieuws_datum": "2026-12-03",
@@ -878,7 +878,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1029",
     "created_at": "2026-12-04T05:56:00+00:00",
     "item_key": "k1029",
     "nieuws_datum": "2026-12-04",
@@ -898,7 +898,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1030",
     "created_at": "2026-12-04T05:56:00+00:00",
     "item_key": "k1030",
     "nieuws_datum": "2026-12-04",
@@ -919,7 +919,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1031",
     "created_at": "2026-12-04T05:56:00+00:00",
     "item_key": "k1031",
     "nieuws_datum": "2026-12-03",
@@ -939,7 +939,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1032",
     "created_at": "2026-12-04T05:56:00+00:00",
     "item_key": "k1032",
     "nieuws_datum": "2026-12-04",
@@ -960,7 +960,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1033",
     "created_at": "2026-12-04T05:56:00+00:00",
     "item_key": "k1033",
     "nieuws_datum": "2026-12-04",
@@ -980,7 +980,7 @@
      "Hypo"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1034",
     "created_at": "2026-12-04T05:56:00+00:00",
     "item_key": "k1034",
     "nieuws_datum": "2026-12-03",
@@ -1001,7 +1001,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1035",
     "created_at": "2026-12-04T05:56:00+00:00",
     "item_key": "k1035",
     "nieuws_datum": "2026-12-04",
@@ -1021,7 +1021,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1036",
     "created_at": "2026-12-04T05:56:00+00:00",
     "item_key": "k1036",
     "nieuws_datum": "2026-12-04",
@@ -1041,7 +1041,7 @@
      "Hypo"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1037",
     "created_at": "2026-11-27T08:05:00+00:00",
     "item_key": "k1037",
     "nieuws_datum": "2026-11-26",
@@ -1062,7 +1062,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1038",
     "created_at": "2026-11-27T08:05:00+00:00",
     "item_key": "k1038",
     "nieuws_datum": "2026-11-27",
@@ -1082,7 +1082,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1039",
     "created_at": "2026-11-27T08:05:00+00:00",
     "item_key": "k1039",
     "nieuws_datum": "2026-11-27",
@@ -1103,7 +1103,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1040",
     "created_at": "2026-11-27T08:05:00+00:00",
     "item_key": "k1040",
     "nieuws_datum": "2026-11-26",
@@ -1123,7 +1123,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1041",
     "created_at": "2026-11-27T08:05:00+00:00",
     "item_key": "k1041",
     "nieuws_datum": "2026-11-27",
@@ -1144,7 +1144,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1042",
     "created_at": "2026-11-27T08:05:00+00:00",
     "item_key": "k1042",
     "nieuws_datum": "2026-11-27",
@@ -1164,7 +1164,7 @@
      "Hypo"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1043",
     "created_at": "2026-11-27T08:05:00+00:00",
     "item_key": "k1043",
     "nieuws_datum": "2026-11-26",
@@ -1185,7 +1185,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1044",
     "created_at": "2026-11-27T08:05:00+00:00",
     "item_key": "k1044",
     "nieuws_datum": "2026-11-27",
@@ -1205,7 +1205,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1045",
     "created_at": "2026-11-27T08:05:00+00:00",
     "item_key": "k1045",
     "nieuws_datum": "2026-11-27",
@@ -1225,7 +1225,7 @@
      "Hypo"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1046",
     "created_at": "2026-12-04T08:05:00+00:00",
     "item_key": "k1046",
     "nieuws_datum": "2026-12-03",
@@ -1246,7 +1246,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1047",
     "created_at": "2026-12-04T08:05:00+00:00",
     "item_key": "k1047",
     "nieuws_datum": "2026-12-04",
@@ -1266,7 +1266,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1048",
     "created_at": "2026-12-04T08:05:00+00:00",
     "item_key": "k1048",
     "nieuws_datum": "2026-12-04",
@@ -1287,7 +1287,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1049",
     "created_at": "2026-12-04T08:05:00+00:00",
     "item_key": "k1049",
     "nieuws_datum": "2026-12-03",
@@ -1307,7 +1307,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1050",
     "created_at": "2026-12-04T08:05:00+00:00",
     "item_key": "k1050",
     "nieuws_datum": "2026-12-04",
@@ -1328,7 +1328,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1051",
     "created_at": "2026-12-04T08:05:00+00:00",
     "item_key": "k1051",
     "nieuws_datum": "2026-12-04",
@@ -1348,7 +1348,7 @@
      "Hypo"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1052",
     "created_at": "2026-12-04T08:05:00+00:00",
     "item_key": "k1052",
     "nieuws_datum": "2026-12-03",
@@ -1369,7 +1369,7 @@
      "Board"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1053",
     "created_at": "2026-12-04T08:05:00+00:00",
     "item_key": "k1053",
     "nieuws_datum": "2026-12-04",
@@ -1389,7 +1389,7 @@
      "Digi"
     ],
     "bron_naam": "Voorbeeldbron",
-    "bron_url": "https://example.org/bericht",
+    "bron_url": "https://example.org/bericht/1054",
     "created_at": "2026-12-04T08:05:00+00:00",
     "item_key": "k1054",
     "nieuws_datum": "2026-12-04",
@@ -16911,7 +16911,7 @@
         "Hypo"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1001",
        "created_at": "2026-12-01T05:56:00+00:00",
        "item_key": "k1001",
        "nieuws_datum": "2026-11-30",
@@ -16935,7 +16935,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1005",
        "created_at": "2026-12-01T05:56:00+00:00",
        "item_key": "k1005",
        "nieuws_datum": "2026-12-01",
@@ -16960,7 +16960,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1008",
        "created_at": "2026-12-01T05:56:00+00:00",
        "item_key": "k1008",
        "nieuws_datum": "2026-12-01",
@@ -16984,7 +16984,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1009",
        "created_at": "2026-12-01T05:56:00+00:00",
        "item_key": "k1009",
        "nieuws_datum": "2026-12-01",
@@ -17009,7 +17009,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1013",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1013",
        "nieuws_datum": "2026-12-01",
@@ -17034,7 +17034,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1015",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1015",
        "nieuws_datum": "2026-12-02",
@@ -17059,7 +17059,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1017",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1017",
        "nieuws_datum": "2026-12-02",
@@ -17084,7 +17084,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1022",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1022",
        "nieuws_datum": "2026-12-02",
@@ -17108,7 +17108,7 @@
         "Hypo"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1025",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1025",
        "nieuws_datum": "2026-12-02",
@@ -17132,7 +17132,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1021",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1021",
        "nieuws_datum": "2026-12-03",
@@ -17157,7 +17157,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1029",
        "created_at": "2026-12-04T05:56:00+00:00",
        "item_key": "k1029",
        "nieuws_datum": "2026-12-04",
@@ -17182,7 +17182,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1033",
        "created_at": "2026-12-04T05:56:00+00:00",
        "item_key": "k1033",
        "nieuws_datum": "2026-12-04",
@@ -17206,7 +17206,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1036",
        "created_at": "2026-12-04T05:56:00+00:00",
        "item_key": "k1036",
        "nieuws_datum": "2026-12-04",
@@ -17316,7 +17316,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1002",
        "created_at": "2026-12-01T05:56:00+00:00",
        "item_key": "k1002",
        "nieuws_datum": "2026-12-01",
@@ -17341,7 +17341,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1006",
        "created_at": "2026-12-01T05:56:00+00:00",
        "item_key": "k1006",
        "nieuws_datum": "2026-12-01",
@@ -17365,7 +17365,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1009",
        "created_at": "2026-12-01T05:56:00+00:00",
        "item_key": "k1009",
        "nieuws_datum": "2026-12-01",
@@ -17389,7 +17389,7 @@
         "Hypo"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1010",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1010",
        "nieuws_datum": "2026-12-01",
@@ -17413,7 +17413,7 @@
         "Hypo"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1016",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1016",
        "nieuws_datum": "2026-12-01",
@@ -17437,7 +17437,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1014",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1014",
        "nieuws_datum": "2026-12-02",
@@ -17461,7 +17461,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1018",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1018",
        "nieuws_datum": "2026-12-02",
@@ -17486,7 +17486,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1022",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1022",
        "nieuws_datum": "2026-12-02",
@@ -17510,7 +17510,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1023",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1023",
        "nieuws_datum": "2026-12-03",
@@ -17535,7 +17535,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1026",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1026",
        "nieuws_datum": "2026-12-03",
@@ -17559,7 +17559,7 @@
         "Hypo"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1034",
        "created_at": "2026-12-04T05:56:00+00:00",
        "item_key": "k1034",
        "nieuws_datum": "2026-12-03",
@@ -17583,7 +17583,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1030",
        "created_at": "2026-12-04T05:56:00+00:00",
        "item_key": "k1030",
        "nieuws_datum": "2026-12-04",
@@ -17691,7 +17691,7 @@
         "Hypo"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1007",
        "created_at": "2026-12-01T05:56:00+00:00",
        "item_key": "k1007",
        "nieuws_datum": "2026-11-30",
@@ -17715,7 +17715,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1003",
        "created_at": "2026-12-01T05:56:00+00:00",
        "item_key": "k1003",
        "nieuws_datum": "2026-12-01",
@@ -17739,7 +17739,7 @@
         "Hypo"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1010",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1010",
        "nieuws_datum": "2026-12-01",
@@ -17764,7 +17764,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1011",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1011",
        "nieuws_datum": "2026-12-02",
@@ -17789,7 +17789,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1015",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1015",
        "nieuws_datum": "2026-12-02",
@@ -17814,7 +17814,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1017",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1017",
        "nieuws_datum": "2026-12-02",
@@ -17838,7 +17838,7 @@
         "Hypo"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1019",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1019",
        "nieuws_datum": "2026-12-02",
@@ -17862,7 +17862,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1023",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1023",
        "nieuws_datum": "2026-12-03",
@@ -17887,7 +17887,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1024",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1024",
        "nieuws_datum": "2026-12-03",
@@ -17911,7 +17911,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1027",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1027",
        "nieuws_datum": "2026-12-03",
@@ -17936,7 +17936,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1031",
        "created_at": "2026-12-04T05:56:00+00:00",
        "item_key": "k1031",
        "nieuws_datum": "2026-12-03",
@@ -17961,7 +17961,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1035",
        "created_at": "2026-12-04T05:56:00+00:00",
        "item_key": "k1035",
        "nieuws_datum": "2026-12-04",
@@ -18070,7 +18070,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1004",
        "created_at": "2026-12-01T05:56:00+00:00",
        "item_key": "k1004",
        "nieuws_datum": "2026-11-30",
@@ -18095,7 +18095,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1008",
        "created_at": "2026-12-01T05:56:00+00:00",
        "item_key": "k1008",
        "nieuws_datum": "2026-12-01",
@@ -18119,7 +18119,7 @@
         "Hypo"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1016",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1016",
        "nieuws_datum": "2026-12-01",
@@ -18144,7 +18144,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1011",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1011",
        "nieuws_datum": "2026-12-02",
@@ -18168,7 +18168,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1012",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1012",
        "nieuws_datum": "2026-12-02",
@@ -18192,7 +18192,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1018",
        "created_at": "2026-12-02T05:56:00+00:00",
        "item_key": "k1018",
        "nieuws_datum": "2026-12-02",
@@ -18216,7 +18216,7 @@
         "Hypo"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1025",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1025",
        "nieuws_datum": "2026-12-02",
@@ -18241,7 +18241,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1020",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1020",
        "nieuws_datum": "2026-12-03",
@@ -18266,7 +18266,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1024",
        "created_at": "2026-12-03T05:56:00+00:00",
        "item_key": "k1024",
        "nieuws_datum": "2026-12-03",
@@ -18290,7 +18290,7 @@
         "Hypo"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1028",
        "created_at": "2026-12-04T05:56:00+00:00",
        "item_key": "k1028",
        "nieuws_datum": "2026-12-03",
@@ -18314,7 +18314,7 @@
         "Board"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1032",
        "created_at": "2026-12-04T05:56:00+00:00",
        "item_key": "k1032",
        "nieuws_datum": "2026-12-04",
@@ -18338,7 +18338,7 @@
         "Digi"
        ],
        "bron_naam": "Voorbeeldbron",
-       "bron_url": "https://example.org/bericht",
+       "bron_url": "https://example.org/bericht/1036",
        "created_at": "2026-12-04T05:56:00+00:00",
        "item_key": "k1036",
        "nieuws_datum": "2026-12-04",

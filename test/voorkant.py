@@ -84,6 +84,18 @@ def rpc(name, body):
             if e and q and (q in (i.get("zin") or "").lower() or q in (i.get("kop") or "").lower()):
                 res.append({**i, "datum": e["datum"], "soort": e["soort"], "rang": 0.1})
         return sorted(res, key=lambda r: r["datum"], reverse=True)[: body.get("p_n", 60)]
+    if name == "samenvattingen":  # verzonnen lange samenvatting bij elk even bericht
+        uit = []
+        for u in body.get("p_urls") or []:
+            nr = u.rstrip("/").rsplit("/", 1)[-1]
+            if nr.isdigit() and int(nr) % 2 == 0:
+                alinea = ("Dit is een verzonnen lange samenvatting van testbericht " + nr + ". " + "Een geldverstrekker verruimt de acceptatie en licht toe waarom. " * 6).strip()
+                uit.append({"url": u, "tekst": alinea + "\n\n" + "De reacties in de markt zijn gemengd en de vervolgstappen volgen in het voorjaar. " * 3,
+                            "feiten": ["Verzonnen: 1,2 miljard euro aan aanvragen", "Verzonnen: ingangsdatum 1 februari 2027"],
+                            "partijen": [{"naam": "Voorbeeldbank", "standpunt": "ziet ruimte voor meer maatwerk"}, {"naam": "Voorbeeldbond", "standpunt": "is kritisch"}],
+                            "vervolg": [{"datum": "2027-02-01", "tekst": "nieuwe voorwaarden gaan in"}, {"datum": None, "tekst": "evaluatie later in 2027"}],
+                            "basis": "artikel" if int(nr) % 4 == 0 else "intro", "woorden": 196, "gemaakt_at": "2026-12-08T10:00:00Z"})
+        return uit
     v = RPC.get(name)
     if isinstance(v, dict) and "per" in v:  # "per": "p_datum" of ["p_datum", "p_soort"] -> sleutel "2026-12-03|dag"
         per = v["per"] if isinstance(v["per"], list) else [v["per"]]
