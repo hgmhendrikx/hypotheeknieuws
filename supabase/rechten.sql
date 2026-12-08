@@ -27,7 +27,9 @@ declare
     -- alleen voor de runs
     'week_mail', 'run_signalen',
     -- dossiers: koppelen en bijwerken
-    'dossier_koppel', 'dossier_regel_toepassen', 'dossier_bijwerken', 'dossier_werk', 'items_dossiers'];
+    'dossier_koppel', 'dossier_regel_toepassen', 'dossier_bijwerken', 'dossier_werk', 'items_dossiers',
+    -- lange samenvattingen: werkvoorraad en opslaan
+    'samenvatting_werk', 'samenvattingen_opslaan'];
 begin
   for f in select p.oid::regprocedure as sig, p.proname, p.prorettype::regtype::text as rt
              from pg_proc p join pg_namespace n on n.oid = p.pronamespace

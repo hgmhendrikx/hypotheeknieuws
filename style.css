@@ -503,3 +503,15 @@ details.block>summary.bh::before{vertical-align:-4px}
 @media (min-width:761px){#app{width:calc(100% - 32px)}}
 .rbar-s{display:inline-flex;align-items:center;gap:8px}
 @media (max-width:760px){.rbar .rbar-l{display:none}.rbar .rbar-s{order:5;flex:1 1 100%}.rbar .seg{flex:1}.rbar .seg button{flex:1}.rbar #rDat{flex:1;min-width:0}}
+
+/* ---------- Meer context: lange samenvatting onder een bericht (sinds 8-12-2026) */
+details.ctx{margin:8px 0 2px;font-size:14px}
+details.ctx>summary{display:inline-block;color:var(--ac);font-weight:600;font-size:13px;line-height:22px}
+details.ctx>summary .small{font-weight:normal}
+.ctx-b{margin:6px 0 4px;padding:10px 14px 10px 16px;border-left:3px solid #C7D2FE;background:#F8FAFF;border-radius:0 8px 8px 0;line-height:1.55}
+.ctx-b p{margin:0 0 8px}
+.ctx-k{font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:bold;color:var(--mu);margin:10px 0 3px}
+.ctx-b ul{margin:0;padding-left:18px}
+.ctx-b li{margin:2px 0}
+.ctx-v{font-size:12px;color:var(--mu);margin-top:10px}
+.item.dim details.ctx{display:none}

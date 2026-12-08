@@ -42,11 +42,67 @@ const safe = (p) => Promise.resolve(p).then((r) => (r && r.error ? { data: null,
 const SHARE = new Map();
 let DOSK = new Map(); // bericht-id -> [{slug, titel}] (dossierlabels in de dag- en weekweergave)
 const dosChips = (id) => { const l = id && DOSK.get(Number(id)); return l ? `<div class="dchips">${l.map((d) => `<a class="dchip${volgt(d.slug) ? " volg" : ""}" href="#dossiers/${esc(d.slug)}" title="Open het dossier">${volgt(d.slug) ? "★ " : ""}${esc(d.titel)}</a>`).join("")}</div>` : ""; };
-function item({ head, lead, text, sub, m, id, labels, extra, cls }) {
+function item({ head, lead, text, sub, m, id, labels, extra, cls, url }) {
   const attrs = (id ? ` id="i${esc(id)}"` : "") + (labels && labels.length ? ` data-l="${esc(labels.join(" "))}"` : "");
   const share = id ? `<button type="button" class="share" data-id="${esc(id)}" aria-label="Kopieer link en tekst van dit bericht">Deel</button>` : "";
-  return `<div class="item${cls ? " " + cls : ""}"${attrs}>${share}${head ? `<div class="hd">${head}</div>` : ""}${lead ? `<b>${lead}</b> ` : ""}${esc(text)}${sub ? `<div class="why">${sub}</div>` : ""}${m || ""}${dosChips(id)}${extra || ""}</div>`;
+  const u = url || (id && SHARE.get(String(id)) || {}).bron_url;
+  return `<div class="item${cls ? " " + cls : ""}"${attrs}>${share}${head ? `<div class="hd">${head}</div>` : ""}${lead ? `<b>${lead}</b> ` : ""}${esc(text)}${sub ? `<div class="why">${sub}</div>` : ""}${m || ""}${dosChips(id)}${ctxPlek(u)}${extra || ""}</div>`;
 }
+
+// ---------- lange samenvatting ("Meer context"), per artikel uit de database (artikel_samenvatting)
+// item() zet een lege plek met de link; ctxVullen() haalt alle samenvattingen van het scherm in één keer op.
+const CTX = new Map(); // url -> samenvatting of null (geen)
+let ctxTermen = null;  // zoektermen op het zoekscherm: treffers markeren en het stuk openklappen
+const ctxPlek = (u) => (safeUrl(u) ? `<div class="ctxp" data-url="${esc(u)}"></div>` : "");
+function ctxHtml(c) {
+  const mk = (t) => (ctxTermen ? hl(t, ctxTermen) : esc(t));
+  const alineas = String(c.tekst || "").split(/\n\s*\n/).map((a) => a.trim()).filter(Boolean);
+  const lijst = (kop, rijen) => (rijen.length ? `<div class="ctx-k">${kop}</div><ul>${rijen.join("")}</ul>` : "");
+  const feiten = (c.feiten || []).filter((f) => typeof f === "string" && f.trim()).map((f) => `<li>${mk(f)}</li>`);
+  const partijen = (c.partijen || []).filter((x) => x && x.naam).map((x) => `<li><b>${mk(x.naam)}</b>${x.standpunt ? `: ${mk(x.standpunt)}` : ""}</li>`);
+  const vervolg = (c.vervolg || []).filter((x) => x && x.tekst).map((x) => `<li>${x.datum ? `<b>${esc(dmy(x.datum))}</b> ` : ""}${mk(x.tekst)}</li>`);
+  const basis = c.basis === "intro" ? "alleen de titel en het intro (het artikel zelf was niet te lezen)" : "het hele artikel";
+  return `<summary>Meer context <span class="small">· ${c.woorden || ""} woorden${c.basis === "intro" ? " · alleen intro" : ""}</span></summary>
+    <div class="ctx-b">${alineas.map((a) => `<p>${mk(a)}</p>`).join("")}${lijst("Feiten en cijfers", feiten)}${lijst("Wie zegt wat", partijen)}${lijst("Wat volgt", vervolg)}
+    <div class="ctx-v">Samenvatting in eigen woorden op basis van ${basis}. Lees voor citaten en details het origineel bij de bron.</div></div>`;
+}
+let ctxBezig = false;
+async function ctxVullen() {
+  if (ctxBezig) return;
+  ctxBezig = true;
+  try {
+    const plekken = [...main.querySelectorAll(".ctxp:not([data-k])")];
+    if (!plekken.length) return;
+    const nodig = [...new Set(plekken.map((p) => p.dataset.url).filter((u) => !CTX.has(u)))];
+    for (let i = 0; i < nodig.length; i += 100) {
+      const deel = nodig.slice(i, i + 100);
+      const { data } = await safe(sb.rpc("samenvattingen", { p_urls: deel }));
+      deel.forEach((u) => CTX.set(u, null));
+      (data || []).forEach((r) => CTX.set(r.url, r));
+    }
+    plekken.forEach((p) => {
+      if (!p.isConnected) return;
+      p.dataset.k = "1";
+      const c = CTX.get(p.dataset.url);
+      if (!c) return;
+      const d = document.createElement("details");
+      d.className = "ctx";
+      d.innerHTML = ctxHtml(c);
+      // Op het zoekscherm: open als de treffer alleen in de samenvatting staat
+      if (ctxTermen && ctxTermen.length) {
+        const item = p.closest(".item");
+        const zicht = item ? item.textContent.toLowerCase() : "";
+        const lang = [c.tekst, ...(c.feiten || []), ...(c.partijen || []).map((x) => `${x.naam} ${x.standpunt || ""}`)].join(" ").toLowerCase();
+        if (ctxTermen.some((t) => lang.includes(t.toLowerCase()) && !zicht.includes(t.toLowerCase()))) d.open = true;
+      }
+      p.replaceWith(d);
+    });
+  } finally {
+    ctxBezig = false;
+    if (main.querySelector(".ctxp:not([data-k])")) setTimeout(ctxVullen, 0);
+  }
+}
+
 const block = (title, rows, n, cls) => (rows ? `<div class="block${cls ? " " + cls : ""}"><div class="bh">${title}${n != null ? `<span class="badge">${n}</span>` : ""}</div>${rows}</div>` : "");
 
 // ---------- cache (alleen in het geheugen, wordt geleegd bij uitloggen)
@@ -125,6 +181,7 @@ recentZoek();
 let rid = 0; // groeit bij elke navigatie; trage antwoorden van een vorige pagina worden genegeerd
 function route() {
   rid++;
+  ctxTermen = null;
   const [v = "dag", arg, arg2] = (location.hash.slice(1) || "dag").split("/");
   document.querySelectorAll(".tabs a").forEach((a) => { const on = a.dataset.v === v; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
   const on = document.querySelector(".tabs a.on");
@@ -141,6 +198,8 @@ function route() {
   location.hash = "#dag";
 }
 const main = $("#main");
+let ctxTimer = null;
+new MutationObserver(() => { clearTimeout(ctxTimer); ctxTimer = setTimeout(ctxVullen, 60); }).observe(main, { childList: true, subtree: true });
 const loading = () => (main.innerHTML = `<div class="empty" role="status">Laden…</div>`);
 const fail = (e) => (main.innerHTML = `<div class="empty" role="alert">Er ging iets mis bij het laden: ${esc(e.message || e)}</div>`);
 
@@ -887,7 +946,7 @@ function verhaalTeken() {
       <div class="ve-b">${ms.map((m) => `<div class="ve-m"><span class="dia ${esc(m.soort)}" aria-hidden="true"></span>${esc(m.titel)}</div>`).join("")}
         <div class="ve-t"><span class="rol ${esc(i.rol)}">${ROL[i.rol] || ""}</span>${i.sectie === "top" ? `<span class="tag">topbericht</span>` : ""}${nieuw ? `<span class="nieuw">nieuw</span>` : ""}${naStand && !nieuw ? `<span class="tag">na de stand</span>` : ""}</div>
         ${i.kop ? `<div class="ve-k">${esc(i.kop)}</div>` : ""}<div>${esc(i.zin)}</div>${sub}
-        ${meta(pills(i.labels), src(i.bron_naam, i.bron_url), `<a href="#${esc(i.ed_soort)}/${esc(i.ed_datum)}/i${esc(i.id)}">in de ${i.ed_soort === "week" ? "weekeditie" : "editie"} van ${esc(kort(i.ed_datum))}</a>`)}</div></div>`;
+        ${meta(pills(i.labels), src(i.bron_naam, i.bron_url), `<a href="#${esc(i.ed_soort)}/${esc(i.ed_datum)}/i${esc(i.id)}">in de ${i.ed_soort === "week" ? "weekeditie" : "editie"} van ${esc(kort(i.ed_datum))}</a>`)}${ctxPlek(i.bron_url)}</div></div>`;
   });
   const komend = mom.filter((m) => m.datum > t);
   if (komend.length && !spl && !DOS.nieuw) {
@@ -1270,13 +1329,14 @@ async function zoekView(q) {
   if (error) return fail(error);
   // Woordstammen markeren: "aflossingsvrij" vindt ook "aflossingsvrije"
   const terms = q.replace(/["()]/g, " ").split(/\s+/).filter((w) => w.length >= 2 && !/^(or|of|en|-.*)$/i.test(w)).map((w) => (w.length > 6 ? w.slice(0, w.length - 2) : w));
+  ctxTermen = terms;
   if (!data.length) { main.innerHTML = `<div class="empty">Niets gevonden voor “${esc(q)}”.<br><span class="small">Probeer een ander woord, of gebruik het <a href="#archief">archief</a> met filters.</span></div>`; return; }
   const seen = new Set();
   main.innerHTML = `<div class="wrap"><div class="small">${data.length} berichten${data.length === 80 ? " (eerste 80)" : ""} voor “${esc(q)}” · nieuwste eerst · <a href="#archief">verfijn in het archief</a></div>` + data.map((i) => {
     const key = i.soort + i.datum; let head = "";
     if (!seen.has(key)) { seen.add(key); head = `<div class="hit-date"><a href="#${esc(i.soort)}/${esc(i.datum)}">${esc(lang(i.datum))} · ${i.soort === "week" ? "weekoverzicht" : "dagoverzicht"}</a></div>`; }
     const sub = i.waarom ? `<b>Waarom relevant:</b> ${hl(i.waarom, terms)}` : i.impact ? `<b>Impact:</b> ${hl(i.impact, terms)}` : "";
-    return head + `<div class="block flat-first"><div class="item"><div class="hd"><a href="#${esc(i.soort)}/${esc(i.datum)}/i${esc(i.id)}">${i.kop ? hl(i.kop, terms) : esc(i.categorie || i.sectie)}</a></div>${hl(i.zin, terms)}${sub ? `<div class="why">${sub}</div>` : ""}${meta(esc(i.categorie || i.sectie), pills(i.labels), i.nieuws_datum ? `nieuws ${esc(dmy(i.nieuws_datum))}` : "", src(i.bron_naam, i.bron_url))}</div></div>`;
+    return head + `<div class="block flat-first"><div class="item"><div class="hd"><a href="#${esc(i.soort)}/${esc(i.datum)}/i${esc(i.id)}">${i.kop ? hl(i.kop, terms) : esc(i.categorie || i.sectie)}</a></div>${hl(i.zin, terms)}${sub ? `<div class="why">${sub}</div>` : ""}${meta(esc(i.categorie || i.sectie), pills(i.labels), i.nieuws_datum ? `nieuws ${esc(dmy(i.nieuws_datum))}` : "", src(i.bron_naam, i.bron_url))}${ctxPlek(i.bron_url)}</div></div>`;
   }).join("") + `</div>`;
 }
 
@@ -1320,7 +1380,7 @@ async function archiefView() {
     $("#res").innerHTML = `<div class="small">${data.length} resultaten${data.length === 300 ? " (eerste 300; verfijn je zoekopdracht)" : ""}</div>` + data.map((i) => {
       const key = i.editions.soort + i.editions.datum; let head = "";
       if (!seen.has(key)) { seen.add(key); head = `<div class="hit-date"><a href="#${i.editions.soort}/${i.editions.datum}">${esc(lang(i.editions.datum))} · ${i.editions.soort === "week" ? "weekoverzicht" : "dagoverzicht"}</a></div>`; }
-      return head + `<div class="block flat-first">${item({ head: i.kop ? `<a href="#${i.editions.soort}/${i.editions.datum}/i${esc(i.id)}">${esc(i.kop)}</a>` : "", text: i.zin, sub: i.waarom ? `<b>Waarom relevant:</b> ${esc(i.waarom)}` : i.impact ? `<b>Impact:</b> ${esc(i.impact)}` : "", m: meta(esc(i.categorie || i.sectie), pills(i.labels), `nieuws ${esc(dmy(i.nieuws_datum))}`, src(i.bron_naam, i.bron_url)) })}</div>`;
+      return head + `<div class="block flat-first">${item({ head: i.kop ? `<a href="#${i.editions.soort}/${i.editions.datum}/i${esc(i.id)}">${esc(i.kop)}</a>` : "", text: i.zin, sub: i.waarom ? `<b>Waarom relevant:</b> ${esc(i.waarom)}` : i.impact ? `<b>Impact:</b> ${esc(i.impact)}` : "", m: meta(esc(i.categorie || i.sectie), pills(i.labels), `nieuws ${esc(dmy(i.nieuws_datum))}`, src(i.bron_naam, i.bron_url)), url: i.bron_url })}</div>`;
     }).join("");
   };
   $("#go").onclick = run; $("#q").addEventListener("keydown", (e) => { if (e.key === "Enter") run(); });
