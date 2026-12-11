@@ -93,8 +93,9 @@ create or replace view public.tarief_dag with (security_invoker = true) as
 revoke all on public.tarief_dag from anon;
 grant select on public.tarief_dag to authenticated;
 
--- Positie van de eigen en gevolgde labels: rang, tarief, afstand tot #1 en #5, verschil met de vorige stand
-create or replace function public.onze_positie(p_datum date)
+-- Oude positielogica (ochtendstand tarief_dag, stap t.o.v. vorige dag). Sinds 11-12-2026 alleen nog terugval:
+-- de geldende public.onze_positie staat in peloton.sql (laatste meting, plek t.o.v. vorige week).
+create or replace function public.onze_positie_dag(p_datum date)
  returns jsonb language sql stable set search_path to 'public'
 as $f$
   with d as (select max(datum) as nu from tarieven where bron = 'moneywise' and datum <= p_datum),
@@ -257,7 +258,7 @@ as $f$
 $f$;
 
 -- Rechten: alleen ingelogde gebruikers
-revoke execute on function public.onze_positie(date), public.rente_matrix(date, text), public.zoek_items(text, int),
+revoke execute on function public.onze_positie_dag(date), public.rente_matrix(date, text), public.zoek_items(text, int),
   public.binnenkort(date, int), public.verantwoording(date), public.eerdere_top(date, int) from public, anon;
-grant execute on function public.onze_positie(date), public.rente_matrix(date, text), public.zoek_items(text, int),
+grant execute on function public.onze_positie_dag(date), public.rente_matrix(date, text), public.zoek_items(text, int),
   public.binnenkort(date, int), public.verantwoording(date), public.eerdere_top(date, int) to authenticated;

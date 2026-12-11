@@ -9683,7 +9683,9 @@
        "van": 20,
        "tot1": 15,
        "tot5": 7,
-       "stap": 0
+       "oud_rang": 8,
+       "oud": 4.13,
+       "stap": -3
       },
       {
        "naam": "Centraal Beheer",
@@ -9694,7 +9696,9 @@
        "van": 20,
        "tot1": 15,
        "tot5": 7,
-       "stap": 0
+       "oud_rang": 8,
+       "oud": 4.18,
+       "stap": -3
       },
       {
        "naam": "Centraal Beheer",
@@ -9705,7 +9709,9 @@
        "van": 20,
        "tot1": 15,
        "tot5": 7,
-       "stap": 0
+       "oud_rang": 8,
+       "oud": 4.48,
+       "stap": -3
       },
       {
        "naam": "Syntrus",
@@ -9716,7 +9722,9 @@
        "van": 20,
        "tot1": 2,
        "tot5": -6,
-       "stap": -4
+       "oud_rang": 4,
+       "oud": 4.06,
+       "stap": -9
       },
       {
        "naam": "Syntrus",
@@ -9727,7 +9735,9 @@
        "van": 20,
        "tot1": 2,
        "tot5": -6,
-       "stap": -4
+       "oud_rang": 4,
+       "oud": 4.11,
+       "stap": -9
       },
       {
        "naam": "Syntrus",
@@ -9738,7 +9748,9 @@
        "van": 19,
        "tot1": 2,
        "tot5": -6,
-       "stap": -4
+       "oud_rang": 4,
+       "oud": 4.29,
+       "stap": -9
       },
       {
        "naam": "Syntrus",
@@ -9749,7 +9761,9 @@
        "van": 20,
        "tot1": 2,
        "tot5": -6,
-       "stap": -4
+       "oud_rang": 4,
+       "oud": 4.41,
+       "stap": -9
       },
       {
        "naam": "Attens",
@@ -9760,6 +9774,8 @@
        "van": 20,
        "tot1": 33,
        "tot5": 25,
+       "oud_rang": 18,
+       "oud": 4.28,
        "stap": 0
       },
       {
@@ -9771,6 +9787,8 @@
        "van": 20,
        "tot1": 33,
        "tot5": 25,
+       "oud_rang": 18,
+       "oud": 4.33,
        "stap": 0
       },
       {
@@ -9782,6 +9800,8 @@
        "van": 19,
        "tot1": 33,
        "tot5": 25,
+       "oud_rang": 17,
+       "oud": 4.51,
        "stap": 0
       },
       {
@@ -9793,6 +9813,8 @@
        "van": 20,
        "tot1": 33,
        "tot5": 25,
+       "oud_rang": 18,
+       "oud": 4.63,
        "stap": 0
       },
       {
@@ -9804,6 +9826,8 @@
        "van": 20,
        "tot1": 8,
        "tot5": 0,
+       "oud_rang": 2,
+       "oud": 4.03,
        "stap": 0
       },
       {
@@ -9815,6 +9839,8 @@
        "van": 20,
        "tot1": 8,
        "tot5": 0,
+       "oud_rang": 2,
+       "oud": 4.08,
        "stap": 0
       },
       {
@@ -9826,6 +9852,8 @@
        "van": 19,
        "tot1": 8,
        "tot5": 0,
+       "oud_rang": 2,
+       "oud": 4.26,
        "stap": 0
       },
       {
@@ -9837,6 +9865,8 @@
        "van": 20,
        "tot1": 8,
        "tot5": 0,
+       "oud_rang": 2,
+       "oud": 4.38,
        "stap": 0
       },
       {
@@ -9848,7 +9878,9 @@
        "van": 20,
        "tot1": 27,
        "tot5": 19,
-       "stap": 2
+       "oud_rang": 17,
+       "oud": 4.24,
+       "stap": -2
       },
       {
        "naam": "Vista",
@@ -9859,7 +9891,9 @@
        "van": 20,
        "tot1": 27,
        "tot5": 19,
-       "stap": 2
+       "oud_rang": 17,
+       "oud": 4.29,
+       "stap": -2
       },
       {
        "naam": "Vista",
@@ -9870,7 +9904,9 @@
        "van": 19,
        "tot1": 27,
        "tot5": 19,
-       "stap": 2
+       "oud_rang": 16,
+       "oud": 4.47,
+       "stap": -2
       },
       {
        "naam": "Vista",
@@ -9881,7 +9917,9 @@
        "van": 20,
        "tot1": 27,
        "tot5": 19,
-       "stap": 2
+       "oud_rang": 17,
+       "oud": 4.59,
+       "stap": -2
       }
      ]
     },
@@ -9897,6 +9935,8 @@
        "van": 20,
        "tot1": 16,
        "tot5": 12,
+       "oud_rang": 8,
+       "oud": 4.1,
        "stap": 0
       },
       {
@@ -9908,6 +9948,8 @@
        "van": 20,
        "tot1": 16,
        "tot5": 12,
+       "oud_rang": 8,
+       "oud": 4.15,
        "stap": 0
       },
       {
@@ -9919,6 +9961,8 @@
        "van": 20,
        "tot1": 16,
        "tot5": 12,
+       "oud_rang": 8,
+       "oud": 4.45,
        "stap": 0
       },
       {
@@ -9930,7 +9974,9 @@
        "van": 20,
        "tot1": 0,
        "tot5": -4,
-       "stap": -3
+       "oud_rang": 4,
+       "oud": 4.06,
+       "stap": -12
       },
       {
        "naam": "Syntrus",
@@ -9941,7 +9987,9 @@
        "van": 20,
        "tot1": 0,
        "tot5": -4,
-       "stap": -3
+       "oud_rang": 4,
+       "oud": 4.11,
+       "stap": -12
       },
       {
        "naam": "Syntrus",
@@ -9952,7 +10000,9 @@
        "van": 19,
        "tot1": 0,
        "tot5": -4,
-       "stap": -3
+       "oud_rang": 4,
+       "oud": 4.29,
+       "stap": -12
       },
       {
        "naam": "Syntrus",
@@ -9963,7 +10013,9 @@
        "van": 20,
        "tot1": 0,
        "tot5": -4,
-       "stap": -3
+       "oud_rang": 4,
+       "oud": 4.41,
+       "stap": -12
       },
       {
        "naam": "Attens",
@@ -9974,6 +10026,8 @@
        "van": 20,
        "tot1": 34,
        "tot5": 30,
+       "oud_rang": 18,
+       "oud": 4.28,
        "stap": 0
       },
       {
@@ -9985,6 +10039,8 @@
        "van": 20,
        "tot1": 34,
        "tot5": 30,
+       "oud_rang": 18,
+       "oud": 4.33,
        "stap": 0
       },
       {
@@ -9996,6 +10052,8 @@
        "van": 19,
        "tot1": 34,
        "tot5": 30,
+       "oud_rang": 17,
+       "oud": 4.51,
        "stap": 0
       },
       {
@@ -10007,6 +10065,8 @@
        "van": 20,
        "tot1": 34,
        "tot5": 30,
+       "oud_rang": 18,
+       "oud": 4.63,
        "stap": 0
       },
       {
@@ -10018,6 +10078,8 @@
        "van": 20,
        "tot1": 4,
        "tot5": 0,
+       "oud_rang": 3,
+       "oud": 4.03,
        "stap": -5
       },
       {
@@ -10029,6 +10091,8 @@
        "van": 20,
        "tot1": 4,
        "tot5": 0,
+       "oud_rang": 3,
+       "oud": 4.08,
        "stap": -5
       },
       {
@@ -10040,6 +10104,8 @@
        "van": 19,
        "tot1": 4,
        "tot5": 0,
+       "oud_rang": 3,
+       "oud": 4.26,
        "stap": -5
       },
       {
@@ -10051,6 +10117,8 @@
        "van": 20,
        "tot1": 4,
        "tot5": 0,
+       "oud_rang": 3,
+       "oud": 4.38,
        "stap": -5
       },
       {
@@ -10062,7 +10130,9 @@
        "van": 20,
        "tot1": 28,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": 16,
+       "oud": 4.24,
+       "stap": -2
       },
       {
        "naam": "Vista",
@@ -10073,7 +10143,9 @@
        "van": 20,
        "tot1": 28,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": 16,
+       "oud": 4.29,
+       "stap": -2
       },
       {
        "naam": "Vista",
@@ -10084,7 +10156,9 @@
        "van": 19,
        "tot1": 28,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": 15,
+       "oud": 4.47,
+       "stap": -2
       },
       {
        "naam": "Vista",
@@ -10095,7 +10169,9 @@
        "van": 20,
        "tot1": 28,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": 16,
+       "oud": 4.59,
+       "stap": -2
       }
      ]
     },
@@ -10111,6 +10187,8 @@
        "van": 20,
        "tot1": 13,
        "tot5": 7,
+       "oud_rang": 8,
+       "oud": 4.1,
        "stap": -5
       },
       {
@@ -10122,6 +10200,8 @@
        "van": 20,
        "tot1": 13,
        "tot5": 7,
+       "oud_rang": 8,
+       "oud": 4.15,
        "stap": -5
       },
       {
@@ -10133,6 +10213,8 @@
        "van": 20,
        "tot1": 13,
        "tot5": 7,
+       "oud_rang": 8,
+       "oud": 4.45,
        "stap": -5
       },
       {
@@ -10144,7 +10226,9 @@
        "van": 20,
        "tot1": 2,
        "tot5": -4,
-       "stap": 0
+       "oud_rang": 7,
+       "oud": 4.06,
+       "stap": -12
       },
       {
        "naam": "Syntrus",
@@ -10155,7 +10239,9 @@
        "van": 20,
        "tot1": 2,
        "tot5": -4,
-       "stap": 0
+       "oud_rang": 7,
+       "oud": 4.11,
+       "stap": -12
       },
       {
        "naam": "Syntrus",
@@ -10166,7 +10252,9 @@
        "van": 19,
        "tot1": 2,
        "tot5": -4,
-       "stap": 0
+       "oud_rang": 7,
+       "oud": 4.29,
+       "stap": -12
       },
       {
        "naam": "Syntrus",
@@ -10177,7 +10265,9 @@
        "van": 20,
        "tot1": 2,
        "tot5": -4,
-       "stap": 0
+       "oud_rang": 7,
+       "oud": 4.41,
+       "stap": -12
       },
       {
        "naam": "Attens",
@@ -10188,6 +10278,8 @@
        "van": 20,
        "tot1": 36,
        "tot5": 30,
+       "oud_rang": 18,
+       "oud": 4.28,
        "stap": 0
       },
       {
@@ -10199,6 +10291,8 @@
        "van": 20,
        "tot1": 36,
        "tot5": 30,
+       "oud_rang": 18,
+       "oud": 4.33,
        "stap": 0
       },
       {
@@ -10210,6 +10304,8 @@
        "van": 19,
        "tot1": 36,
        "tot5": 30,
+       "oud_rang": 17,
+       "oud": 4.51,
        "stap": 0
       },
       {
@@ -10221,6 +10317,8 @@
        "van": 20,
        "tot1": 36,
        "tot5": 30,
+       "oud_rang": 18,
+       "oud": 4.63,
        "stap": 0
       },
       {
@@ -10232,7 +10330,9 @@
        "van": 20,
        "tot1": 2,
        "tot5": -4,
-       "stap": -4
+       "oud_rang": 2,
+       "oud": 4.03,
+       "stap": -9
       },
       {
        "naam": "Argenta",
@@ -10243,7 +10343,9 @@
        "van": 20,
        "tot1": 2,
        "tot5": -4,
-       "stap": -4
+       "oud_rang": 2,
+       "oud": 4.08,
+       "stap": -9
       },
       {
        "naam": "Argenta",
@@ -10254,7 +10356,9 @@
        "van": 19,
        "tot1": 2,
        "tot5": -4,
-       "stap": -4
+       "oud_rang": 2,
+       "oud": 4.26,
+       "stap": -9
       },
       {
        "naam": "Argenta",
@@ -10265,7 +10369,9 @@
        "van": 20,
        "tot1": 2,
        "tot5": -4,
-       "stap": -4
+       "oud_rang": 2,
+       "oud": 4.38,
+       "stap": -9
       },
       {
        "naam": "Vista",
@@ -10276,7 +10382,9 @@
        "van": 20,
        "tot1": 30,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": 16,
+       "oud": 4.24,
+       "stap": -2
       },
       {
        "naam": "Vista",
@@ -10287,7 +10395,9 @@
        "van": 20,
        "tot1": 30,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": 16,
+       "oud": 4.29,
+       "stap": -2
       },
       {
        "naam": "Vista",
@@ -10298,7 +10408,9 @@
        "van": 19,
        "tot1": 30,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": 15,
+       "oud": 4.47,
+       "stap": -2
       },
       {
        "naam": "Vista",
@@ -10309,7 +10421,9 @@
        "van": 20,
        "tot1": 30,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": 16,
+       "oud": 4.59,
+       "stap": -2
       }
      ]
     },
@@ -10325,7 +10439,9 @@
        "van": 20,
        "tot1": 10,
        "tot5": 3,
-       "stap": -4
+       "oud_rang": 8,
+       "oud": 4.1,
+       "stap": -9
       },
       {
        "naam": "Centraal Beheer",
@@ -10336,7 +10452,9 @@
        "van": 20,
        "tot1": 10,
        "tot5": 3,
-       "stap": -4
+       "oud_rang": 8,
+       "oud": 4.15,
+       "stap": -9
       },
       {
        "naam": "Centraal Beheer",
@@ -10347,7 +10465,9 @@
        "van": 20,
        "tot1": 10,
        "tot5": 3,
-       "stap": -4
+       "oud_rang": 8,
+       "oud": 4.45,
+       "stap": -9
       },
       {
        "naam": "Syntrus",
@@ -10358,7 +10478,9 @@
        "van": 20,
        "tot1": 3,
        "tot5": -4,
-       "stap": 0
+       "oud_rang": 7,
+       "oud": 4.06,
+       "stap": -12
       },
       {
        "naam": "Syntrus",
@@ -10369,7 +10491,9 @@
        "van": 20,
        "tot1": 3,
        "tot5": -4,
-       "stap": 0
+       "oud_rang": 7,
+       "oud": 4.11,
+       "stap": -12
       },
       {
        "naam": "Syntrus",
@@ -10380,7 +10504,9 @@
        "van": 19,
        "tot1": 3,
        "tot5": -4,
-       "stap": 0
+       "oud_rang": 7,
+       "oud": 4.29,
+       "stap": -12
       },
       {
        "naam": "Syntrus",
@@ -10391,7 +10517,9 @@
        "van": 20,
        "tot1": 3,
        "tot5": -4,
-       "stap": 0
+       "oud_rang": 7,
+       "oud": 4.41,
+       "stap": -12
       },
       {
        "naam": "Attens",
@@ -10402,6 +10530,8 @@
        "van": 20,
        "tot1": 39,
        "tot5": 32,
+       "oud_rang": 18,
+       "oud": 4.28,
        "stap": 2
       },
       {
@@ -10413,6 +10543,8 @@
        "van": 20,
        "tot1": 39,
        "tot5": 32,
+       "oud_rang": 18,
+       "oud": 4.33,
        "stap": 2
       },
       {
@@ -10424,6 +10556,8 @@
        "van": 19,
        "tot1": 39,
        "tot5": 32,
+       "oud_rang": 17,
+       "oud": 4.51,
        "stap": 2
       },
       {
@@ -10435,6 +10569,8 @@
        "van": 20,
        "tot1": 39,
        "tot5": 32,
+       "oud_rang": 18,
+       "oud": 4.63,
        "stap": 2
       },
       {
@@ -10446,7 +10582,9 @@
        "van": 20,
        "tot1": 3,
        "tot5": -4,
-       "stap": 0
+       "oud_rang": 3,
+       "oud": 4.03,
+       "stap": -9
       },
       {
        "naam": "Argenta",
@@ -10457,7 +10595,9 @@
        "van": 20,
        "tot1": 3,
        "tot5": -4,
-       "stap": 0
+       "oud_rang": 3,
+       "oud": 4.08,
+       "stap": -9
       },
       {
        "naam": "Argenta",
@@ -10468,7 +10608,9 @@
        "van": 19,
        "tot1": 3,
        "tot5": -4,
-       "stap": 0
+       "oud_rang": 3,
+       "oud": 4.26,
+       "stap": -9
       },
       {
        "naam": "Argenta",
@@ -10479,7 +10621,9 @@
        "van": 20,
        "tot1": 3,
        "tot5": -4,
-       "stap": 0
+       "oud_rang": 3,
+       "oud": 4.38,
+       "stap": -9
       },
       {
        "naam": "Vista",
@@ -10490,7 +10634,9 @@
        "van": 20,
        "tot1": 31,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": 14,
+       "oud": 4.2,
+       "stap": 2
       },
       {
        "naam": "Vista",
@@ -10501,7 +10647,9 @@
        "van": 20,
        "tot1": 31,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": 14,
+       "oud": 4.25,
+       "stap": 2
       },
       {
        "naam": "Vista",
@@ -10512,7 +10660,9 @@
        "van": 19,
        "tot1": 31,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": 13,
+       "oud": 4.43,
+       "stap": 2
       },
       {
        "naam": "Vista",
@@ -10523,7 +10673,9 @@
        "van": 20,
        "tot1": 31,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": 14,
+       "oud": 4.55,
+       "stap": 2
       }
      ]
     },
@@ -10539,7 +10691,9 @@
        "van": 20,
        "tot1": 12,
        "tot5": 6,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Centraal Beheer",
@@ -10550,7 +10704,9 @@
        "van": 20,
        "tot1": 12,
        "tot5": 6,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Centraal Beheer",
@@ -10561,7 +10717,9 @@
        "van": 20,
        "tot1": 12,
        "tot5": 6,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Syntrus",
@@ -10572,7 +10730,9 @@
        "van": 20,
        "tot1": 8,
        "tot5": 2,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Syntrus",
@@ -10583,7 +10743,9 @@
        "van": 20,
        "tot1": 8,
        "tot5": 2,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Syntrus",
@@ -10594,7 +10756,9 @@
        "van": 19,
        "tot1": 8,
        "tot5": 2,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Syntrus",
@@ -10605,7 +10769,9 @@
        "van": 20,
        "tot1": 8,
        "tot5": 2,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Attens",
@@ -10616,7 +10782,9 @@
        "van": 20,
        "tot1": 30,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Attens",
@@ -10627,7 +10795,9 @@
        "van": 20,
        "tot1": 30,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Attens",
@@ -10638,7 +10808,9 @@
        "van": 19,
        "tot1": 30,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Attens",
@@ -10649,7 +10821,9 @@
        "van": 20,
        "tot1": 30,
        "tot5": 24,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Argenta",
@@ -10660,7 +10834,9 @@
        "van": 20,
        "tot1": 5,
        "tot5": -1,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Argenta",
@@ -10671,7 +10847,9 @@
        "van": 20,
        "tot1": 5,
        "tot5": -1,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Argenta",
@@ -10682,7 +10860,9 @@
        "van": 19,
        "tot1": 5,
        "tot5": -1,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Argenta",
@@ -10693,7 +10873,9 @@
        "van": 20,
        "tot1": 5,
        "tot5": -1,
-       "stap": 0
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Vista",
@@ -10704,7 +10886,9 @@
        "van": 20,
        "tot1": 22,
        "tot5": 16,
-       "stap": -4
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Vista",
@@ -10715,7 +10899,9 @@
        "van": 20,
        "tot1": 22,
        "tot5": 16,
-       "stap": -4
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Vista",
@@ -10726,7 +10912,9 @@
        "van": 19,
        "tot1": 22,
        "tot5": 16,
-       "stap": -4
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       },
       {
        "naam": "Vista",
@@ -10737,7 +10925,9 @@
        "van": 20,
        "tot1": 22,
        "tot5": 16,
-       "stap": -4
+       "oud_rang": null,
+       "oud": null,
+       "stap": null
       }
      ]
     }

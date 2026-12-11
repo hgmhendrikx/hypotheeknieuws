@@ -370,8 +370,14 @@ function positie(pos) {
   rows.forEach((r) => { if (!by.has(r.naam)) by.set(r.naam, { naam: r.naam, soort: r.soort, c: {} }); by.get(r.naam).c[r.pagina] = r; });
   const cel = (r) => {
     if (!r) return `<td class="na" title="Niet in de lijst">–</td>`;
-    const tip = `${r.naam} ${PAG[r.pagina]}: ${pc(r.tarief)}% · plek ${r.rang} van ${r.van} · ${r.tot1} bp boven #1, ${r.tot5 > 0 ? r.tot5 + " bp boven #5" : "in de top 5"}${r.stap ? ` · stap ${sg(r.stap)} bp` : ""}`;
-    return `<td class="${r.rang <= 5 ? "in5" : ""}" title="${esc(tip)}"><b>${r.rang}${r.stap ? `<i class="${r.stap < 0 ? "down" : "up"}" aria-hidden="true">${r.stap < 0 ? "▼" : "▲"}</i>` : ""}</b><span>+${r.tot1}</span></td>`;
+    // verschuiving in plekken t.o.v. vorige week: ▲ = hoger in de ranglijst (goedkoper dan anderen), ▼ = lager
+    const mv = r.oud_rang != null ? r.oud_rang - r.rang : null;
+    const pijl = mv > 0 ? `<i class="down" aria-hidden="true">▲${mv}</i>` : mv < 0 ? `<i class="up" aria-hidden="true">▼${-mv}</i>` : "";
+    const tip = `${r.naam} ${PAG[r.pagina]}: ${pc(r.tarief)}% · plek ${r.rang} van ${r.van}`
+      + (r.oud_rang != null ? ` (vorige week plek ${r.oud_rang})` : "")
+      + ` · ${r.tot1 ? r.tot1 + " bp duurder dan #1" : "laagste tarief"}, ${r.tot5 > 0 ? r.tot5 + " bp duurder dan #5" : "in de top 5"}`
+      + (r.stap != null ? ` · tarief ${r.stap ? sg(r.stap) + " bp" : "gelijk"} t.o.v. vorige week` : "");
+    return `<td class="${r.rang <= 5 ? "in5" : ""}" title="${esc(tip)}"><b>${r.rang}${pijl}</b><span>${r.tot1 ? r.tot1 + " bp" : "laagste"}</span></td>`;
   };
   let lastSoort = null;
   const body = [...by.values()].map((x) => {
@@ -379,7 +385,7 @@ function positie(pos) {
     return `<tr class="${x.soort}${sep}"><th scope="row">${esc(x.naam)}</th>${PAGS.map((p) => cel(x.c[p])).join("")}</tr>`;
   }).join("");
   return `<div class="sh">Positie op Moneywise${pos.datum ? ` · ${dm(pos.datum)}` : ""}</div><table class="pos"><tr><th></th><th>NHG<br>5j</th><th>NHG<br>10j</th><th>NHG<br>20j</th><th>100%<br>10j</th></tr>${body}</table>
-    <div class="small">Plek in de ranglijst en afstand tot #1 in bp. Vetgedrukt groen = top 5; ▼▲ = stap sinds de vorige stand.</div>`;
+    <div class="small">Groot getal = plek (vetgedrukt groen = top 5), ▲▼ = plekken gestegen of gedaald t.o.v. vorige week. Klein getal = bp duurder dan de laagste (#1). Laatste meting van de dag.</div>`;
 }
 
 function groupBy(arr, key) {

@@ -68,7 +68,7 @@ h1 a{color:inherit;text-decoration:none}
 .pos td b{display:block;font-size:13px}
 .pos td span{font-size:10px;color:var(--mu)}
 .pos td.in5 b{color:var(--eigen)}
-.pos td i{font-style:normal;font-size:8px;margin-left:1px;vertical-align:2px}
+.pos td i{font-style:normal;font-size:9px;margin-left:2px;vertical-align:2px}
 .pos td.na{color:var(--mu);cursor:default}
 
 .block{border:1px solid #CBD5E1;border-radius:12px;margin-bottom:18px;overflow:hidden}
