@@ -59,75 +59,75 @@ create or replace function public.mail_stijl() returns jsonb
     'cr', 'vertical-align:top;width:282px;padding:0 14px 18px 14px',
     'onder', 'font-family:Arial,sans-serif;padding:0 14px 22px;font-size:14px;line-height:21px;color:#0F172A',
     'hd', 'font-family:Arial,sans-serif;padding:22px 24px 14px',
-    'hr', 'font-size:13px;line-height:19px;color:#64748B',
-    'kk', 'font-weight:bold;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#4F46E5',
+    'hr', 'font-size:13px;line-height:19px;color:#475569',
+    'kk', 'font-weight:bold;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#2563EB',
     'tt1', 'font-weight:bold;font-size:30px;line-height:38px;color:#0F172A',
     'nvp', 'font-family:Arial,sans-serif;padding:4px 0 14px 0',
-    'nh', 'font-weight:bold;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#64748B;padding:4px 8px 6px',
+    'nh', 'font-weight:bold;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#475569;padding:4px 8px 6px',
     'nl', 'display:block;padding:5px 8px;margin:0 0 2px;border-radius:6px;color:#312E81;text-decoration:none;font-size:13px;line-height:18px;background:#F5F7FB',
     'nr2', 'background:#EEF2FF',
-    'nc', 'color:#64748B;font-size:11px',
+    'nc', 'color:#475569;font-size:12px',
     'blk', 'border:1px solid #CBD5E1;border-radius:12px;border-collapse:separate;margin:0 0 18px',
     'bh', 'font-family:Arial,sans-serif;background:#EEF2FF;border-left:4px solid #4F46E5;padding:10px 14px;font-weight:bold;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#312E81',
-    'tu', 'float:right;font-weight:normal;font-size:11px;letter-spacing:0;text-transform:none;text-decoration:none;color:#4F46E5',
-    'bdg', 'background:#4F46E5;color:#ffffff;padding:1px 7px;border-radius:9px;font-size:11px;letter-spacing:0',
-    'it', 'font-family:Arial,sans-serif;padding:10px 14px;border-top:1px solid #E2E8F0;font-size:14px;line-height:21px;color:#0F172A',
+    'tu', 'float:right;font-weight:normal;font-size:12px;letter-spacing:0;text-transform:none;text-decoration:none;color:#2563EB',
+    'bdg', 'background:#4F46E5;color:#ffffff;padding:1px 7px;border-radius:9px;font-size:12px;letter-spacing:0',
+    'it', 'font-family:Arial,sans-serif;padding:10px 14px;border-top:1px solid #CBD5E1;font-size:14px;line-height:21px;color:#0F172A',
     'h', 'font-size:15px;line-height:21px;font-weight:bold;padding-bottom:2px',
     'nr', 'background:#4F46E5;color:#ffffff;padding:0 6px;border-radius:10px;font-size:12px',
-    'sub', 'font-size:13px;line-height:19px;color:#475569;padding-top:2px',
-    'm', 'font-size:12px;line-height:18px;color:#64748B;padding-top:4px',
+    'sub', 'font-size:13px;line-height:19px;color:#334155;padding-top:2px',
+    'm', 'font-size:12px;line-height:18px;color:#475569;padding-top:4px',
     'mt12', 'padding-top:12px',
-    'm2', 'color:#64748B;font-size:11px',
-    'fn', 'font-weight:normal;color:#64748B',
-    'sg', 'font-family:Arial,sans-serif;background:#F8FAFC;border-top:1px solid #E2E8F0;padding:6px 14px;font-weight:bold;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#64748B',
-    'p', 'padding:1px 6px;border-radius:9px;font-size:11px;font-weight:bold',
+    'm2', 'color:#475569;font-size:12px',
+    'fn', 'font-weight:normal;color:#475569',
+    'sg', 'font-family:Arial,sans-serif;background:#F8FAFC;border-top:1px solid #CBD5E1;padding:6px 14px;font-weight:bold;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:#475569',
+    'p', 'padding:1px 6px;border-radius:9px;font-size:12px;font-weight:bold',
     'hy', 'background:#E0E7FF;color:#3730A3',
     'di', 'background:#E0F2FE;color:#075985',
     'bo', 'background:#FEF3C7;color:#92400E',
-    'px', 'background:#E2E8F0;color:#334155',
+    'px', 'background:#CBD5E1;color:#334155',
     'dn', 'color:#16A34A;font-weight:bold',
     'up', 'color:#DC2626;font-weight:bold',
-    'fl', 'color:#64748B',
+    'fl', 'color:#475569',
     'e', 'color:#15803D;font-weight:bold',
-    'v', 'color:#4F46E5;font-weight:bold'
+    'v', 'color:#2563EB;font-weight:bold'
   ) || jsonb_build_object(  -- in twee delen: jsonb_build_object accepteert hooguit 100 argumenten
     'cx', 'margin-top:6px;border-top:1px dashed #CBD5E1;padding-top:4px',
-    'cs', 'cursor:pointer;color:#4F46E5;font-size:13px;font-weight:bold',
-    'csn', 'font-weight:normal;color:#64748B;font-size:12px',
+    'cs', 'cursor:pointer;color:#2563EB;font-size:13px;font-weight:bold',
+    'csn', 'font-weight:normal;color:#475569;font-size:12px',
     'cxb', 'font-size:13px;line-height:19px;color:#334155;padding:4px 0 2px',
     'cp', 'margin:0 0 8px',
     'cu', 'margin:0 0 8px;padding-left:18px',
-    'ck', 'font-weight:bold;font-size:11px;text-transform:uppercase;color:#64748B',
-    'cv', 'font-size:11px;color:#64748B;font-style:italic',
-    'rsp', 'font-family:Arial,sans-serif;background:#F5F7FB;border:1px solid #E2E8F0;border-radius:12px;padding:4px 14px 14px;font-size:13px;line-height:18px;color:#0F172A',
-    'sh', 'font-weight:bold;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#64748B;padding:14px 0 6px',
-    'sh2', 'font-weight:bold;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#312E81',
-    'du', 'font-size:12px;line-height:17px;background:#ffffff;border:1px solid #E2E8F0;border-left:3px solid #64748B;border-radius:8px;padding:6px 9px;margin:0 0 8px',
+    'ck', 'font-weight:bold;font-size:12px;text-transform:uppercase;color:#475569',
+    'cv', 'font-size:12px;color:#475569;font-style:italic',
+    'rsp', 'font-family:Arial,sans-serif;background:#F5F7FB;border:1px solid #CBD5E1;border-radius:12px;padding:4px 14px 14px;font-size:13px;line-height:18px;color:#0F172A',
+    'sh', 'font-weight:bold;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#475569;padding:14px 0 6px',
+    'sh2', 'font-weight:bold;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#312E81',
+    'du', 'font-size:12px;line-height:17px;background:#ffffff;border:1px solid #CBD5E1;border-left:3px solid #475569;border-radius:8px;padding:6px 9px;margin:0 0 8px',
     'dneg', 'border-left:3px solid #D97706',
     'dpos', 'border-left:3px solid #16A34A',
-    'rl', 'font-size:12px;line-height:17px;background:#ffffff;border:1px solid #E2E8F0;border-radius:8px;padding:6px 9px;margin:0 0 8px',
-    'kpi', 'background:#ffffff;border:1px solid #E2E8F0;border-radius:10px;border-collapse:separate;margin:0 0 8px',
+    'rl', 'font-size:12px;line-height:17px;background:#ffffff;border:1px solid #CBD5E1;border-radius:8px;padding:6px 9px;margin:0 0 8px',
+    'kpi', 'background:#ffffff;border:1px solid #CBD5E1;border-radius:10px;border-collapse:separate;margin:0 0 8px',
     'kc', 'font-family:Arial,sans-serif;padding:8px 12px',
-    'kt', 'font-size:12px;color:#64748B',
+    'kt', 'font-size:12px;color:#475569',
     'kv', 'font-size:24px;line-height:30px;font-weight:bold;color:#0F172A;white-space:nowrap',
-    'kd', 'font-size:12px;line-height:16px;color:#64748B',
+    'kd', 'font-size:12px;line-height:16px;color:#475569',
     'wa', 'color:#D97706',
-    'ptab', 'background:#ffffff;border:1px solid #E2E8F0;border-radius:10px;border-collapse:separate',
-    'ph', 'font-family:Arial,sans-serif;font-size:10px;line-height:12px;color:#64748B;font-weight:normal;padding:5px 2px;text-align:center',
+    'ptab', 'background:#ffffff;border:1px solid #CBD5E1;border-radius:10px;border-collapse:separate',
+    'ph', 'font-family:Arial,sans-serif;font-size:10px;line-height:12px;color:#475569;font-weight:normal;padding:5px 2px;text-align:center',
     'pn', 'font-family:Arial,sans-serif;text-align:left;font-size:12px;font-weight:bold;padding:4px 2px 4px 8px;white-space:nowrap',
     'pc', 'font-family:Arial,sans-serif;text-align:center;font-size:13px;line-height:14px;padding:4px 2px;color:#0F172A',
     'i5', 'color:#15803D',
     'h4', 'font-weight:bold;font-size:12px;padding:8px 0 2px;color:#0F172A',
     'tc', 'font-family:Arial,sans-serif;font-size:13px;padding:2px 0;color:#0F172A',
-    'tn', 'font-size:11px;color:#64748B;width:16px',
+    'tn', 'font-size:12px;color:#475569;width:16px',
     'tr', 'text-align:right;font-weight:bold;white-space:nowrap',
-    'sp', 'border-top:1px solid #E2E8F0;font-size:11px;color:#64748B',
-    'gl', 'padding:0 4px;border-radius:3px;font-weight:bold;font-size:11px',
+    'sp', 'border-top:1px solid #CBD5E1;font-size:12px;color:#475569',
+    'gl', 'padding:0 4px;border-radius:3px;font-weight:bold;font-size:12px',
     'd2', 'background:#86EFAC;color:#14532D',
     'u2', 'background:#FCA5A5;color:#7F1D1D',
     'nw', 'background:#FEF3C7;color:#92400E',
-    'oz', 'border:1px dashed #64748B',
-    'ft', 'font-family:Arial,sans-serif;border-top:1px solid #E2E8F0;padding:12px 0 0;font-size:12px;line-height:18px;color:#64748B'
+    'oz', 'border:1px dashed #475569',
+    'ft', 'font-family:Arial,sans-serif;border-top:1px solid #CBD5E1;padding:12px 0 0;font-size:12px;line-height:18px;color:#475569'
   ) $fn$;
 
 -- class="a b" -> style="…" volgens mail_stijl(); onbekende klassen vallen weg.
@@ -153,7 +153,7 @@ create or replace function public.mail_pills(l jsonb) returns text
 create or replace function public.mail_src(naam text, url text) returns text
  language sql immutable set search_path to 'public' as $fn$
   select case when coalesce(url,'') ~* '^https?://'
-    then '<a href="' || public.mail_esc(url) || '" style="color:#4F46E5">' || public.mail_esc(coalesce(nullif(naam,''),'bron')) || '</a>'
+    then '<a href="' || public.mail_esc(url) || '" style="color:#2563EB;font-weight:bold">' || public.mail_esc(coalesce(nullif(naam,''),'bron')) || '</a>'
     else '' end $fn$;
 
 create or replace function public.mail_meta(parts text[]) returns text
@@ -236,7 +236,7 @@ begin
   g := public.tarief_golven(p_datum, p_dagen, p_pagina);
   if g is null or jsonb_array_length(coalesce(g -> 'rijen', '[]')) = 0 or jsonb_array_length(coalesce(g -> 'dagen', '[]')) = 0 then return ''; end if;
 
-  select string_agg(th || case when (v ->> 'omlaag')::int + (v ->> 'omhoog')::int >= 4 then 'color:#0F172A;font-weight:bold' else 'color:#64748B;font-weight:normal' end
+  select string_agg(th || case when (v ->> 'omlaag')::int + (v ->> 'omhoog')::int >= 4 then 'color:#0F172A;font-weight:bold' else 'color:#475569;font-weight:normal' end
       || '" title="' || (v ->> 'omlaag') || ' omlaag, ' || (v ->> 'omhoog') || ' omhoog · ' || (v ->> 'metingen') || ' metingen">'
       || dagk[extract(isodow from (v ->> 'dag')::date)::int] || '<br>' || public.mail_dm((v ->> 'dag')::date)
       || case when (v ->> 'omlaag')::int + (v ->> 'omhoog')::int >= 4 then '<br>'
@@ -246,7 +246,7 @@ begin
     into kop from jsonb_array_elements(g -> 'dagen') with ordinality as t(v, o);
 
   select string_agg(case when s is not null and s ->> 'stap' is not null
-      then '<td style="color:' || case when (s ->> 'stap')::numeric < 0 then '#16A34A' when (s ->> 'stap')::numeric > 0 then '#DC2626' else '#64748B' end
+      then '<td style="color:' || case when (s ->> 'stap')::numeric < 0 then '#16A34A' when (s ->> 'stap')::numeric > 0 then '#DC2626' else '#475569' end
         || '" title="Swap 10j slot ' || public.mail_dm((v ->> 'dag')::date) || ': ' || public.mail_pc((s ->> 'swap')::numeric) || '%">' || public.mail_tk((s ->> 'stap')::numeric) || '</td>'
       else '<td></td>' end, '' order by o)
     into swr
@@ -272,15 +272,15 @@ begin
         from jsonb_array_elements(r.x -> 'stappen') s where s ->> 'dag' = d.dag;
       if nv = 0 then cel := cel || '<td bgcolor="#F1F5F9"></td>'; continue; end if;
       niv := case when abs(bp) <= 3 then 1 when abs(bp) <= 6 then 2 when abs(bp) <= 10 then 3 else 4 end;
-      bg := case when bp < 0 then (array['#DCFCE7','#86EFAC','#22C55E','#15803D'])[niv] when bp > 0 then (array['#FEE2E2','#FCA5A5','#EF4444','#B91C1C'])[niv] else '#FEF3C7' end;
+      bg := case when bp < 0 then (array['#DCFCE7','#86EFAC','#15803D','#14532D'])[niv] when bp > 0 then (array['#FEE2E2','#FCA5A5','#DC2626','#991B1B'])[niv] else '#FEF3C7' end;
       fg := case when bp < 0 then (array['#166534','#14532D','#ffffff','#ffffff'])[niv] when bp > 0 then (array['#991B1B','#7F1D1D','#ffffff','#ffffff'])[niv] else '#92400E' end;
-      cel := cel || '<td bgcolor="' || bg || '" style="color:' || fg || case when bp = 0 then ';font-size:10px' else '' end || case when onz then ';border:1px dashed #64748B' else '' end
+      cel := cel || '<td bgcolor="' || bg || '" style="color:' || fg || case when bp = 0 then ';font-size:10px' else '' end || case when onz then ';border:1px dashed #475569' else '' end
         || '" title="' || public.mail_esc((r.x ->> 'naam') || ': ' || tip) || '">'
         || case when bp <> 0 then public.mail_tk(bp) when ander is not null then ander else '±0' end
         || case when prod then '<sup style="font-size:9px">*</sup>' else '' end || '</td>';
     end loop;
     body := body || '<tr align="center" style="height:22px;font-weight:bold"><th align="left" style="font-family:Arial,sans-serif;font-size:12px;padding:0 8px 0 0;white-space:nowrap;'
-      || case r.x ->> 'label' when 'eigen' then 'color:#15803D;font-weight:bold' when 'volgen' then 'color:#4F46E5;font-weight:bold' else 'color:#0F172A;font-weight:normal' end
+      || case r.x ->> 'label' when 'eigen' then 'color:#15803D;font-weight:bold' when 'volgen' then 'color:#2563EB;font-weight:bold' else 'color:#0F172A;font-weight:normal' end
       || '">' || public.mail_esc(r.x ->> 'naam') || '</th>'
       || cel || '<td style="padding-left:6px">' || case when coalesce((r.x ->> 'totaal')::numeric, 0) <> 0 then public.mail_tk((r.x ->> 'totaal')::numeric)
            when jsonb_array_length(r.x -> 'stappen') > 0 then '' else '–' end || '</td></tr>';
@@ -291,8 +291,8 @@ begin
    where jsonb_array_length(v -> 'stappen') = 0 and coalesce(v ->> 'label','') = '';
 
   return '<table role="presentation" cellpadding="0" cellspacing="2" style="font-family:Arial,sans-serif;font-size:12px;color:#0F172A;border-collapse:separate"><tr><th></th>' || kop
-    || th || 'color:#64748B;font-weight:normal">Totaal<br>bp</th></tr>'
-    || '<tr align="center" style="font-size:11px"><th align="left" style="font-family:Arial,sans-serif;font-size:11px;font-weight:normal;color:#64748B;padding:0 8px 0 0" title="Verandering van de 10-jaars swap (slotkoers), in bp">Swap 10j</th>'
+    || th || 'color:#475569;font-weight:normal">Totaal<br>bp</th></tr>'
+    || '<tr align="center" style="font-size:11px"><th align="left" style="font-family:Arial,sans-serif;font-size:11px;font-weight:normal;color:#475569;padding:0 8px 0 0" title="Verandering van de 10-jaars swap (slotkoers), in bp">Swap 10j</th>'
     || coalesce(swr, '') || '<td style="padding-left:6px;color:#0F172A">' || coalesce(public.mail_tk(swt), '') || '</td></tr>'
     || body || '</table>'
     || case when rest is not null then '<div class="m">Niet bewogen: ' || rest || '.</div>' else '' end
