@@ -4,7 +4,7 @@
 --
 -- Opmaak sinds 11-12-2026 (zelfde indeling als de weekpagina op de site):
 --   kop over de hele breedte
---   links  : inhoud met ankerlinks naar de secties; elk blok heeft een link terug naar de inhoud
+--   (de inhoudskolom links met ankerlinks is op 11-12 op verzoek weggehaald: de links werkten niet in Outlook)
 --   midden : weekduiding, top 5, watchlist, bedrijven, LinkedIn, nieuws, toezicht & beleid, vooruitblik
 --            ("Meer context" staat sinds 11-12 op verzoek NIET in de mail: in Outlook klapt <details> niet in
 --            en de mail werd 126 KB. mail_ctx() blijft bestaan voor als het terug moet.)
@@ -55,7 +55,7 @@ create or replace function public.mail_stijl() returns jsonb
     'ot', 'padding:16px 8px',
     'wrap', 'max-width:1020px;margin:0 auto;background:#ffffff;border-radius:16px;text-align:left',
     'cn', 'vertical-align:top;width:150px;padding:0 14px 0 14px',
-    'cm', 'vertical-align:top',
+    'cm', 'vertical-align:top;padding:0 0 0 14px',
     'cr', 'vertical-align:top;width:282px;padding:0 14px 18px 14px',
     'onder', 'font-family:Arial,sans-serif;padding:0 14px 22px;font-size:14px;line-height:21px;color:#0F172A',
     'hd', 'font-family:Arial,sans-serif;padding:22px 24px 14px',
@@ -219,8 +219,8 @@ create or replace function public.mail_sg(t text) returns text
 create or replace function public.mail_block(id text, title text, n int, rows text) returns text
  language sql immutable set search_path to 'public' as $fn$
   select case when coalesce(rows,'') = '' then '' else
-    '<a name="' || id || '" id="' || id || '"></a><table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="blk"><tr><td class="bh">'
-    || '<a class="tu" href="#inhoud">↑ inhoud</a>' || title || case when n is not null then ' <span class="bdg">' || n || '</span>' else '' end
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="blk"><tr><td class="bh">'
+    || title || case when n is not null then ' <span class="bdg">' || n || '</span>' else '' end
     || '</td></tr>' || rows || '</table>' end $fn$;
 
 -- ---------- Wie beweegt eerst: tariefstappen per aanbieder per dag (zelfde data en volgorde als de site)
@@ -310,7 +310,7 @@ declare
   m_n int; m_neer int; m_op int; m_gem int; t5 text; g record; r record; i int; spr int; gem numeric; c jsonb; cv text; pos jsonb; kopje text; cel text;
 begin
   select * into k from kerncijfers where datum = p_datum;
-  h := '<a name="rente" id="rente"></a><div class="sh">Rente</div>';
+  h := '<div class="sh">Rente</div>';
   if k.datum is null then return h || '<div class="m">Geen kerncijfers voor deze week.</div>'; end if;
   select * into pk from kerncijfers where datum <= p_datum - 7 order by datum desc limit 1;
   d_rente := case when pk.rente10_ltv100 is not null and k.rente10_ltv100 is not null then round((k.rente10_ltv100 - pk.rente10_ltv100) * 100)::int end;
@@ -539,7 +539,6 @@ begin
     || '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="wrap"><tr><td>'
     || hkop
     || '<table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>'
-    || '<td width="150" valign="top" class="cn"><a name="inhoud" id="inhoud"></a><div class="nvp"><div class="nh">Inhoud</div>' || nav || '</div></td>'
     || '<td valign="top" class="cm">' || h || '</td>'
     || '<td width="282" valign="top" class="cr"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td class="rsp">' || rs || '</td></tr></table></td>'
     || '</tr></table>'
