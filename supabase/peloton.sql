@@ -434,3 +434,31 @@ select public.swap_bijwerken();
 -- kerncijfers-schaduw (05:45) en de dagrun (07:10) lezen de pagina's daarna uit de cache.
 select cron.unschedule('tarieven-ophalen') where exists (select 1 from cron.job where jobname = 'tarieven-ophalen');
 select cron.schedule('tarieven-ophalen', '40 5,11,16 * * *', $c$select public.tarieven_ophalen()$c$);
+
+-- Positie van de eigen en gevolgde labels op Moneywise (website-blok "Positie op Moneywise" en het rentepaneel van de weekmail).
+-- Laatste meting van de dag (via peloton), met oud_rang/oud/stap t.o.v. dezelfde dag vorige week.
+-- tot1/tot5 = bp duurder dan #1/#5. Geen rijen -> terugval op onze_positie_dag (voorkant.sql).
+create or replace function public.onze_positie(p_datum date)
+ returns jsonb
+ language sql
+ stable
+ set search_path to 'public'
+as $function$
+  with pg(pagina) as (values ('nhg_5'), ('nhg_10'), ('nhg_20'), ('ltv100_10')),
+  pel as (select pg.pagina, public.peloton(p_datum, pg.pagina, 7) as j from pg),
+  x as (select pel.pagina, pel.j, e from pel, jsonb_array_elements(coalesce(pel.j -> 'rijen', '[]'::jsonb)) e),
+  rij as (
+    select jsonb_agg(jsonb_build_object(
+        'naam', l.naam, 'soort', l.soort, 'pagina', x.pagina, 'tarief', (x.e ->> 'tarief')::numeric,
+        'rang', (x.e ->> 'rang')::int, 'van', (x.e ->> 'van')::int, 'tot1', (x.e ->> 'tot1')::int, 'tot5', (x.e ->> 'tot5')::int,
+        'oud_rang', (x.e ->> 'oud_rang')::int, 'oud', (x.e ->> 'oud')::numeric,
+        'stap', round(((x.e ->> 'tarief')::numeric - (x.e ->> 'oud')::numeric) * 100)
+      ) order by l.volgorde, x.pagina) as r,
+      max((x.j ->> 'moment')::timestamptz) as moment, min((x.j ->> 'vergelijk')::timestamptz) as vergelijk
+    from x join eigen_labels l on l.naam = x.e ->> 'naam')
+  select case when (select r from rij) is null then public.onze_positie_dag(p_datum)
+    else jsonb_build_object('datum', ((select moment from rij) at time zone 'Europe/Amsterdam')::date,
+      'moment', (select moment from rij), 'vergelijk', (select vergelijk from rij), 'rijen', (select r from rij)) end
+$function$;
+revoke all on function public.onze_positie(date) from public, anon;
+grant execute on function public.onze_positie(date) to authenticated, service_role;

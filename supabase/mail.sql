@@ -353,13 +353,14 @@ begin
     for r in select x ->> 'naam' as naam, min(x ->> 'soort') as soort, min(o) as eerst from jsonb_array_elements(pos -> 'rijen') with ordinality as t(x, o) group by 1 order by 2, 3 loop
       h := h || '<tr><th class="pn ' || case r.soort when 'eigen' then 'e' else 'v' end || '">' || public.mail_esc(r.naam) || '</th>'
         || (select string_agg(coalesce((select '<td class="pc' || case when (x ->> 'rang')::int <= 5 then ' i5' else '' end
-                 || '" title="' || public.mail_esc(r.naam) || ': ' || public.mail_pc((x ->> 'tarief')::numeric) || '% · plek ' || (x ->> 'rang') || ' van ' || (x ->> 'van') || '"><b>' || (x ->> 'rang')
-                 || case when coalesce((x ->> 'stap')::int, 0) < 0 then '<span class="dn">▼</span>' when coalesce((x ->> 'stap')::int, 0) > 0 then '<span class="up">▲</span>' else '' end
-                 || '</b><br><span class="m2">+' || (x ->> 'tot1') || '</span></td>'
+                 || '"><b>' || (x ->> 'rang')
+                 || case when (x ->> 'oud_rang')::int > (x ->> 'rang')::int then '<span class="dn">▲' || ((x ->> 'oud_rang')::int - (x ->> 'rang')::int) || '</span>'
+                         when (x ->> 'oud_rang')::int < (x ->> 'rang')::int then '<span class="up">▼' || ((x ->> 'rang')::int - (x ->> 'oud_rang')::int) || '</span>' else '' end
+                 || '</b><br><span class="m2">' || case when coalesce((x ->> 'tot1')::int, 0) = 0 then 'laagste' else (x ->> 'tot1') || ' bp' end || '</span></td>'
                from jsonb_array_elements(pos -> 'rijen') x where x ->> 'naam' = r.naam and x ->> 'pagina' = p limit 1), '<td class="pc m2">–</td>'), '' order by o)
             from unnest(array['nhg_5','nhg_10','nhg_20','ltv100_10']) with ordinality as q(p, o)) || '</tr>';
     end loop;
-    h := h || '</table><div class="m">Plek in de ranglijst en afstand tot #1 in bp. Vet groen = top 5; ▼▲ = stap sinds de vorige stand.</div>';
+    h := h || '</table><div class="m">Groot getal = plek (vet groen = top 5), ▲▼ = plekken gestegen of gedaald t.o.v. vorige week. Klein getal = bp duurder dan de laagste (#1). Laatste meting van de dag.</div>';
   end if;
 
   h := h || '<div class="sh">Top 5 laagste tarieven · 10j</div>';

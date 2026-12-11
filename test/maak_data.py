@@ -66,7 +66,9 @@ def positie(d):
     datums = sorted({r["datum"] for r in tarief_dag if r["datum"] <= nu})
     if not datums:
         return {"datum": None, "rijen": []}
-    nu = datums[-1]; vorig = datums[-2] if len(datums) > 1 else None
+    nu = datums[-1]
+    week = (date.fromisoformat(nu) - timedelta(days=7)).isoformat()
+    vorig = max((x for x in datums if x <= week), default=None)  # stand van een week eerder
     rijen = []
     for n, s, _ in EIGEN:
         for p in PAGS:
@@ -75,8 +77,10 @@ def positie(d):
             lijst = sorted(v for (dd, pp, _), v in stand.items() if dd == nu and pp == p)
             t = stand[(nu, p, n)]
             o = stand.get((vorig, p, n))
+            oud = sorted(v for (dd, pp, _), v in stand.items() if dd == vorig and pp == p)
             rijen.append({"naam": n, "soort": s, "pagina": p, "tarief": t, "rang": lijst.index(t) + 1, "van": len(lijst),
-                          "tot1": round((t - lijst[0]) * 100), "tot5": round((t - lijst[4]) * 100), "stap": round((t - o) * 100) if o else None})
+                          "tot1": round((t - lijst[0]) * 100), "tot5": round((t - lijst[4]) * 100),
+                          "oud_rang": oud.index(o) + 1 if o else None, "oud": o, "stap": round((t - o) * 100) if o else None})
     return {"datum": nu, "rijen": rijen}
 
 
