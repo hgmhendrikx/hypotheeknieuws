@@ -67,7 +67,7 @@ De prompts in `runs/` zijn kopieën. De geplande taak zelf in Claude is de bron 
 
 ## Nieuwsbrief (weekmail)
 
-`select public.week_mail('JJJJ-MM-DD')` (vrijdagdatum) geeft `{onderwerp, html, tekst, items, mail_verzonden_at}`. De HTML is e-mailveilig (tabellen, inline CSS, geen JavaScript of afbeeldingen) en heeft dezelfde inhoud en volgorde als de weekpagina. De geplande taak `runs/weekmail.md` verstuurt hem via Gmail en zet `editions.mail_verzonden_at`, zodat er nooit twee keer wordt gemaild. De functie is niet aanroepbaar voor `anon`/`authenticated`.
+`select public.week_mail('JJJJ-MM-DD')` (vrijdagdatum) geeft `{onderwerp, html, tekst, items, mail_verzonden_at}`. De HTML is e-mailveilig (tabellen, CSS in één `<style>`-blok, geen JavaScript of afbeeldingen) en volgt de weekpagina: links de inhoud met ankerlinks, in het midden het nieuws met onder elk bericht een inklapbaar stuk "Meer context" (`<details>`; klapt in waar het mailprogramma dat kent, elders staat het open), rechts het rentepaneel (week in één regel, kerncijfers, positie, top 5, rentecurve) en onderaan "Wie beweegt eerst" (NHG 10 jaar, 14 dagen). Op smalle schermen staan de kolommen onder elkaar; Outlook op Windows krijgt een spooktabel van 1020 px. Grootte ca. 60–85 KB (was ca. 40 KB). De geplande taak `runs/weekmail.md` verstuurt hem via Gmail en zet `editions.mail_verzonden_at`, zodat er nooit twee keer wordt gemaild. De functie is niet aanroepbaar voor `anon`/`authenticated`.
 
 ## LinkedIn-radar
 
